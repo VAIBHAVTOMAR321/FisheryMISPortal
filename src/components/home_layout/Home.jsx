@@ -276,11 +276,13 @@ function Home() {
   const deputyDirectorOptions = activeRoleUsers
     ? toUserOptions(activeRoleUsers['Deputy Director'] || activeRoleUsers.DeputyDirector)
     : REGION_OPTIONS;
-  const districtOptions = activeRoleUsers
+  const apiDistrictOptions = activeRoleUsers
     ? toUserOptions(activeRoleUsers.district || activeRoleUsers.districts).map(
         (option) => option.value
       )
-    : INSPECTOR_DISTRICTS;
+    : [];
+  const districtOptions =
+    apiDistrictOptions.length > 0 ? apiDistrictOptions : INSPECTOR_DISTRICTS;
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -308,14 +310,26 @@ function Home() {
         },
         credentials: 'include',
         body: JSON.stringify({
-          email_or_phone: form.role === 'Inspector' ? form.mobile : form.username,
+          ...(['AD', 'Deputy Director', 'Secretary'].includes(form.role)
+            ? { username: form.username }
+            : { email_or_phone: form.role === 'Inspector' ? form.mobile : form.username }),
           password: form.password,
           role: API_ROLE_NAMES[form.role] || form.role,
         }),
       });
 
-      const parsedData = await res.json().catch(() => ({}));
-      const data = parsedData && typeof parsedData === 'object' ? parsedData : {};
+      let data = {};
+      let rawBody = '';
+      try {
+        data = await res.json();
+        if (typeof data !== 'object' || data === null) data = {};
+      } catch {
+        try {
+          rawBody = await res.text();
+        } catch {
+          rawBody = '';
+        }
+      }
       const responseUser = data.user || data.data?.user || data.data || data;
       const parsedResponseUser = responseUser && typeof responseUser === 'object'
         ? {
@@ -335,7 +349,15 @@ function Home() {
         !data.error;
 
       if (!isSuccess) {
-        setError(data.message || data.detail || `Login failed (${res.status}). Please try again.`);
+        const backendMessage =
+          data.message ||
+          data.detail ||
+          data.error ||
+          (Array.isArray(data.non_field_errors) && data.non_field_errors[0]) ||
+          (Array.isArray(data.errors) && data.errors[0]) ||
+          (rawBody ? rawBody.trim() : '') ||
+          `Login failed (${res.status}). Please try again.`;
+        setError(backendMessage);
         return;
       }
 
@@ -459,7 +481,7 @@ function Home() {
       case 'AD':
         return (
           <>
-            <label className="form-label">Select District</label>
+          
             <select
               name="username"
               className="form-control"
@@ -565,7 +587,7 @@ function Home() {
                   <label className="form-label">
                     {form.role === 'Deputy Director'
                       ? 'Select Region User'
-                      : ['Farmer', 'Finance'].includes(form.role)
+                      : ['Farmer', 'Finance', 'AD'].includes(form.role)
                         ? 'Email or Phone'
                         : 'Select User'}
                   </label>
