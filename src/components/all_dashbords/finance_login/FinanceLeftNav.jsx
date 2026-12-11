@@ -79,7 +79,17 @@ const FinanceLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNav
         path: "/FinanceDashBoard",
         active: true,
       },
-      
+       {
+    icon: <FaUsers />,
+    label: " My Schemes",
+    submenu: [
+      {
+        label: "Registered Student",
+        path: "#",
+        icon: <FaPlusSquare />,
+      },
+    ],
+  },
       
       
      ];
