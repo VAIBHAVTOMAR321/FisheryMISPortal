@@ -382,6 +382,8 @@ function Home() {
         navigate('/SecretaryDashBoard');
       } else if (form.role === 'Finance') {
         navigate('/FinanceDashBoard');
+      } else if (form.role === 'AD') {
+        navigate('/ADDashBoard');
       } else {
         navigate('/DisDashboard');
       }
