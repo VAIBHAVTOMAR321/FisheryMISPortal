@@ -5,8 +5,8 @@
 
 .fisheries-navbar {
   width: 100%;
-  min-height: 48px;
-  padding: 2px 0;
+  min-height: 78px;
+  padding: 8px 0;
   background: #ffffff;
 
   box-shadow: 0 3px 15px rgba(0, 30, 75, 0.15);
@@ -32,8 +32,8 @@
 }
 
 .fisheries-logo {
-  width: 40px;
-  height: 40px;
+  width: 58px;
+  height: 58px;
   object-fit: contain;
   background: #fff;
   border-radius: 5px;
@@ -48,34 +48,38 @@
 }
 
 .department-name {
-  color: #172033;
-  font-size: 19px;
+  color: #172554;
+  font-size: 21px;
   font-weight: 700;
   letter-spacing: 0.2px;
 }
 
 .department-subtitle {
   color: #667085;
-  font-size: 13px;
+  font-size: 14px;
+  text-align: justify;
   font-weight: 500;
 }
 
 /* Navigation Links */
 
 .fisheries-nav-link {
-  color: #07569a !important;
-  font-size: 12px;
-  font-weight: 600;
-  padding: 4px 12px !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #172554 !important;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 11px 16px !important;
   margin: 0 5px;
-  border-radius: 6px;
+  border-radius: 999px;
   transition: all 0.3s ease;
 }
 
 .fisheries-nav-link:hover,
 .fisheries-nav-link.active {
-  background: rgba(0, 0, 0, 0.06);
-  color: #07569a !important;
+  background: #1557d6;
+  color: #ffffff !important;
 }
 
 /* MIS Portal Branding */
@@ -83,7 +87,7 @@
 .mis-portal-brand {
   margin-left: 25px;
   padding-left: 25px;
-  border-left: 1px solid rgba(255, 255, 255, 0.35);
+  border-left: 1px solid #d8e2ef;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
@@ -94,8 +98,8 @@
   display: flex;
   align-items: center;
   gap: 9px;
-  color: #172033;
-  font-size: 20px;
+  color: #172554;
+  font-size: 18px;
   font-weight: 750;
 }
 

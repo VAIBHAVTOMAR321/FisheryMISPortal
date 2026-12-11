@@ -4,6 +4,7 @@ import { Form, Button } from 'react-bootstrap';
 import {
   FaChartLine,
   FaCoins,
+  FaEnvelope,
   FaFish,
   FaFileAlt,
   FaHandsHelping,
@@ -502,23 +503,47 @@ function Home() {
             <FaUserShield className="brand-icon" />
             <span className="brand-text">MIS Portal</span>
           </div>
-          <h1 className="login-title">Fisheries MIS Portal</h1>
+          <h1 className="login-title">
+            <span>Fisheries</span> <strong>MIS Portal</strong>
+          </h1>
           <p className="login-desc">
-            Management Information System for Fisheries Department, Uttarakhand
+            Management <span>|</span> Information <span>|</span> System for Fisheries Department, Uttarakhand
           </p>
           <p className="login-desc login-desc-sm">
-            Empowering fisheries administration with digital workflows, real-time data and citizen-centric services for sustainable fisheries development.
+            Empowering fisheries administration with digital solutions for a sustainable and prosperous Uttarakhand.
           </p>
+          <div className="hero-feature-grid" aria-label="Portal highlights">
+            {KEY_FEATURES.slice(0, 4).map((feature) => {
+              const FeatureIcon = feature.icon;
+              return (
+                <div className="hero-feature-card" key={feature.id}>
+                  <span className="hero-feature-icon" aria-hidden="true">
+                    <FeatureIcon />
+                  </span>
+                  <span>
+                    <strong>{feature.title}</strong>
+                    <small>{feature.description}</small>
+                  </span>
+                </div>
+              );
+            })}
+          </div>
         </div>
 
         <div className="login-side login-right">
           <div className="login-card">
-            <h2 className="card-title">Sign In</h2>
-            <p className="card-subtitle">Enter your credentials below</p>
+            <div className="login-card-heading">
+              <span className="login-card-icon" aria-hidden="true">
+                <FaLock />
+              </span>
+              <div>
+                <h2 className="card-title">{form.role} Login</h2>
+                <p className="card-subtitle">Select Role</p>
+              </div>
+            </div>
 
             <form onSubmit={handleSubmit} className="login-form">
               <div className="role-group">
-                <label className="role-label">Select Role</label>
                 <div className="role-options">
                   {ROLES.map((role) => (
                     <label key={role.value} className="role-option">
@@ -544,21 +569,29 @@ function Home() {
                         ? 'Email or Phone'
                         : 'Select User'}
                   </label>
-                  {renderRoleSelector()}
+                  <div className="input-with-icon">
+                    {['Farmer', 'Finance'].includes(form.role) && (
+                      <FaEnvelope aria-hidden="true" />
+                    )}
+                    {renderRoleSelector()}
+                  </div>
                 </div>
 
                 <div className="field-group">
                   <label className="form-label">
                     <FaLock className="field-icon" /> Password
                   </label>
-                  <Form.Control
-                    type="password"
-                    name="password"
-                    placeholder="Enter your password"
-                    value={form.password}
-                    onChange={handleChange}
-                    required
-                  />
+                  <div className="input-with-icon">
+                    <FaLock aria-hidden="true" />
+                    <Form.Control
+                      type="password"
+                      name="password"
+                      placeholder="Enter your password"
+                      value={form.password}
+                      onChange={handleChange}
+                      required
+                    />
+                  </div>
                 </div>
 
                 {form.role === 'Inspector' && (
