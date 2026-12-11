@@ -311,6 +311,14 @@
   color: #7d8794;
 }
 
+.component-hidden-row {
+  background: #fffaf0;
+}
+
+.component-hidden-row:hover {
+  background: #fff5e0 !important;
+}
+
 .scheme-id {
   font-size: 11px;
   font-weight: 600;

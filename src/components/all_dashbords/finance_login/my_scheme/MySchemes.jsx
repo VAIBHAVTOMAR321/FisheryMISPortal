@@ -1,5 +1,5 @@
 
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback, useRef } from "react";
 import { Container, Spinner, Alert } from "react-bootstrap";
 import {
   FaPlus,
@@ -30,13 +30,16 @@ import { apiUrl } from "../../../../api";
 import "./MySchemes.css";
 
 const API_URL = apiUrl("schemes/");
+const COMPONENT_API_URL = apiUrl("components/");
 
 const UNIT_OPTIONS = [
+  "Amount",
   "Quintal",
   "Quantity",
   "Nos.",
   "Hectare",
   "Unit",
+  "Rupees",
   "Lakh",
   "Cubic Meter"
 ];
@@ -55,8 +58,11 @@ const MySchemes = () => {
 
   const [schemes, setSchemes] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [componentLoading, setComponentLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
+  const [componentError, setComponentError] = useState("");
+  const hiddenComponentsRef = useRef({});
 
   const [notification, setNotification] = useState({
     type: "",
@@ -91,9 +97,29 @@ const MySchemes = () => {
   // Component editing
   const [editingComponent, setEditingComponent] = useState(null);
 
-  // Components are maintained independently for each scheme.
-  // This is mock/local state until component APIs are available.
   const [componentsByScheme, setComponentsByScheme] = useState({});
+
+  const rememberHiddenComponent = (component) => {
+    const schemeId = component.scheme_id;
+    const componentId = component.component_id;
+    if (!schemeId || !componentId) return;
+
+    if (component.comp_is_active) {
+      const hiddenForScheme = hiddenComponentsRef.current[schemeId];
+      if (hiddenForScheme) {
+        delete hiddenForScheme[componentId];
+        if (Object.keys(hiddenForScheme).length === 0) {
+          delete hiddenComponentsRef.current[schemeId];
+        }
+      }
+      return;
+    }
+
+    if (!hiddenComponentsRef.current[schemeId]) {
+      hiddenComponentsRef.current[schemeId] = {};
+    }
+    hiddenComponentsRef.current[schemeId][componentId] = component;
+  };
 
   // Responsive layout
   useEffect(() => {
@@ -173,9 +199,98 @@ const MySchemes = () => {
     }
   }, [authenticatedFetch]);
 
+  const fetchComponents = useCallback(async () => {
+    setComponentLoading(true);
+    setComponentError("");
+
+    try {
+      const response = await authenticatedFetch(COMPONENT_API_URL, {
+        method: "GET",
+        credentials: "include",
+        headers: {
+          Accept: "application/json"
+        }
+      });
+      const data = await handleResponse(response);
+      const records = Array.isArray(data)
+        ? data
+        : Array.isArray(data?.results)
+        ? data.results
+        : Array.isArray(data?.data)
+        ? data.data
+        : Array.isArray(data?.components)
+        ? data.components
+        : [];
+      const groupedComponents = {};
+
+      records.forEach((record) => {
+        const schemeValue = record.scheme_id;
+        const schemeId =
+          schemeValue && typeof schemeValue === "object"
+            ? schemeValue.scheme_id
+            : schemeValue;
+
+        if (!schemeId) {
+          throw new Error("A component response is missing its scheme ID.");
+        }
+
+        const statusValue = record.comp_is_active;
+        const componentIsActive = statusValue == null
+          ? true
+          : statusValue === true ||
+            statusValue === 1 ||
+            statusValue === "1" ||
+            (typeof statusValue === "string" &&
+              statusValue.toLowerCase() === "true");
+        const normalizedComponent = {
+          ...record,
+          component_id: record.component_id || record.id,
+          scheme_id: schemeId,
+          unit: record.component_unit || record.unit || "",
+          comp_is_active: componentIsActive
+        };
+
+        if (!groupedComponents[schemeId]) {
+          groupedComponents[schemeId] = [];
+        }
+        groupedComponents[schemeId].push(normalizedComponent);
+      });
+
+      Object.entries(hiddenComponentsRef.current).forEach(
+        ([schemeId, hiddenComponents]) => {
+          const fetchedIds = new Set(
+            (groupedComponents[schemeId] || []).map(
+              (component) => component.component_id
+            )
+          );
+          Object.values(hiddenComponents).forEach((component) => {
+            if (!fetchedIds.has(component.component_id)) {
+              if (!groupedComponents[schemeId]) {
+                groupedComponents[schemeId] = [];
+              }
+              groupedComponents[schemeId].push(component);
+            }
+          });
+        }
+      );
+
+      setComponentsByScheme(groupedComponents);
+    } catch (err) {
+      setComponentError(err.message || "Unable to fetch components.");
+      throw err;
+    } finally {
+      setComponentLoading(false);
+    }
+  }, [authenticatedFetch]);
+
   useEffect(() => {
     fetchSchemes();
-  }, [fetchSchemes]);
+    fetchComponents().catch((componentFetchError) => {
+      setComponentError(
+        componentFetchError.message || "Unable to fetch components."
+      );
+    });
+  }, [fetchComponents, fetchSchemes]);
 
   // Modal helpers
   const openAddScheme = () => {
@@ -309,6 +424,7 @@ const MySchemes = () => {
         delete updated[scheme.scheme_id];
         return updated;
       });
+      delete hiddenComponentsRef.current[scheme.scheme_id];
 
       notify("success", "Scheme deleted successfully.");
       await fetchSchemes();
@@ -393,8 +509,8 @@ const MySchemes = () => {
     );
   };
 
-  // Save multiple components locally
-  const handleSaveComponents = (e) => {
+  // Create components through the component API.
+  const handleSaveComponents = async (e) => {
     e.preventDefault();
 
     const validComponents = componentForms.map((item) => ({
@@ -429,26 +545,48 @@ const MySchemes = () => {
       return;
     }
 
-    const newComponents = validComponents.map((item) => ({
-      ...item,
-      component_id: `CMP-${Date.now()}-${Math.random()
-        .toString(36)
-        .slice(2, 7)}`,
-      scheme_id: selectedScheme.scheme_id
-    }));
+    setSaving(true);
+    let createdAny = false;
 
-    setComponentsByScheme((prev) => ({
-      ...prev,
-      [selectedScheme.scheme_id]: [
-        ...(prev[selectedScheme.scheme_id] || []),
-        ...newComponents
-      ]
-    }));
+    try {
+      for (const component of validComponents) {
+        const response = await authenticatedFetch(COMPONENT_API_URL, {
+          method: "POST",
+          credentials: "include",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json"
+          },
+          body: JSON.stringify({
+            scheme_id: selectedScheme.scheme_id,
+            component_name: component.component_name,
+            component_unit: component.unit
+          })
+        });
 
-    notify("success", `${newComponents.length} component(s) added successfully.`);
+        await handleResponse(response);
+        createdAny = true;
+      }
 
-    setShowComponentModal(false);
-    setComponentForms([{ component_name: "", unit: "" }]);
+      await fetchComponents();
+      notify(
+        "success",
+        `${validComponents.length} component(s) added successfully.`
+      );
+      setShowComponentModal(false);
+      setComponentForms([{ component_name: "", unit: "" }]);
+    } catch (err) {
+      if (createdAny) {
+        try {
+          await fetchComponents();
+        } catch (refreshError) {
+          console.error("Unable to refresh components after saving:", refreshError);
+        }
+      }
+      notify("danger", err.message || "Unable to save components.");
+    } finally {
+      setSaving(false);
+    }
   };
 
   // Open View Components
@@ -458,14 +596,13 @@ const MySchemes = () => {
     setShowViewModal(true);
   };
 
-  // Edit Component locally
   const handleEditComponent = (component) => {
     setEditingComponent({
       ...component
     });
   };
 
-  const saveEditedComponent = () => {
+  const saveEditedComponent = async () => {
     if (
       !editingComponent?.component_name?.trim() ||
       !editingComponent?.unit
@@ -489,26 +626,40 @@ const MySchemes = () => {
       return;
     }
 
-    setComponentsByScheme((prev) => ({
-      ...prev,
-      [editingComponent.scheme_id]: prev[
-        editingComponent.scheme_id
-      ].map((item) =>
-        item.component_id === editingComponent.component_id
-          ? {
-              ...editingComponent,
-              component_name: editingComponent.component_name.trim()
-            }
-          : item
-      )
-    }));
+    setSaving(true);
+    try {
+      const response = await authenticatedFetch(COMPONENT_API_URL, {
+        method: "PUT",
+        credentials: "include",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json"
+        },
+        body: JSON.stringify({
+          component_id: editingComponent.component_id,
+          scheme_id: editingComponent.scheme_id,
+          component_name: editingComponent.component_name.trim(),
+          component_unit: editingComponent.unit,
+          comp_is_active: editingComponent.comp_is_active ? 1 : 0
+        })
+      });
 
-    setEditingComponent(null);
-    notify("success", "Component updated successfully.");
+      await handleResponse(response);
+      rememberHiddenComponent({
+        ...editingComponent,
+        component_name: editingComponent.component_name.trim()
+      });
+      await fetchComponents();
+      setEditingComponent(null);
+      notify("success", "Component updated successfully.");
+    } catch (err) {
+      notify("danger", err.message || "Unable to update component.");
+    } finally {
+      setSaving(false);
+    }
   };
 
-  // Delete component locally
-  const handleDeleteComponent = (component) => {
+  const handleDeleteComponent = async (component) => {
     if (
       !window.confirm(
         `Delete component "${component.component_name}"?`
@@ -517,20 +668,78 @@ const MySchemes = () => {
       return;
     }
 
-    setComponentsByScheme((prev) => ({
-      ...prev,
-      [component.scheme_id]: (
-        prev[component.scheme_id] || []
-      ).filter(
-        (item) => item.component_id !== component.component_id
-      )
-    }));
+    setSaving(true);
+    try {
+      const response = await authenticatedFetch(COMPONENT_API_URL, {
+        method: "DELETE",
+        credentials: "include",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json"
+        },
+        body: JSON.stringify({
+          component_ids: [component.component_id]
+        })
+      });
 
-    if (editingComponent?.component_id === component.component_id) {
-      setEditingComponent(null);
+      await handleResponse(response);
+      rememberHiddenComponent({
+        ...component,
+        comp_is_active: true
+      });
+      await fetchComponents();
+
+      if (editingComponent?.component_id === component.component_id) {
+        setEditingComponent(null);
+      }
+      notify("success", "Component deleted successfully.");
+    } catch (err) {
+      notify("danger", err.message || "Unable to delete component.");
+    } finally {
+      setSaving(false);
     }
+  };
 
-    notify("success", "Component deleted successfully.");
+  const handleComponentStatusToggle = async (component) => {
+    const isActive = !component.comp_is_active;
+    const statusValue = isActive ? 1 : 0;
+
+    setSaving(true);
+    try {
+      const response = await authenticatedFetch(COMPONENT_API_URL, {
+        method: "PUT",
+        credentials: "include",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json"
+        },
+        body: JSON.stringify({
+          component_id: component.component_id,
+          scheme_id: component.scheme_id,
+          component_name: component.component_name,
+          component_unit: component.unit,
+          comp_is_active: statusValue
+        })
+      });
+
+      await handleResponse(response);
+      rememberHiddenComponent({
+        ...component,
+        comp_is_active: isActive
+      });
+      await fetchComponents();
+      if (editingComponent?.component_id === component.component_id) {
+        setEditingComponent((previous) => ({
+          ...previous,
+          comp_is_active: isActive
+        }));
+      }
+      notify("success", `Component ${isActive ? "shown" : "hidden"} successfully.`);
+    } catch (err) {
+      notify("danger", err.message || "Unable to change component visibility.");
+    } finally {
+      setSaving(false);
+    }
   };
 
   const isActive = (scheme) =>
@@ -1014,6 +1223,7 @@ const MySchemes = () => {
 
               <button
                 className="modal-close-btn"
+                disabled={saving}
                 onClick={() => setShowComponentModal(false)}
               >
                 <FaTimes />
@@ -1120,6 +1330,7 @@ const MySchemes = () => {
                 <button
                   type="button"
                   className="scheme-btn scheme-btn-light"
+                  disabled={saving}
                   onClick={() => setShowComponentModal(false)}
                 >
                   Cancel
@@ -1128,8 +1339,9 @@ const MySchemes = () => {
                 <button
                   type="submit"
                   className="scheme-btn scheme-btn-primary"
+                  disabled={saving}
                 >
-                  <FaSave /> Save Components
+                  {saving ? <><Spinner size="sm" /> Saving...</> : <><FaSave /> Save Components</>}
                 </button>
               </div>
             </form>
@@ -1257,15 +1469,47 @@ const MySchemes = () => {
                       <th>#</th>
                       <th>Component Name</th>
                       <th>Unit</th>
+                      <th>Status</th>
                       <th>Actions</th>
                     </tr>
                   </thead>
 
                   <tbody>
-                    {(componentsByScheme[viewScheme.scheme_id] || [])
+                    {componentLoading ? (
+                      <tr>
+                        <td colSpan="5">
+                          <div className="scheme-loading">
+                            <Spinner animation="border" size="sm" />
+                            <span>Loading components...</span>
+                          </div>
+                        </td>
+                      </tr>
+                    ) : componentError ? (
+                      <tr>
+                        <td colSpan="5">
+                          <div className="component-empty">
+                            <FaExclamationTriangle />
+                            <strong>Unable to load components</strong>
+                            <span>{componentError}</span>
+                            <button
+                              className="scheme-btn scheme-btn-primary"
+                              onClick={() => {
+                                fetchComponents().catch((fetchError) => {
+                                  setComponentError(
+                                    fetchError.message || "Unable to fetch components."
+                                  );
+                                });
+                              }}
+                            >
+                              Retry
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    ) : (componentsByScheme[viewScheme.scheme_id] || [])
                       .length === 0 ? (
                       <tr>
-                        <td colSpan="4">
+                        <td colSpan="5">
                           <div className="component-empty">
                             <FaBoxes />
                             <strong>No components added yet</strong>
@@ -1278,7 +1522,10 @@ const MySchemes = () => {
                     ) : (
                       componentsByScheme[viewScheme.scheme_id].map(
                         (component, index) => (
-                          <tr key={component.component_id}>
+                          <tr
+                            key={component.component_id}
+                            className={!component.comp_is_active ? "component-hidden-row" : ""}
+                          >
                             <td>{index + 1}</td>
 
                             <td>
@@ -1292,10 +1539,37 @@ const MySchemes = () => {
                             </td>
 
                             <td>
+                              <span
+                                className={`scheme-status ${
+                                  component.comp_is_active
+                                    ? "status-active"
+                                    : "status-inactive"
+                                }`}
+                              >
+                                <span className="status-dot"></span>
+                                {component.comp_is_active ? "Shown" : "Hidden"}
+                              </span>
+                            </td>
+
+                            <td>
                               <div className="scheme-actions">
+                                <button
+                                  className="action-btn"
+                                  title={component.comp_is_active ? "Hide Component" : "Show Component"}
+                                  aria-label={component.comp_is_active ? "Hide component" : "Show component"}
+                                  disabled={saving}
+                                  onClick={() =>
+                                    handleComponentStatusToggle(component)
+                                  }
+                                >
+                                  {component.comp_is_active ? <FaToggleOff /> : <FaEye />}
+                                  <span>{component.comp_is_active ? "Hide" : "Show"}</span>
+                                </button>
+
                                 <button
                                   className="action-btn action-edit"
                                   title="Edit Component"
+                                  disabled={saving}
                                   onClick={() =>
                                     handleEditComponent(component)
                                   }
@@ -1306,6 +1580,7 @@ const MySchemes = () => {
                                 <button
                                   className="action-btn action-delete"
                                   title="Delete Component"
+                                  disabled={saving}
                                   onClick={() =>
                                     handleDeleteComponent(component)
                                   }
