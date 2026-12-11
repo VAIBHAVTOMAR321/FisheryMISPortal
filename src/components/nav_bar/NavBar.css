@@ -5,8 +5,8 @@
 
 .fisheries-navbar {
   width: 100%;
-  min-height: 78px;
-  padding: 8px 0;
+  min-height: 54px;
+  padding: 4px 0;
   background: #ffffff;
 
   box-shadow: 0 3px 15px rgba(0, 30, 75, 0.15);
@@ -15,7 +15,7 @@
 }
 
 .fisheries-navbar.navbar-scrolled {
-  min-height: 50px;
+  min-height: 44px;
   background: #ffffff;
   box-shadow: 0 5px 18px rgba(0, 25, 65, 0.25);
 }
@@ -25,15 +25,15 @@
 .fisheries-brand {
   display: flex;
   align-items: center;
-  gap: 13px;
+  gap: 10px;
   margin: 0;
   padding: 0;
   text-decoration: none;
 }
 
 .fisheries-logo {
-  width: 58px;
-  height: 58px;
+  width: 40px;
+  height: 40px;
   object-fit: contain;
   background: #fff;
   border-radius: 5px;
@@ -44,19 +44,19 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  line-height: 1.4;
+  line-height: 1.25;
 }
 
 .department-name {
   color: #172554;
-  font-size: 21px;
+  font-size: 15px;
   font-weight: 700;
   letter-spacing: 0.2px;
 }
 
 .department-subtitle {
   color: #667085;
-  font-size: 14px;
+  font-size: 11px;
   text-align: justify;
   font-weight: 500;
 }
@@ -68,12 +68,16 @@
   align-items: center;
   gap: 8px;
   color: #172554 !important;
-  font-size: 14px;
+  font-size: 12px;
   font-weight: 700;
-  padding: 11px 16px !important;
+  padding: 7px 12px !important;
   margin: 0 5px;
   border-radius: 999px;
   transition: all 0.3s ease;
+}
+
+.login-nav-link {
+  font-size: 12px;
 }
 
 .fisheries-nav-link:hover,
@@ -99,18 +103,18 @@
   align-items: center;
   gap: 9px;
   color: #172554;
-  font-size: 18px;
+  font-size: 14px;
   font-weight: 750;
 }
 
 .mis-portal-title svg {
-  font-size: 19px;
+  font-size: 14px;
 }
 
 .mis-portal-tagline {
   margin-top: 3px;
   color: #667085;
-  font-size: 11px;
+  font-size: 9px;
   font-weight: 500;
   letter-spacing: 0.6px;
 }
@@ -141,7 +145,7 @@
 
 @media (max-width: 991px) {
   .fisheries-navbar {
-    padding: 8px 0;
+    padding: 4px 0;
   }
 
   .fisheries-navbar .navbar-collapse {
@@ -166,8 +170,8 @@
 
 @media (max-width: 576px) {
   .fisheries-logo {
-    width: 43px;
-    height: 43px;
+    width: 34px;
+    height: 34px;
   }
 
   .fisheries-brand {
@@ -175,19 +179,19 @@
   }
 
   .department-name {
-    font-size: 14px;
+    font-size: 12px;
   }
 
   .department-subtitle {
-    font-size: 10px;
+    font-size: 9px;
   }
 
   .mis-portal-title {
-    font-size: 17px;
+    font-size: 13px;
   }
 
   .mis-portal-tagline {
-    font-size: 10px;
+    font-size: 9px;
   }
 
   .fisheries-toggler {

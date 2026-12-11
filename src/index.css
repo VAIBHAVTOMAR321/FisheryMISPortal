@@ -55,24 +55,24 @@ body {
 }
 
 .main-content {
-  padding-top: 70px;
+  padding-top: 56px;
 }
 
 @media (max-width: 991px) {
   .main-content {
-    padding-top: 65px;
+    padding-top: 52px;
   }
 }
 
 @media (max-width: 767px) {
   .main-content {
-    padding-top: 60px;
+    padding-top: 50px;
   }
 }
 
 @media (max-width: 575px) {
   .main-content {
-    padding-top: 58px;
+    padding-top: 48px;
   }
 }
 

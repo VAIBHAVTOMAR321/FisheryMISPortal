@@ -66,8 +66,8 @@ function NavBar() {
               end
               className="fisheries-nav-link"
             >
-  
-   <span>Login</span>
+   
+   <span className="login-nav-link">Login</span>
             </Nav.Link>
 
          
