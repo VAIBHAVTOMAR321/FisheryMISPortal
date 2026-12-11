@@ -34,8 +34,6 @@ const SecretaryDashBoard = () => {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
- 
-
 
    const toggleSidebar = () => {
      setSidebarOpen(!sidebarOpen);

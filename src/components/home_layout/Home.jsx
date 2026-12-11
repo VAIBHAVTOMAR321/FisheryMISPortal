@@ -10,6 +10,7 @@ import {
   FaLock,
   FaUserShield,
 } from 'react-icons/fa';
+import { useAuth } from '../../context/AuthContext';
 import './Home.css';
 
 const KEY_FEATURES = [
@@ -221,6 +222,7 @@ const INSPECTOR_OPTIONS = {
 
 function Home() {
   const navigate = useNavigate();
+  const { login } = useAuth();
   const [activeFeature, setActiveFeature] = useState(null);
   const [activePortalItem, setActivePortalItem] = useState(null);
   const [form, setForm] = useState({
@@ -327,8 +329,19 @@ function Home() {
 
       setResponse(data);
 
+      // Login using AuthContext
+      const token = data.token || data.access;
+      const refreshToken = data.refresh;
+      await login(parsedResponseUser, token, refreshToken);
+
       // Redirect to role-specific dashboards.
-      navigate(form.role === 'Secretary' ? '/SecretaryDashBoard' : '/DisDashboard');
+      if (form.role === 'Secretary') {
+        navigate('/SecretaryDashBoard');
+      } else if (form.role === 'Finance') {
+        navigate('/FinanceDashBoard');
+      } else {
+        navigate('/DisDashboard');
+      }
     } catch {
       setError('Network error. Please check your connection and try again.');
     } finally {
