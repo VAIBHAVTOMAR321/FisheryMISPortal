@@ -11,6 +11,7 @@ import {
   FaUserShield,
 } from 'react-icons/fa';
 import { useAuth } from '../../context/AuthContext';
+import { apiUrl, getCsrfHeaders } from '../../api';
 import './Home.css';
 
 const KEY_FEATURES = [
@@ -86,8 +87,8 @@ const ROLES = [
   { label: 'Finance Login', value: 'Finance' },
 ];
 
-const LOGIN_API = 'https://mahadevaaya.com/fisheriesmisportal/fisheriesmisportal_backend/api/login/';
-const ACTIVE_ROLE_USERS_API = 'https://mahadevaaya.com/fisheriesmisportal/fisheriesmisportal_backend/api/active-role-users/';
+const LOGIN_API = apiUrl('login/');
+const ACTIVE_ROLE_USERS_API = apiUrl('active-role-users/');
 
 const toUserOptions = (users) =>
   (Array.isArray(users) ? users : [])
@@ -100,9 +101,13 @@ const toUserOptions = (users) =>
     })
     .filter((option) => option.value);
 const API_ROLE_NAMES = {
+  Secretary: 'Secretary',
+  Director: 'Director',
+  'Deputy Director': 'Deputy Director',
+  AD: 'district',
+  Inspector: 'inspector',
   Farmer: 'farmer',
   Finance: 'finance',
-  Inspector: 'inspector',
 };
 
 const SECRETARY_OPTIONS = [
@@ -296,7 +301,10 @@ function Home() {
     try {
       const res = await fetch(LOGIN_API, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          ...getCsrfHeaders(),
+        },
         credentials: 'include',
         body: JSON.stringify({
           email_or_phone: form.role === 'Inspector' ? form.mobile : form.username,
@@ -307,33 +315,44 @@ function Home() {
 
       const parsedData = await res.json().catch(() => ({}));
       const data = parsedData && typeof parsedData === 'object' ? parsedData : {};
-      const parsedResponseUser = data.user || data.data || data;
+      const responseUser = data.user || data.data?.user || data.data || data;
+      const parsedResponseUser = responseUser && typeof responseUser === 'object'
+        ? {
+            username: responseUser.username,
+            email_or_phone: responseUser.email_or_phone,
+            role: responseUser.role,
+            unique_id: responseUser.unique_id,
+            full_name: responseUser.full_name,
+            message: responseUser.message,
+          }
+        : {};
 
       const isSuccess =
         res.ok &&
         data.success !== false &&
         data.status !== 'error' &&
-        !data.error &&
-        (
-          data.success === true ||
-          data.status === 'success' ||
-          parsedResponseUser.username ||
-          parsedResponseUser.role ||
-          data.token ||
-          data.access
-        );
+        !data.error;
 
       if (!isSuccess) {
         setError(data.message || data.detail || `Login failed (${res.status}). Please try again.`);
         return;
       }
 
-      setResponse(data);
+      setResponse({
+        user: parsedResponseUser,
+        role: parsedResponseUser.role || data.role || form.role,
+        unique_id: parsedResponseUser.unique_id || data.unique_id,
+        message: data.message || parsedResponseUser.message,
+      });
 
-      // Login using AuthContext
-      const token = data.token || data.access;
-      const refreshToken = data.refresh;
-      await login(parsedResponseUser, token, refreshToken);
+      const accessToken =
+        data.access_token ||
+        data.access ||
+        data.token ||
+        data.data?.access_token ||
+        data.data?.access ||
+        data.data?.token;
+      await login(parsedResponseUser, accessToken);
 
       // Redirect to role-specific dashboards.
       if (form.role === 'Secretary') {

@@ -1,134 +1,180 @@
 import React, { createContext, useState, useEffect, useCallback } from 'react';
+import { apiUrl, getCsrfToken } from '../api';
 
 export const AuthContext = createContext(null);
 
-const REFRESH_TOKEN_API = 'https://mahadevaaya.com/fisheriesmisportal/fisheriesmisportal_backend/api/refresh-token/';
-const LOGOUT_API = 'https://mahadevaaya.com/fisheriesmisportal/fisheriesmisportal_backend/api/logout/';
-const CSRF_TOKEN = 'Qlov9t6OyUVgmD6P4Wwi23KU9cNegAXi';
+const REFRESH_TOKEN_API = apiUrl('refresh-token/');
+const LOGOUT_API = apiUrl('logout/');
+
+let refreshRequest = null;
+
+const clearLegacyAuthData = () => {
+  localStorage.removeItem('user');
+  localStorage.removeItem('token');
+  localStorage.removeItem('refreshToken');
+  document.cookie = 'token=; path=/; max-age=0; SameSite=Lax';
+  document.cookie = 'refreshToken=; path=/; max-age=0; SameSite=Lax';
+  document.cookie = 'user=; path=/; max-age=0; SameSite=Lax';
+};
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [token, setToken] = useState(null);
-  const [refreshToken, setRefreshToken] = useState(null);
   const [loading, setLoading] = useState(true);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
 
-  useEffect(() => {
-    const storedUser = localStorage.getItem('user');
-    const storedToken = localStorage.getItem('token');
-    const storedRefreshToken = localStorage.getItem('refreshToken');
+  const buildHeaders = useCallback((headers, accessToken) => {
+    const requestHeaders = new Headers(headers);
+    const csrfToken = getCsrfToken();
 
-    if (storedUser && storedToken) {
-      setUser(JSON.parse(storedUser));
-      setToken(storedToken);
-      setRefreshToken(storedRefreshToken);
-      setIsAuthenticated(true);
+    if (accessToken) {
+      requestHeaders.set('Authorization', `Bearer ${accessToken}`);
     }
-    setLoading(false);
+    if (csrfToken && !requestHeaders.has('X-CSRFToken')) {
+      requestHeaders.set('X-CSRFToken', csrfToken);
+    }
+
+    return requestHeaders;
   }, []);
 
-  const login = useCallback(async (userData, tokenData, refreshTokenData) => {
-    setUser(userData);
-    setToken(tokenData);
-    setRefreshToken(refreshTokenData);
+  const refreshSession = useCallback(async () => {
+    if (!refreshRequest) {
+      refreshRequest = (async () => {
+        const response = await fetch(REFRESH_TOKEN_API, {
+          method: 'POST',
+          credentials: 'include',
+          headers: buildHeaders({ Accept: 'application/json' }, null),
+        });
+        const data = await response.json().catch(() => ({}));
+
+        if (
+          !response.ok ||
+          data.success === false ||
+          data.status === 'error' ||
+          data.error
+        ) {
+          setUser(null);
+          setToken(null);
+          setIsAuthenticated(false);
+          return { authenticated: false, accessToken: null };
+        }
+
+        const payload = data.data && typeof data.data === 'object'
+          ? data.data
+          : data;
+        const accessToken =
+          payload.access_token || payload.access || payload.token || null;
+        const refreshedUser = payload.user || null;
+
+        setToken(accessToken);
+        if (refreshedUser) {
+          setUser(refreshedUser);
+        }
+        setIsAuthenticated(true);
+
+        return { authenticated: true, accessToken };
+      })();
+    }
+
+    const currentRequest = refreshRequest;
+    try {
+      return await currentRequest;
+    } finally {
+      if (refreshRequest === currentRequest) {
+        refreshRequest = null;
+      }
+    }
+  }, [buildHeaders]);
+
+  const refreshAccessToken = useCallback(async () => {
+    const result = await refreshSession();
+    return result.accessToken;
+  }, [refreshSession]);
+
+  const authenticatedFetch = useCallback(async (input, init = {}) => {
+    const sendRequest = (accessToken) => fetch(input, {
+      ...init,
+      credentials: 'include',
+      headers: buildHeaders(init.headers, accessToken),
+    });
+
+    const response = await sendRequest(token);
+    if (response.status !== 401) {
+      return response;
+    }
+
+    const refreshedSession = await refreshSession();
+    if (!refreshedSession.authenticated) {
+      return response;
+    }
+
+    return sendRequest(refreshedSession.accessToken);
+  }, [buildHeaders, refreshSession, token]);
+
+  const login = useCallback((userData, accessToken) => {
+    clearLegacyAuthData();
+    setUser(userData || null);
+    setToken(accessToken || null);
     setIsAuthenticated(true);
-
-    localStorage.setItem('user', JSON.stringify(userData));
-    localStorage.setItem('token', tokenData);
-    if (refreshTokenData) {
-      localStorage.setItem('refreshToken', refreshTokenData);
-    }
-
-    // Persist auth data in cookies as well.
-    const cookieBase = 'path=/; SameSite=Lax';
-    document.cookie = `token=${encodeURIComponent(tokenData || '')}; ${cookieBase}`;
-    if (refreshTokenData) {
-      document.cookie = `refreshToken=${encodeURIComponent(refreshTokenData)}; ${cookieBase}`;
-    }
-    document.cookie = `user=${encodeURIComponent(JSON.stringify(userData || {}))}; ${cookieBase}`;
   }, []);
 
   const logout = useCallback(async () => {
     try {
-      await fetch(LOGOUT_API, {
+      const response = await fetch(LOGOUT_API, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'X-CSRFToken': CSRF_TOKEN,
-        },
         credentials: 'include',
+        headers: buildHeaders({ Accept: 'application/json' }, token),
       });
+      const data = await response.json();
+
+      if (
+        !response.ok ||
+        data.success === false ||
+        data.status === 'error' ||
+        data.error
+      ) {
+        console.error(
+          data.message || data.detail || `Logout API returned ${response.status}.`
+        );
+      }
+      return data;
     } catch (error) {
       console.error('Logout API error:', error);
     } finally {
       setUser(null);
       setToken(null);
-      setRefreshToken(null);
       setIsAuthenticated(false);
-      localStorage.removeItem('user');
-      localStorage.removeItem('token');
-      localStorage.removeItem('refreshToken');
-      document.cookie = 'token=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT';
-      document.cookie = 'refreshToken=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT';
-      document.cookie = 'user=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT';
+      clearLegacyAuthData();
     }
-  }, []);
+  }, [buildHeaders, token]);
 
-  const refreshAccessToken = useCallback(async () => {
-    if (!refreshToken) return null;
+  useEffect(() => {
+    let active = true;
+    clearLegacyAuthData();
 
-    try {
-      const response = await fetch(REFRESH_TOKEN_API, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'X-CSRFToken': CSRF_TOKEN,
-        },
-        body: JSON.stringify({ refresh: refreshToken }),
-        credentials: 'include',
+    refreshSession()
+      .catch((error) => {
+        console.error('Session refresh error:', error);
+      })
+      .finally(() => {
+        if (active) {
+          setLoading(false);
+        }
       });
 
-      if (response.ok) {
-        const data = await response.json();
-        const newAccessToken = data.access || data.token;
-        const newRefreshToken = data.refresh || refreshToken;
-
-        if (newAccessToken) {
-          setToken(newAccessToken);
-          localStorage.setItem('token', newAccessToken);
-        }
-        if (newRefreshToken) {
-          setRefreshToken(newRefreshToken);
-          localStorage.setItem('refreshToken', newRefreshToken);
-        }
-        return newAccessToken;
-      } else {
-        await logout();
-        return null;
-      }
-    } catch (error) {
-      console.error('Token refresh error:', error);
-      await logout();
-      return null;
-    }
-  }, [refreshToken, logout]);
-
-  const getAuthHeaders = useCallback(() => ({
-    'Content-Type': 'application/json',
-    'Authorization': `Bearer ${token}`,
-    'X-CSRFToken': CSRF_TOKEN,
-  }), [token]);
+    return () => {
+      active = false;
+    };
+  }, [refreshSession]);
 
   const value = {
     user,
-    token,
-    refreshToken,
     loading,
     isAuthenticated,
     login,
     logout,
     refreshAccessToken,
-    getAuthHeaders,
+    authenticatedFetch,
   };
 
   return (
