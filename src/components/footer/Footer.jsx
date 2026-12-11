@@ -18,7 +18,7 @@ const RESOURCE_LINKS = [
   { label: "Downloads", to: "/" },
   { label: "RTI", to: "/" },
   { label: "Privacy Policy", to: "/" },
-  { label: "Terms & Conditions", to: "/" },
+  
 ];
 
 function Footer() {
@@ -104,7 +104,8 @@ function Footer() {
           </div>
           <div className="footer-bottom-right">
             <Link to="/">Privacy Policy</Link>
-            <Link to="/">Terms & Conditions</Link>
+           
+            <a href="https://brainrock.in/" target="_blank" rel="noopener noreferrer">Designed by Brainrock</a>
           </div>
         </div>
       </div>
