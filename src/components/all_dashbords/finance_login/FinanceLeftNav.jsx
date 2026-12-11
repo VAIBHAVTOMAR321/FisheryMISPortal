@@ -84,13 +84,47 @@ const FinanceLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNav
     label: " My Schemes",
     submenu: [
       {
-        label: "Registered Student",
-        path: "#",
+        label: "Schemes",
+        path: "/MySchemes",
         icon: <FaPlusSquare />,
       },
     ],
   },
-      
+    {
+    icon: <FaUsers />,
+    label: "Budget Allotment 2026-27",
+    submenu: [
+      {
+        label: "Schemes Budget",
+        path: "/BudgetScheme",
+        icon: <FaPlusSquare />,
+      },
+    ],
+  },
+   {
+    icon: <FaUsers />,
+    label: "Hatchery Details",
+    submenu: [
+      {
+        label: "Add New Hatchery",
+        path: "/HatcheryAdd",
+        icon: <FaPlusSquare />,
+      },
+    ],
+  },
+   {
+    icon: <FaUsers />,
+    label: "Budget History old",
+    submenu: [
+      {
+        label: "history financial old",
+        path: "/HistoryFinancialold",
+        icon: <FaPlusSquare />,
+      },
+    ],
+  },
+  
+   
       
      ];
 

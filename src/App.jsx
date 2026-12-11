@@ -15,12 +15,16 @@ import "bootstrap/dist/css/bootstrap.min.css";
 import "./App.css";
 
 import Footer from "./components/footer/Footer";
+import MySchemes from "./components/all_dashbords/finance_login/my_scheme/MySchemes";
+import HatcheryAdd from "./components/all_dashbords/finance_login/hatchery_details/HatcheryAdd";
+import HistoryFinancialold from "./components/all_dashbords/finance_login/budget_history_old/HistoryFinancialold";
+import BudgetScheme from "./components/all_dashbords/finance_login/budget_allotment 2026-27/BudgetScheme";
 
 
 // A wrapper component to conditionally render the NavBar
 const AppContent = () => {
   const location = useLocation();
-  const isDisRoute = ["/DisDashBoard", "/FinanceDashBoard"].some((route) =>
+  const isDisRoute = ["/DisDashBoard", "/FinanceDashBoard", "/MySchemes", "/HatcheryAdd", "/HistoryFinancialold", "/BudgetScheme"].some((route) =>
     location.pathname.startsWith(route)
   );
 
@@ -36,6 +40,10 @@ const AppContent = () => {
           {/* Dis Routes */}
           <Route path="/DisDashboard" element={<DisDashBoard />} />
           <Route path="/FinanceDashboard" element={<FinanceDashBoard />} />
+          <Route path="/MySchemes" element={<MySchemes />} />
+          <Route path="/HatcheryAdd" element={<HatcheryAdd />} />
+          <Route path="/HistoryFinancialold" element={<HistoryFinancialold />} />
+          <Route path="/BudgetScheme" element={<BudgetScheme />} />
          
           
           
