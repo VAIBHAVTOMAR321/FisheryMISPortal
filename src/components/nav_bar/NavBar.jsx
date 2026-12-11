@@ -60,15 +60,7 @@ function NavBar() {
 
           {/* Navigation */}
           <Nav className="ms-auto align-items-lg-center">
- <Nav.Link
-              as={NavLink}
-              to="/"
-              end
-              className="fisheries-nav-link"
-            >
-   
-   <span className="login-nav-link">Login</span>
-            </Nav.Link>
+
 
          
 
@@ -80,9 +72,10 @@ function NavBar() {
               <FaThLarge />
               <span>MIS Portal</span>
             </div>
-
-          
-          </div>
+            <div className="mis-portal-tagline">
+              <span>Digital</span> • <span>Transparent</span> • <span>Efficient</span>
+            </div>
+</div>
 
         </Navbar.Collapse>
       </Container>

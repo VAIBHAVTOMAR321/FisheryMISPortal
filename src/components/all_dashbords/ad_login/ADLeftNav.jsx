@@ -51,6 +51,92 @@ const ADLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNavClick
         path: "/ADDashBoard",
         active: true,
       },
+      {
+        icon: <FaTachometerAlt />,
+        label: "Our Stats",
+        path: "/ADDashBoard",
+        active: true,
+      },
+       {
+        icon: <FaTachometerAlt />,
+        label: "Fish Stock",
+        path: "/ADDashBoard",
+        active: true,
+      },
+
+      {
+        icon: <FaTachometerAlt />,
+        label: "Our Hatchery",
+        path: "/ADDashBoard",
+        active: true,
+      },
+       {
+        icon: <FaTachometerAlt />,
+        label: "Angling Beats",
+        path: "/ADDashBoard",
+        active: true,
+      },
+      {
+          icon: <FaUsers />,
+          label: "Our Inspector",
+          submenu: [
+            {
+              label: "Inspector List",
+              path: "/ADDashBoard",
+              icon: <FaPlusSquare />,
+            },
+
+            {
+              label: "Block-wise List",
+              path: "/ADDashBoard",
+              icon: <FaPlusSquare />,
+            },
+             {
+              label: "Hatchery List",
+              path: "/ADDashBoard",
+              icon: <FaPlusSquare />,
+            },
+          ],
+        },
+      
+         {
+          icon: <FaUsers />,
+          label: "Farmer",
+          submenu: [
+            {
+              label: "My Farmers",
+              path: "/ADDashBoard",
+              icon: <FaPlusSquare />,
+            },
+
+            {
+              label: "Seed Request",
+              path: "/ADDashBoard",
+              icon: <FaPlusSquare />,
+            },
+             {
+              label: "Feed Request",
+              path: "/ADDashBoard",
+              icon: <FaPlusSquare />,
+            },
+            {
+              label: "Inspectiont",
+              path: "/ADDashBoard",
+              icon: <FaPlusSquare />,
+            },
+              {
+              label: "KCC Application",
+              path: "/ADDashBoard",
+              icon: <FaPlusSquare />,
+            },
+            {
+              label: "Bank/Branch List",
+              path: "/ADDashBoard",
+              icon: <FaPlusSquare />,
+            },
+          ],
+        },
+      
       
       
       
