@@ -1,0 +1,192 @@
+
+/* =====================================
+   FISHERIES MIS NAVBAR
+===================================== */
+
+.fisheries-navbar {
+  width: 100%;
+  min-height: 48px;
+  padding: 2px 0;
+  background: #ffffff;
+
+  box-shadow: 0 3px 15px rgba(0, 30, 75, 0.15);
+  z-index: 1050;
+  transition: all 0.3s ease;
+}
+
+.fisheries-navbar.navbar-scrolled {
+  min-height: 50px;
+  background: #ffffff;
+  box-shadow: 0 5px 18px rgba(0, 25, 65, 0.25);
+}
+
+/* Department Logo */
+
+.fisheries-brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin: 0;
+  padding: 0;
+  text-decoration: none;
+}
+
+.fisheries-logo {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 5px;
+  padding: 2px;
+}
+
+.fisheries-brand-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  line-height: 1.4;
+}
+
+.department-name {
+  color: #172033;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.department-subtitle {
+  color: #667085;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* Navigation Links */
+
+.fisheries-nav-link {
+  color: #07569a !important;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 12px !important;
+  margin: 0 5px;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+.fisheries-nav-link:hover,
+.fisheries-nav-link.active {
+  background: rgba(0, 0, 0, 0.06);
+  color: #07569a !important;
+}
+
+/* MIS Portal Branding */
+
+.mis-portal-brand {
+  margin-left: 25px;
+  padding-left: 25px;
+  border-left: 1px solid rgba(255, 255, 255, 0.35);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.mis-portal-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #172033;
+  font-size: 20px;
+  font-weight: 750;
+}
+
+.mis-portal-title svg {
+  font-size: 19px;
+}
+
+.mis-portal-tagline {
+  margin-top: 3px;
+  color: #667085;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.6px;
+}
+
+.mis-portal-tagline span {
+  color: #f5d15b;
+  padding: 0 3px;
+}
+
+/* Mobile Toggle */
+
+.fisheries-toggler {
+  border: 1px solid rgba(255, 255, 255, 0.7) !important;
+  padding: 5px 9px;
+}
+
+.fisheries-toggler:focus {
+  box-shadow: none !important;
+}
+
+.fisheries-toggler .navbar-toggler-icon {
+  filter: brightness(0) invert(1);
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 991px) {
+  .fisheries-navbar {
+    padding: 8px 0;
+  }
+
+  .fisheries-navbar .navbar-collapse {
+    margin-top: 12px;
+    padding: 12px 15px;
+    background: #07477f;
+    border-radius: 8px;
+  }
+
+  .fisheries-nav-link {
+    margin: 3px 0;
+  }
+
+  .mis-portal-brand {
+    margin: 12px 0 0;
+    padding: 12px 0 0;
+    border-left: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 576px) {
+  .fisheries-logo {
+    width: 43px;
+    height: 43px;
+  }
+
+  .fisheries-brand {
+    gap: 8px;
+  }
+
+  .department-name {
+    font-size: 14px;
+  }
+
+  .department-subtitle {
+    font-size: 10px;
+  }
+
+  .mis-portal-title {
+    font-size: 17px;
+  }
+
+  .mis-portal-tagline {
+    font-size: 10px;
+  }
+
+  .fisheries-toggler {
+    padding: 4px 7px;
+  }
+}
