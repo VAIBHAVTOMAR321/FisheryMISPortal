@@ -16,12 +16,14 @@ import {
   FaUserCircle,
   FaSignOutAlt,
 } from "react-icons/fa";
+import { useAuth } from "../../../context/AuthContext";
 import { useNavigate } from "react-router-dom";
 
 
 
 function FinanceHeader({ toggleSidebar }) {
   const navigate = useNavigate();
+  const { logout } = useAuth();
 
   // State to track if the API itself failed (404/500)
   const [apiError, setApiError] = useState(null);
@@ -51,7 +53,8 @@ function FinanceHeader({ toggleSidebar }) {
 
 
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
+    await logout();
     navigate("/", { replace: true });
   };
 

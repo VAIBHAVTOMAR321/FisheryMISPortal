@@ -38,6 +38,14 @@ export const AuthProvider = ({ children }) => {
     if (refreshTokenData) {
       localStorage.setItem('refreshToken', refreshTokenData);
     }
+
+    // Persist auth data in cookies as well.
+    const cookieBase = 'path=/; SameSite=Lax';
+    document.cookie = `token=${encodeURIComponent(tokenData || '')}; ${cookieBase}`;
+    if (refreshTokenData) {
+      document.cookie = `refreshToken=${encodeURIComponent(refreshTokenData)}; ${cookieBase}`;
+    }
+    document.cookie = `user=${encodeURIComponent(JSON.stringify(userData || {}))}; ${cookieBase}`;
   }, []);
 
   const logout = useCallback(async () => {
@@ -60,6 +68,9 @@ export const AuthProvider = ({ children }) => {
       localStorage.removeItem('user');
       localStorage.removeItem('token');
       localStorage.removeItem('refreshToken');
+      document.cookie = 'token=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT';
+      document.cookie = 'refreshToken=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT';
+      document.cookie = 'user=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT';
     }
   }, []);
 

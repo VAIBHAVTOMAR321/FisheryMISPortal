@@ -297,6 +297,7 @@ function Home() {
       const res = await fetch(LOGIN_API, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
         body: JSON.stringify({
           email_or_phone: form.role === 'Inspector' ? form.mobile : form.username,
           password: form.password,
