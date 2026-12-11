@@ -1,6 +1,6 @@
 /* ===== DRC FOOTER - LIGHT COLOR THEME ===== */
 .drc-footer {
- 
+  background: #1a5276;
   padding: 0 0 0;
   position: relative;
   border-top: 3px solid transparent;
@@ -75,6 +75,7 @@
   font-size: 13px;
   color: #ffff;
   line-height: 1.7;
+  text-align: justify;
   margin-bottom: 16px;
 }
 
@@ -195,6 +196,7 @@
   font-weight: 700;
   color: #fff;
   margin-bottom: 2px;
+  text-align: justify;
 }
 
 .footer-contact-item span {
