@@ -5,14 +5,13 @@ import { Container, Row, Col, Card, Spinner, Alert } from "react-bootstrap";
 
 import { FaCogs, FaProjectDiagram, FaBoxOpen, FaServer, FaCube } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
-import DisTopNav from "./DisTopNav";
-import DisLeftnav from "./DisLeftnav";
-import SecretaryLeftNav from "./SecretaryLeftNav";
-import SecretaryHeader from "./SecretaryHeader";
+import ADLeftNav from "./ADLeftNav";
+import AdHeader from "./AdHeader";
 
 
 
-const SecretaryDashBoard = () => {
+
+const ADDashBoard = () => {
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [isMobile, setIsMobile] = useState(false);
   const [isTablet, setIsTablet] = useState(false);
@@ -34,6 +33,8 @@ const SecretaryDashBoard = () => {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
+ 
+
 
    const toggleSidebar = () => {
      setSidebarOpen(!sidebarOpen);
@@ -41,14 +42,14 @@ const SecretaryDashBoard = () => {
 
    return (
      <div className="dashboard-container">
-       <SecretaryLeftNav
+       <ADLeftNav
          sidebarOpen={sidebarOpen}
          setSidebarOpen={setSidebarOpen}
          isMobile={isMobile}
          isTablet={isTablet}
        />
        <div className="main-content-dash">
-         <SecretaryHeader toggleSidebar={toggleSidebar} />
+         <AdHeader toggleSidebar={toggleSidebar} />
 
          <Container fluid className="dashboard-box mt-3">
           DashBoard Content
@@ -58,4 +59,4 @@ const SecretaryDashBoard = () => {
    );
 };
 
-export default SecretaryDashBoard;
+export default ADDashBoard;

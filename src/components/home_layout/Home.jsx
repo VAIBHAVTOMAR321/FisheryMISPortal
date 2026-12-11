@@ -4,6 +4,7 @@ import { Form, Button } from 'react-bootstrap';
 import {
   FaChartLine,
   FaCoins,
+  FaEnvelope,
   FaFish,
   FaFileAlt,
   FaHandsHelping,
@@ -275,11 +276,13 @@ function Home() {
   const deputyDirectorOptions = activeRoleUsers
     ? toUserOptions(activeRoleUsers['Deputy Director'] || activeRoleUsers.DeputyDirector)
     : REGION_OPTIONS;
-  const districtOptions = activeRoleUsers
+  const apiDistrictOptions = activeRoleUsers
     ? toUserOptions(activeRoleUsers.district || activeRoleUsers.districts).map(
         (option) => option.value
       )
-    : INSPECTOR_DISTRICTS;
+    : [];
+  const districtOptions =
+    apiDistrictOptions.length > 0 ? apiDistrictOptions : INSPECTOR_DISTRICTS;
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -307,14 +310,26 @@ function Home() {
         },
         credentials: 'include',
         body: JSON.stringify({
-          email_or_phone: form.role === 'Inspector' ? form.mobile : form.username,
+          ...(['AD', 'Deputy Director', 'Secretary'].includes(form.role)
+            ? { username: form.username }
+            : { email_or_phone: form.role === 'Inspector' ? form.mobile : form.username }),
           password: form.password,
           role: API_ROLE_NAMES[form.role] || form.role,
         }),
       });
 
-      const parsedData = await res.json().catch(() => ({}));
-      const data = parsedData && typeof parsedData === 'object' ? parsedData : {};
+      let data = {};
+      let rawBody = '';
+      try {
+        data = await res.json();
+        if (typeof data !== 'object' || data === null) data = {};
+      } catch {
+        try {
+          rawBody = await res.text();
+        } catch {
+          rawBody = '';
+        }
+      }
       const responseUser = data.user || data.data?.user || data.data || data;
       const parsedResponseUser = responseUser && typeof responseUser === 'object'
         ? {
@@ -334,7 +349,15 @@ function Home() {
         !data.error;
 
       if (!isSuccess) {
-        setError(data.message || data.detail || `Login failed (${res.status}). Please try again.`);
+        const backendMessage =
+          data.message ||
+          data.detail ||
+          data.error ||
+          (Array.isArray(data.non_field_errors) && data.non_field_errors[0]) ||
+          (Array.isArray(data.errors) && data.errors[0]) ||
+          (rawBody ? rawBody.trim() : '') ||
+          `Login failed (${res.status}). Please try again.`;
+        setError(backendMessage);
         return;
       }
 
@@ -359,6 +382,8 @@ function Home() {
         navigate('/SecretaryDashBoard');
       } else if (form.role === 'Finance') {
         navigate('/FinanceDashBoard');
+      } else if (form.role === 'AD') {
+        navigate('/ADDashBoard');
       } else {
         navigate('/DisDashboard');
       }
@@ -458,7 +483,7 @@ function Home() {
       case 'AD':
         return (
           <>
-            <label className="form-label">Select District</label>
+          
             <select
               name="username"
               className="form-control"
@@ -502,23 +527,47 @@ function Home() {
             <FaUserShield className="brand-icon" />
             <span className="brand-text">MIS Portal</span>
           </div>
-          <h1 className="login-title">Fisheries MIS Portal</h1>
+          <h1 className="login-title">
+            <span>Fisheries</span> <strong>MIS Portal</strong>
+          </h1>
           <p className="login-desc">
-            Management Information System for Fisheries Department, Uttarakhand
+            Management <span>|</span> Information <span>|</span> System for Fisheries Department, Uttarakhand
           </p>
           <p className="login-desc login-desc-sm">
-            Empowering fisheries administration with digital workflows, real-time data and citizen-centric services for sustainable fisheries development.
+            Empowering fisheries administration with digital solutions for a sustainable and prosperous Uttarakhand.
           </p>
+          <div className="hero-feature-grid" aria-label="Portal highlights">
+            {KEY_FEATURES.slice(0, 4).map((feature) => {
+              const FeatureIcon = feature.icon;
+              return (
+                <div className="hero-feature-card" key={feature.id}>
+                  <span className="hero-feature-icon" aria-hidden="true">
+                    <FeatureIcon />
+                  </span>
+                  <span>
+                    <strong>{feature.title}</strong>
+                    <small>{feature.description}</small>
+                  </span>
+                </div>
+              );
+            })}
+          </div>
         </div>
 
         <div className="login-side login-right">
           <div className="login-card">
-            <h2 className="card-title">Sign In</h2>
-            <p className="card-subtitle">Enter your credentials below</p>
+            <div className="login-card-heading">
+              <span className="login-card-icon" aria-hidden="true">
+                <FaLock />
+              </span>
+              <div>
+                <h2 className="card-title">{form.role} Login</h2>
+                <p className="card-subtitle">Select Role</p>
+              </div>
+            </div>
 
             <form onSubmit={handleSubmit} className="login-form">
               <div className="role-group">
-                <label className="role-label">Select Role</label>
                 <div className="role-options">
                   {ROLES.map((role) => (
                     <label key={role.value} className="role-option">
@@ -540,25 +589,33 @@ function Home() {
                   <label className="form-label">
                     {form.role === 'Deputy Director'
                       ? 'Select Region User'
-                      : ['Farmer', 'Finance'].includes(form.role)
+                      : ['Farmer', 'Finance', 'AD'].includes(form.role)
                         ? 'Email or Phone'
                         : 'Select User'}
                   </label>
-                  {renderRoleSelector()}
+                  <div className="input-with-icon">
+                    {['Farmer', 'Finance'].includes(form.role) && (
+                      <FaEnvelope aria-hidden="true" />
+                    )}
+                    {renderRoleSelector()}
+                  </div>
                 </div>
 
                 <div className="field-group">
                   <label className="form-label">
                     <FaLock className="field-icon" /> Password
                   </label>
-                  <Form.Control
-                    type="password"
-                    name="password"
-                    placeholder="Enter your password"
-                    value={form.password}
-                    onChange={handleChange}
-                    required
-                  />
+                  <div className="input-with-icon">
+                    <FaLock aria-hidden="true" />
+                    <Form.Control
+                      type="password"
+                      name="password"
+                      placeholder="Enter your password"
+                      value={form.password}
+                      onChange={handleChange}
+                      required
+                    />
+                  </div>
                 </div>
 
                 {form.role === 'Inspector' && (

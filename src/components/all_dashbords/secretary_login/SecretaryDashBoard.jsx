@@ -5,9 +5,10 @@ import { Container, Row, Col, Card, Spinner, Alert } from "react-bootstrap";
 
 import { FaCogs, FaProjectDiagram, FaBoxOpen, FaServer, FaCube } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
+import DisTopNav from "./DisTopNav";
+import DisLeftnav from "./DisLeftnav";
 import SecretaryLeftNav from "./SecretaryLeftNav";
 import SecretaryHeader from "./SecretaryHeader";
-
 
 
 

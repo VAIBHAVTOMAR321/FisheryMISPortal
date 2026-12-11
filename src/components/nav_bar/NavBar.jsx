@@ -2,7 +2,7 @@
 import React, { useState, useEffect } from "react";
 import { Navbar, Nav, Container } from "react-bootstrap";
 import { NavLink, Link } from "react-router-dom";
-import { FaThLarge } from "react-icons/fa";
+import { FaHome, FaSignInAlt, FaThLarge } from "react-icons/fa";
 
 import ukLogo from "../../assets/images/uk_logo.jpeg";
 import "./NavBar.css";
@@ -66,17 +66,11 @@ function NavBar() {
               end
               className="fisheries-nav-link"
             >
-              Home
+   
+   <span className="login-nav-link">Login</span>
             </Nav.Link>
 
-            <Nav.Link
-              as={NavLink}
-              to="/Login"
-              end
-              className="fisheries-nav-link"
-            >
-              Login
-            </Nav.Link>
+         
 
           </Nav>
 

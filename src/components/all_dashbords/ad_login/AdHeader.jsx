@@ -20,7 +20,7 @@ import { useNavigate } from "react-router-dom";
 
 
 
-function SecretaryHeader({ toggleSidebar }) {
+function AdHeader({ toggleSidebar }) {
   const navigate = useNavigate();
 
   // State to track if the API itself failed (404/500)
@@ -128,4 +128,4 @@ function SecretaryHeader({ toggleSidebar }) {
     );
   }
   
-  export default SecretaryHeader;
+  export default AdHeader;

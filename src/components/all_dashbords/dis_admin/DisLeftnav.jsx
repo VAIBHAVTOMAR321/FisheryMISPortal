@@ -5,41 +5,14 @@ import {
   FaSignOutAlt,
   FaChevronDown,
   FaChevronRight,
-  FaImages,
-  FaUsers,
-  FaBook,
-  FaBuilding,
-  FaImage,
-  FaTools,
-  FaComments, 
-  FaCube,
-  FaProjectDiagram,
-  FaServer,
-  FaUserCircle,
-  FaCalendarAlt,
-  FaPlusSquare,
-  FaEdit,
-  FaMusic,
-  FaGlassCheers,
-  FaIndustry,
-  FaQuestionCircle,
-  FaTrophy,
-  FaBriefcase,
-  FaGraduationCap, 
-  FaUsersCog, // Added for Our Team icon
-  FaTasks,
-  FaClock
+  
 } from "react-icons/fa";
 
 import "../../../../src/assets/css/adminleftnav.css";
 
 
 import { Link, useNavigate, useLocation } from "react-router-dom";
-import {
-  FaInfoCircle,
-  FaBullseye,
-  
-} from "react-icons/fa";
+
 
 
 
