@@ -56,26 +56,26 @@ const ADLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNavClick
       {
         icon: <FaTachometerAlt />,
         label: "Our Stats",
-        path: "/ADDashBoard",
+        path: "/StatsEntryHistory",
         active: true,
       },
        {
         icon: <FaTachometerAlt />,
         label: "Fish Stock",
-        path: "/ADDashBoard",
+        path: "/FishStock",
         active: true,
       },
 
       {
         icon: <FaTachometerAlt />,
         label: "Our Hatchery",
-        path: "/ADDashBoard",
+        path: "/OurHatcheries",
         active: true,
       },
        {
         icon: <FaTachometerAlt />,
         label: "Angling Beats",
-        path: "/ADDashBoard",
+        path: "/AnglingBeats",
         active: true,
       },
       {
@@ -107,23 +107,23 @@ const ADLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNavClick
           submenu: [
             {
               label: "My Farmers",
-              path: "/ADDashBoard",
+              path: "/FarmerList",
               icon: <FaPlusSquare />,
             },
 
             {
               label: "Seed Request",
-              path: "/ADDashBoard",
+              path: "/SeedRequest",
               icon: <FaPlusSquare />,
             },
              {
               label: "Feed Request",
-              path: "/ADDashBoard",
+              path: "/FeedRequest",
               icon: <FaPlusSquare />,
             },
             {
               label: "Inspectiont",
-              path: "/ADDashBoard",
+              path: "/InspectionDetails",
               icon: <FaPlusSquare />,
             },
               
@@ -136,23 +136,23 @@ const ADLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNavClick
           submenu: [
             {
               label: "District Sector Budget",
-              path: "/ADDashBoard",
+              path: "/DistrictSectorBudget",
               icon: <FaPlusSquare />,
             },
   {
               label: "District Exp./Ach.",
-              path: "/ADDashBoard",
+              path: "/BudgetDistrictExpenditure",
               icon: <FaPlusSquare />,
             },
   
   {
               label: "Physical Log",
-              path: "/ADDashBoard",
+              path: "/BudgetReportPhysical",
               icon: <FaPlusSquare />,
             },
             {
               label: "Financial Log",
-              path: "/ADDashBoard",
+              path: "/BudgetReportFinancial",
               icon: <FaPlusSquare />,
             },
 

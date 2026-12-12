@@ -26,12 +26,24 @@ import HatcheryList from "./components/all_dashbords/ad_login/our_inspector/Hatc
 import InspectorList from "./components/all_dashbords/ad_login/our_inspector/InspectorList";
 import BlockwiseList from "./components/all_dashbords/ad_login/our_inspector/BlockwiseList";
 import HistoryPhysicalold from "./components/all_dashbords/finance_login/budget_history_old/HistoryPhysicalold";
+import DistrictSectorBudget from "./components/all_dashbords/ad_login/financial_budget/DistrictSectorBudget";
+import BudgetReportFinancial from "./components/all_dashbords/ad_login/financial_budget/BudgetReportFinancial";
+import BudgetReportPhysical from "./components/all_dashbords/ad_login/financial_budget/BudgetReportPhysical";
+import BudgetDistrictExpenditure from "./components/all_dashbords/ad_login/financial_budget/BudgetDistrictExpenditure";
+import FarmerList from "./components/all_dashbords/ad_login/farmer/FarmerList";
+import FeedRequest from "./components/all_dashbords/ad_login/farmer/FeedRequest";
+import SeedRequest from "./components/all_dashbords/ad_login/farmer/SeedRequest";
+import InspectionDetails from "./components/all_dashbords/ad_login/farmer/InspectionDetails";
+import AnglingBeats from "./components/all_dashbords/ad_login/entry_history/AnglingBeats";
+import FishStock from "./components/all_dashbords/ad_login/entry_history/FishStock";
+import OurHatcheries from "./components/all_dashbords/ad_login/entry_history/OurHatcheries";
+import StatsEntryHistory from "./components/all_dashbords/ad_login/entry_history/StatsEntryHistory";
 
 
 // A wrapper component to conditionally render the NavBar
 const AppContent = () => {
   const location = useLocation();
-  const isDisRoute = ["/DisDashboard", "/FinanceDashBoard", "/MySchemes", "/HatcheryAdd", "/HistoryFinancialold", "/BudgetScheme", "/DistrictBudget", "/ADDashBoard", "/ComponentBudgetPhy", "/HatcheryList", "/InspectorList", "/BlockwiseList", "/HistoryPhysicalold"].some((route) =>
+  const isDisRoute = ["/DisDashboard", "/FinanceDashBoard", "/MySchemes", "/HatcheryAdd", "/HistoryFinancialold", "/BudgetScheme", "/DistrictBudget", "/ADDashBoard", "/ComponentBudgetPhy", "/HatcheryList", "/InspectorList", "/BlockwiseList", "/HistoryPhysicalold", "/DistrictSectorBudget", "/BudgetReportFinancial", "/BudgetReportPhysical", "/BudgetDistrictExpenditure", "/StatsEntryHistory","/AnglingBeats","/FishStock","/OurHatcheries"].some((route) =>
     location.pathname.startsWith(route)
   );
 
@@ -58,6 +70,19 @@ const AppContent = () => {
           <Route path="/BlockwiseList" element={<BlockwiseList />} />
           <Route path="/InspectorList" element={<InspectorList />} />
           <Route path="/HistoryPhysicalold" element={<HistoryPhysicalold />} />
+          <Route path="/BudgetDistrictExpenditure" element={<BudgetDistrictExpenditure />} />
+          <Route path="/BudgetReportPhysical" element={<BudgetReportPhysical />} />
+          <Route path="/BudgetReportFinancial" element={<BudgetReportFinancial />} />
+          <Route path="/DistrictSectorBudget" element={<DistrictSectorBudget />} />
+          <Route path="/FarmerList" element={<FarmerList />} />
+          <Route path="/FeedRequest" element={<FeedRequest />} />
+          <Route path="/InspectionDetails" element={<InspectionDetails />} />
+          <Route path="/SeedRequest" element={<SeedRequest />} />
+          <Route path="/AnglingBeats" element={<AnglingBeats />} />
+          <Route path="/FishStock" element={<FishStock />} />
+          <Route path="/OurHatcheries" element={<OurHatcheries />} />
+          <Route path="/StatsEntryHistory" element={<StatsEntryHistory />} />
+
           
          
           
