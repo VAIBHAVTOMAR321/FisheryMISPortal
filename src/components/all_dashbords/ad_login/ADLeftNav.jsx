@@ -5,9 +5,23 @@ import {
   FaSignOutAlt,
   FaChevronDown,
   FaChevronRight,
+  FaChartBar,
+  FaFish,
+  FaEgg,
+  FaMapMarkedAlt,
+  FaUserTie,
+  FaListUl,
+  FaMap,
+  FaUserFriends,
   FaUsers,
-  FaPlusSquare,
-  
+  FaSeedling,
+  FaBoxOpen,
+  FaClipboardCheck,
+  FaWallet,
+  FaPiggyBank,
+  FaChartLine,
+  FaFileAlt,
+  FaFileInvoiceDollar,
 } from "react-icons/fa";
 import "../ad_login/adleftnav.css";
 
@@ -54,106 +68,106 @@ const ADLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNavClick
         active: true,
       },
       {
-        icon: <FaTachometerAlt />,
+        icon: <FaChartBar />,
         label: "Our Stats",
-        path: "/ADDashBoard",
+        path: "/StatsEntryHistory",
         active: true,
       },
        {
-        icon: <FaTachometerAlt />,
+        icon: <FaFish />,
         label: "Fish Stock",
-        path: "/ADDashBoard",
+        path: "/FishStock",
         active: true,
       },
 
       {
-        icon: <FaTachometerAlt />,
+        icon: <FaEgg />,
         label: "Our Hatchery",
-        path: "/ADDashBoard",
+        path: "/OurHatcheries",
         active: true,
       },
        {
-        icon: <FaTachometerAlt />,
+        icon: <FaMapMarkedAlt />,
         label: "Angling Beats",
-        path: "/ADDashBoard",
+        path: "/AnglingBeats",
         active: true,
       },
       {
-          icon: <FaUsers />,
+          icon: <FaUserTie />,
           label: "Our Inspector",
           submenu: [
             {
               label: "Inspector List",
               path: "/InspectorList",
-              icon: <FaPlusSquare />,
+              icon: <FaListUl />,
             },
 
             {
               label: "Block-wise List",
               path: "/BlockwiseList",
-              icon: <FaPlusSquare />,
+              icon: <FaMap />,
             },
              {
               label: "Hatchery List",
               path: "/HatcheryList",
-              icon: <FaPlusSquare />,
+              icon: <FaEgg />,
             },
           ],
         },
       
          {
-          icon: <FaUsers />,
+          icon: <FaUserFriends />,
           label: "Farmer",
           submenu: [
             {
               label: "My Farmers",
-              path: "/ADDashBoard",
-              icon: <FaPlusSquare />,
+              path: "/FarmerList",
+              icon: <FaUsers />,
             },
 
             {
               label: "Seed Request",
-              path: "/ADDashBoard",
-              icon: <FaPlusSquare />,
+              path: "/SeedRequest",
+              icon: <FaSeedling />,
             },
              {
               label: "Feed Request",
-              path: "/ADDashBoard",
-              icon: <FaPlusSquare />,
+              path: "/FeedRequest",
+              icon: <FaBoxOpen />,
             },
             {
-              label: "Inspectiont",
-              path: "/ADDashBoard",
-              icon: <FaPlusSquare />,
+              label: "Inspection",
+              path: "/InspectionDetails",
+              icon: <FaClipboardCheck />,
             },
               
           ],
         },
 
           {
-          icon: <FaUsers />,
+          icon: <FaWallet />,
           label: "Financial Budget",
           submenu: [
             {
               label: "District Sector Budget",
-              path: "/ADDashBoard",
-              icon: <FaPlusSquare />,
+              path: "/DistrictSectorBudget",
+              icon: <FaPiggyBank />,
             },
   {
               label: "District Exp./Ach.",
-              path: "/ADDashBoard",
-              icon: <FaPlusSquare />,
+              path: "/BudgetDistrictExpenditure",
+              icon: <FaChartLine />,
             },
   
   {
               label: "Physical Log",
-              path: "/ADDashBoard",
-              icon: <FaPlusSquare />,
+              path: "/BudgetReportPhysical",
+              icon: <FaFileAlt />,
             },
             {
               label: "Financial Log",
-              path: "/ADDashBoard",
-              icon: <FaPlusSquare />,
+              path: "/BudgetReportFinancial",
+              icon: <FaFileInvoiceDollar />,
             },
 
            
