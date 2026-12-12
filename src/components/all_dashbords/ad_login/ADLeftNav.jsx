@@ -5,9 +5,23 @@ import {
   FaSignOutAlt,
   FaChevronDown,
   FaChevronRight,
+  FaChartBar,
+  FaFish,
+  FaEgg,
+  FaMapMarkedAlt,
+  FaUserTie,
+  FaListUl,
+  FaMap,
+  FaUserFriends,
   FaUsers,
-  FaPlusSquare,
-  
+  FaSeedling,
+  FaBoxOpen,
+  FaClipboardCheck,
+  FaWallet,
+  FaPiggyBank,
+  FaChartLine,
+  FaFileAlt,
+  FaFileInvoiceDollar,
 } from "react-icons/fa";
 import "../ad_login/adleftnav.css";
 
@@ -54,106 +68,106 @@ const ADLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNavClick
         active: true,
       },
       {
-        icon: <FaTachometerAlt />,
+        icon: <FaChartBar />,
         label: "Our Stats",
         path: "/StatsEntryHistory",
         active: true,
       },
        {
-        icon: <FaTachometerAlt />,
+        icon: <FaFish />,
         label: "Fish Stock",
         path: "/FishStock",
         active: true,
       },
 
       {
-        icon: <FaTachometerAlt />,
+        icon: <FaEgg />,
         label: "Our Hatchery",
         path: "/OurHatcheries",
         active: true,
       },
        {
-        icon: <FaTachometerAlt />,
+        icon: <FaMapMarkedAlt />,
         label: "Angling Beats",
         path: "/AnglingBeats",
         active: true,
       },
       {
-          icon: <FaUsers />,
+          icon: <FaUserTie />,
           label: "Our Inspector",
           submenu: [
             {
               label: "Inspector List",
               path: "/InspectorList",
-              icon: <FaPlusSquare />,
+              icon: <FaListUl />,
             },
 
             {
               label: "Block-wise List",
               path: "/BlockwiseList",
-              icon: <FaPlusSquare />,
+              icon: <FaMap />,
             },
              {
               label: "Hatchery List",
               path: "/HatcheryList",
-              icon: <FaPlusSquare />,
+              icon: <FaEgg />,
             },
           ],
         },
       
          {
-          icon: <FaUsers />,
+          icon: <FaUserFriends />,
           label: "Farmer",
           submenu: [
             {
               label: "My Farmers",
               path: "/FarmerList",
-              icon: <FaPlusSquare />,
+              icon: <FaUsers />,
             },
 
             {
               label: "Seed Request",
               path: "/SeedRequest",
-              icon: <FaPlusSquare />,
+              icon: <FaSeedling />,
             },
              {
               label: "Feed Request",
               path: "/FeedRequest",
-              icon: <FaPlusSquare />,
+              icon: <FaBoxOpen />,
             },
             {
-              label: "Inspectiont",
+              label: "Inspection",
               path: "/InspectionDetails",
-              icon: <FaPlusSquare />,
+              icon: <FaClipboardCheck />,
             },
               
           ],
         },
 
           {
-          icon: <FaUsers />,
+          icon: <FaWallet />,
           label: "Financial Budget",
           submenu: [
             {
               label: "District Sector Budget",
               path: "/DistrictSectorBudget",
-              icon: <FaPlusSquare />,
+              icon: <FaPiggyBank />,
             },
   {
               label: "District Exp./Ach.",
               path: "/BudgetDistrictExpenditure",
-              icon: <FaPlusSquare />,
+              icon: <FaChartLine />,
             },
   
   {
               label: "Physical Log",
               path: "/BudgetReportPhysical",
-              icon: <FaPlusSquare />,
+              icon: <FaFileAlt />,
             },
             {
               label: "Financial Log",
               path: "/BudgetReportFinancial",
-              icon: <FaPlusSquare />,
+              icon: <FaFileInvoiceDollar />,
             },
 
            
