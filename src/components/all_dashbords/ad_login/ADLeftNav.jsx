@@ -84,18 +84,18 @@ const ADLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNavClick
           submenu: [
             {
               label: "Inspector List",
-              path: "/ADDashBoard",
+              path: "/InspectorList",
               icon: <FaPlusSquare />,
             },
 
             {
               label: "Block-wise List",
-              path: "/ADDashBoard",
+              path: "/BlockwiseList",
               icon: <FaPlusSquare />,
             },
              {
               label: "Hatchery List",
-              path: "/ADDashBoard",
+              path: "/HatcheryList",
               icon: <FaPlusSquare />,
             },
           ],
