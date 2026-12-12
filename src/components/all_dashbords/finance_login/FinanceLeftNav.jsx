@@ -92,11 +92,16 @@ const FinanceLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNav
   },
     {
     icon: <FaUsers />,
-    label: "Budget Allotment 2026-27",
+    label: "Budget Allotment",
     submenu: [
       {
         label: "Schemes Budget",
         path: "/BudgetScheme",
+        icon: <FaPlusSquare />,
+      },
+      {
+        label: "District Budget",
+        path: "/DistrictBudget",
         icon: <FaPlusSquare />,
       },
     ],

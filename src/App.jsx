@@ -19,13 +19,14 @@ import MySchemes from "./components/all_dashbords/finance_login/my_scheme/MySche
 import HatcheryAdd from "./components/all_dashbords/finance_login/hatchery_details/HatcheryAdd";
 import HistoryFinancialold from "./components/all_dashbords/finance_login/budget_history_old/HistoryFinancialold";
 import BudgetScheme from "./components/all_dashbords/finance_login/budget_allotment 2026-27/BudgetScheme";
+import DistrictBudget from "./components/all_dashbords/finance_login/budget_allotment 2026-27/DistrictBudget";
 import ADDashBoard from "./components/all_dashbords/ad_login/ADDashBoard";
 
 
 // A wrapper component to conditionally render the NavBar
 const AppContent = () => {
   const location = useLocation();
-  const isDisRoute = ["/DisDashboard", "/FinanceDashBoard", "/MySchemes", "/HatcheryAdd", "/HistoryFinancialold", "/BudgetScheme", "/ADDashBoard"].some((route) =>
+  const isDisRoute = ["/DisDashboard", "/FinanceDashBoard", "/MySchemes", "/HatcheryAdd", "/HistoryFinancialold", "/BudgetScheme", "/DistrictBudget", "/ADDashBoard"].some((route) =>
     location.pathname.startsWith(route)
   );
 
@@ -46,6 +47,7 @@ const AppContent = () => {
           <Route path="/HatcheryAdd" element={<HatcheryAdd />} />
           <Route path="/HistoryFinancialold" element={<HistoryFinancialold />} />
           <Route path="/BudgetScheme" element={<BudgetScheme />} />
+          <Route path="/DistrictBudget" element={<DistrictBudget />} />
          
           
           
