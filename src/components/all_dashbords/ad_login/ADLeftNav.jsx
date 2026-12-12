@@ -5,6 +5,8 @@ import {
   FaSignOutAlt,
   FaChevronDown,
   FaChevronRight,
+  FaUsers,
+  FaPlusSquare,
   
 } from "react-icons/fa";
 import "../ad_login/adleftnav.css";
@@ -124,16 +126,37 @@ const ADLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNavClick
               path: "/ADDashBoard",
               icon: <FaPlusSquare />,
             },
-              {
-              label: "KCC Application",
+              
+          ],
+        },
+
+          {
+          icon: <FaUsers />,
+          label: "Financial Budget",
+          submenu: [
+            {
+              label: "District Sector Budget",
+              path: "/ADDashBoard",
+              icon: <FaPlusSquare />,
+            },
+  {
+              label: "District Exp./Ach.",
+              path: "/ADDashBoard",
+              icon: <FaPlusSquare />,
+            },
+  
+  {
+              label: "Physical Log",
               path: "/ADDashBoard",
               icon: <FaPlusSquare />,
             },
             {
-              label: "Bank/Branch List",
+              label: "Financial Log",
               path: "/ADDashBoard",
               icon: <FaPlusSquare />,
             },
+
+           
           ],
         },
       
