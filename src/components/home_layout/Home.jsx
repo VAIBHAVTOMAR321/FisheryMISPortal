@@ -338,6 +338,12 @@ function Home() {
             role: responseUser.role,
             unique_id: responseUser.unique_id,
             full_name: responseUser.full_name,
+            district:
+              responseUser.district ??
+              responseUser.district_name ??
+              data.district ??
+              data.data?.district ??
+              "",
             message: responseUser.message,
           }
         : {};

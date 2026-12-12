@@ -8,6 +8,27 @@ const LOGOUT_API = apiUrl('logout/');
 
 let refreshRequest = null;
 
+const getDistrictName = (value) => {
+  if (typeof value === 'string') return value.trim();
+  if (value && typeof value === 'object') {
+    return String(value.district || value.name || '').trim();
+  }
+  return '';
+};
+
+const normalizeUser = (userData) => {
+  if (!userData || typeof userData !== 'object') return null;
+
+  const district =
+    getDistrictName(userData.district) ||
+    getDistrictName(userData.district_name) ||
+    (String(userData.role || userData.user_type || '').toLowerCase() === 'district'
+      ? getDistrictName(userData.username)
+      : '');
+
+  return district ? { ...userData, district } : userData;
+};
+
 const clearLegacyAuthData = () => {
   localStorage.removeItem('user');
   localStorage.removeItem('token');
@@ -68,7 +89,7 @@ export const AuthProvider = ({ children }) => {
 
         setToken(accessToken);
         if (refreshedUser) {
-          setUser(refreshedUser);
+          setUser(normalizeUser(refreshedUser));
         }
         setIsAuthenticated(true);
 
@@ -113,7 +134,7 @@ export const AuthProvider = ({ children }) => {
 
   const login = useCallback((userData, accessToken) => {
     clearLegacyAuthData();
-    setUser(userData || null);
+    setUser(normalizeUser(userData));
     setToken(accessToken || null);
     setIsAuthenticated(true);
   }, []);

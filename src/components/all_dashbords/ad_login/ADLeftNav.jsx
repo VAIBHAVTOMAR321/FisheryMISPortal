@@ -32,7 +32,7 @@ import { Link, useNavigate, useLocation } from "react-router-dom";
 
 
 
-const ADLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNavClick }) => {
+const ADLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNavClick, userRole = "admin", logout }) => {
   
   const navigate = useNavigate();
   const location = useLocation();
@@ -202,11 +202,11 @@ const ADLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNavClick
 
         <Nav className="sidebar-nav flex-column">
           
-         {menuItems
-  .filter(item =>
-    item.allowedRoles ? item.allowedRoles.includes(userRole) : true
-  )
-  .map((item, index) => (
+{menuItems
+      .filter(item =>
+        item.allowedRoles ? item.allowedRoles.includes(userRole) : true
+      )
+      .map((item, index) => (
     <div key={index}>
       {/* If submenu exists */}
       {item.submenu ? (
@@ -260,8 +260,8 @@ const ADLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNavClick
             onClick={() => {
               if (typeof logout === "function") {
                 logout();
-                navigate("/login");
               }
+              navigate("/login");
             }}
           >
             <span className="nav-icon">
