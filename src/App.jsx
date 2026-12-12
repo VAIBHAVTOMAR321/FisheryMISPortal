@@ -30,6 +30,7 @@ import DistrictSectorBudget from "./components/all_dashbords/ad_login/financial_
 import BudgetReportFinancial from "./components/all_dashbords/ad_login/financial_budget/BudgetReportFinancial";
 import BudgetReportPhysical from "./components/all_dashbords/ad_login/financial_budget/BudgetReportPhysical";
 import BudgetDistrictExpenditure from "./components/all_dashbords/ad_login/financial_budget/BudgetDistrictExpenditure";
+import BudgetBlockAllotment from "./components/all_dashbords/ad_login/financial_budget/BudgetBlockAllotment";
 import FarmerList from "./components/all_dashbords/ad_login/farmer/FarmerList";
 import FeedRequest from "./components/all_dashbords/ad_login/farmer/FeedRequest";
 import SeedRequest from "./components/all_dashbords/ad_login/farmer/SeedRequest";
@@ -43,7 +44,7 @@ import StatsEntryHistory from "./components/all_dashbords/ad_login/entry_history
 // A wrapper component to conditionally render the NavBar
 const AppContent = () => {
   const location = useLocation();
-  const isDisRoute = ["/DisDashboard", "/FinanceDashBoard", "/MySchemes", "/HatcheryAdd", "/HistoryFinancialold", "/BudgetScheme", "/DistrictBudget", "/ADDashBoard", "/ComponentBudgetPhy", "/HatcheryList", "/InspectorList", "/BlockwiseList", "/HistoryPhysicalold", "/DistrictSectorBudget", "/BudgetReportFinancial", "/BudgetReportPhysical", "/BudgetDistrictExpenditure", "/StatsEntryHistory","/AnglingBeats","/FishStock","/OurHatcheries"].some((route) =>
+  const isDisRoute = ["/DisDashboard", "/FinanceDashBoard", "/MySchemes", "/HatcheryAdd", "/HistoryFinancialold", "/BudgetScheme", "/DistrictBudget", "/ADDashBoard", "/ComponentBudgetPhy", "/HatcheryList", "/InspectorList", "/BlockwiseList", "/HistoryPhysicalold", "/DistrictSectorBudget", "/BudgetReportFinancial", "/BudgetReportPhysical", "/BudgetDistrictExpenditure", "/BudgetBlockAllotment", "/StatsEntryHistory","/AnglingBeats","/FishStock","/OurHatcheries"].some((route) =>
     location.pathname.startsWith(route)
   );
 
@@ -71,6 +72,7 @@ const AppContent = () => {
           <Route path="/InspectorList" element={<InspectorList />} />
           <Route path="/HistoryPhysicalold" element={<HistoryPhysicalold />} />
           <Route path="/BudgetDistrictExpenditure" element={<BudgetDistrictExpenditure />} />
+          <Route path="/BudgetBlockAllotment" element={<BudgetBlockAllotment />} />
           <Route path="/BudgetReportPhysical" element={<BudgetReportPhysical />} />
           <Route path="/BudgetReportFinancial" element={<BudgetReportFinancial />} />
           <Route path="/DistrictSectorBudget" element={<DistrictSectorBudget />} />

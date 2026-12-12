@@ -158,6 +158,11 @@ const ADLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNavClick
               path: "/BudgetDistrictExpenditure",
               icon: <FaChartLine />,
             },
+            {
+              label: "Budget Allot to Block.",
+              path: "/BudgetBlockAllotment",
+              icon: <FaChartLine />,
+            },
   
   {
               label: "Physical Log",
