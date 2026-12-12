@@ -301,6 +301,7 @@
   padding: 14px 18px;
   background: #fafbfd;
   border-bottom: 1px solid #edf0f3;
+  flex-wrap: wrap;
 }
 
 .budget-register-search {
@@ -351,7 +352,7 @@
 }
 
 .budget-register-table {
-  min-width: 1100px;
+  min-width: 1200px;
   vertical-align: middle;
   font-size: 11px;
 }
@@ -867,6 +868,44 @@
   min-height: 37px;
 }
 
+.physical-entry-actions {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+}
+
+.physical-add-entry-btn,
+.physical-remove-entry-btn {
+  height: 29px;
+  width: 29px;
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  border-radius: 5px !important;
+  font-size: 10px !important;
+}
+
+.physical-add-entry-btn {
+  color: #383be8 !important;
+  background: #f0f1ff !important;
+  border: 1px solid #dfe1ff !important;
+}
+
+.physical-add-entry-btn:hover:not(:disabled) {
+  background: #e2e4ff !important;
+}
+
+.physical-remove-entry-btn {
+  color: #bd4b55 !important;
+  background: #fff0f0 !important;
+  border: 1px solid #f5dddd !important;
+}
+
+.physical-remove-entry-btn:hover:not(:disabled) {
+  background: #ffe2e2 !important;
+}
+
 .physical-component-info strong {
   display: block;
   font-size: 11px;
@@ -1054,7 +1093,7 @@
   }
 
   .budget-register-table {
-    min-width: 1150px;
+    min-width: 1250px;
   }
 }
 

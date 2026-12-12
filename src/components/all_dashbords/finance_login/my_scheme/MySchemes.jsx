@@ -26,11 +26,17 @@ import {
 import FinanceLeftNav from "../FinanceLeftNav";
 import FinanceHeader from "../FinanceHeader";
 import { useAuth } from "../../../../context/AuthContext";
-import { apiUrl } from "../../../../api";
+import { apiUrl, getCurrentFinancialYear } from "../../../../api";
 import "./MySchemes.css";
 
 const API_URL = apiUrl("schemes/");
 const COMPONENT_API_URL = apiUrl("components/");
+const currentFinancialYear = getCurrentFinancialYear();
+
+const getFinancialYearValue = (value) => {
+  const financialYear = String(value ?? "").trim();
+  return financialYear || "Unassigned";
+};
 
 const UNIT_OPTIONS = [
   "Amount",
@@ -72,6 +78,9 @@ const MySchemes = () => {
   const [search, setSearch] = useState("");
   const [filterType, setFilterType] = useState("All");
   const [filterStatus, setFilterStatus] = useState("All");
+  const [filterFinancialYear, setFilterFinancialYear] = useState(
+    currentFinancialYear
+  );
 
   // Scheme modal
   const [showSchemeModal, setShowSchemeModal] = useState(false);
@@ -79,7 +88,8 @@ const MySchemes = () => {
 
   const [schemeForm, setSchemeForm] = useState({
     scheme_name: "",
-    scheme_type: ""
+    scheme_type: "",
+    financial_year: currentFinancialYear
   });
 
   // Component modal
@@ -297,7 +307,8 @@ const MySchemes = () => {
     setEditingScheme(null);
     setSchemeForm({
       scheme_name: "",
-      scheme_type: ""
+      scheme_type: "",
+      financial_year: currentFinancialYear
     });
     setShowSchemeModal(true);
   };
@@ -307,7 +318,8 @@ const MySchemes = () => {
 
     setSchemeForm({
       scheme_name: scheme.scheme_name || "",
-      scheme_type: scheme.scheme_type || ""
+      scheme_type: scheme.scheme_type || "",
+      financial_year: scheme.financial_year || currentFinancialYear
     });
 
     setShowSchemeModal(true);
@@ -345,6 +357,7 @@ const MySchemes = () => {
           scheme_id: editingScheme.scheme_id,
           scheme_name: name,
           scheme_type: schemeForm.scheme_type,
+          financial_year: schemeForm.financial_year,
           scheme_is_active: editingScheme.scheme_is_active
         };
 
@@ -360,7 +373,8 @@ const MySchemes = () => {
       } else {
         const payload = {
           scheme_name: name,
-          scheme_type: schemeForm.scheme_type
+          scheme_type: schemeForm.scheme_type,
+          financial_year: schemeForm.financial_year
         };
 
         response = await authenticatedFetch(API_URL, {
@@ -413,7 +427,8 @@ const MySchemes = () => {
           Accept: "application/json"
         },
         body: JSON.stringify({
-          scheme_ids: [scheme.scheme_id]
+          scheme_ids: [scheme.scheme_id],
+          financial_year: scheme.financial_year || currentFinancialYear
         })
       });
 
@@ -457,6 +472,7 @@ const MySchemes = () => {
           scheme_id: scheme.scheme_id,
           scheme_name: scheme.scheme_name,
           scheme_type: scheme.scheme_type,
+          financial_year: scheme.financial_year || currentFinancialYear,
           scheme_is_active: newStatus
         })
       });
@@ -761,8 +777,30 @@ const MySchemes = () => {
     });
   };
 
+  const financialYearOptions = [
+    ...new Set([
+      "All",
+      currentFinancialYear,
+      ...schemes.map((scheme) =>
+        getFinancialYearValue(scheme.financial_year)
+      )
+    ])
+  ].sort((first, second) => {
+    if (first === "All") return -1;
+    if (second === "All") return 1;
+    if (first === currentFinancialYear) return -1;
+    if (second === currentFinancialYear) return 1;
+    return first.localeCompare(second);
+  });
+
+  const sessionSchemes = schemes.filter(
+    (scheme) =>
+      filterFinancialYear === "All" ||
+      getFinancialYearValue(scheme.financial_year) === filterFinancialYear
+  );
+
   // Search and filters
-  const filteredSchemes = schemes.filter((scheme) => {
+  const filteredSchemes = sessionSchemes.filter((scheme) => {
     const searchText = search.toLowerCase();
 
     const matchesSearch =
@@ -780,8 +818,13 @@ const MySchemes = () => {
     return matchesSearch && matchesType && matchesStatus;
   });
 
-  const activeCount = schemes.filter(isActive).length;
-  const inactiveCount = schemes.length - activeCount;
+  const activeCount = sessionSchemes.filter(isActive).length;
+  const inactiveCount = sessionSchemes.length - activeCount;
+  const sessionComponentCount = sessionSchemes.reduce(
+    (sum, scheme) =>
+      sum + (componentsByScheme[scheme.scheme_id] || []).length,
+    0
+  );
 
   const toggleSidebar = () => {
     setSidebarOpen((prev) => !prev);
@@ -861,7 +904,7 @@ const MySchemes = () => {
               </div>
               <div>
                 <span>Total Schemes</span>
-                <h4>{schemes.length}</h4>
+                <h4>{sessionSchemes.length}</h4>
               </div>
             </div>
 
@@ -891,12 +934,7 @@ const MySchemes = () => {
               </div>
               <div>
                 <span>Total Components</span>
-                <h4>
-                  {Object.values(componentsByScheme).reduce(
-                    (sum, list) => sum + list.length,
-                    0
-                  )}
-                </h4>
+                <h4>{sessionComponentCount}</h4>
               </div>
             </div>
           </div>
@@ -908,7 +946,11 @@ const MySchemes = () => {
               <div>
                 <h6><FaListAlt /> Scheme Directory</h6>
                 <span>
-                  Showing {filteredSchemes.length} of {schemes.length} schemes
+                  Showing {filteredSchemes.length} of {sessionSchemes.length}{" "}
+                  schemes for{" "}
+                  {filterFinancialYear === "All"
+                    ? "all sessions"
+                    : filterFinancialYear}
                 </span>
               </div>
             </div>
@@ -944,6 +986,22 @@ const MySchemes = () => {
                 <option value="Active">Active</option>
                 <option value="Inactive">Inactive</option>
               </select>
+
+              <select
+                aria-label="Filter schemes by financial year"
+                value={filterFinancialYear}
+                onChange={(e) => setFilterFinancialYear(e.target.value)}
+              >
+                {financialYearOptions.map((financialYear) => (
+                  <option key={financialYear} value={financialYear}>
+                    {financialYear === "All"
+                      ? "All Sessions"
+                      : financialYear === "Unassigned"
+                      ? "Unassigned Session"
+                      : `Session ${financialYear}`}
+                  </option>
+                ))}
+              </select>
             </div>
 
             {/* Table */}
@@ -971,12 +1029,12 @@ const MySchemes = () => {
                   <FaLayerGroup />
                   <h6>No schemes found</h6>
                   <p>
-                    {schemes.length === 0
+                    {sessionSchemes.length === 0
                       ? "Start by creating your first scheme."
                       : "Try changing your search or filters."}
                   </p>
 
-                  {schemes.length === 0 && (
+                  {sessionSchemes.length === 0 && (
                     <button
                       className="scheme-btn scheme-btn-primary"
                       onClick={openAddScheme}
@@ -993,6 +1051,7 @@ const MySchemes = () => {
                       <th>Scheme ID</th>
                       <th>Scheme Name</th>
                       <th>Scheme Type</th>
+                      <th>Financial Year</th>
                       <th>Status</th>
                       <th>Created Date</th>
                       <th>Actions</th>
@@ -1032,6 +1091,8 @@ const MySchemes = () => {
                               {scheme.scheme_type}
                             </span>
                           </td>
+
+                          <td>{getFinancialYearValue(scheme.financial_year)}</td>
 
                           <td>
                             <span
@@ -1176,6 +1237,15 @@ const MySchemes = () => {
                       <option key={type} value={type}>{type}</option>
                     ))}
                   </select>
+                </div>
+
+                <div className="scheme-form-group">
+                  <label>Financial Year / Session</label>
+                  <input
+                    type="text"
+                    value={schemeForm.financial_year}
+                    disabled
+                  />
                 </div>
 
               </div>

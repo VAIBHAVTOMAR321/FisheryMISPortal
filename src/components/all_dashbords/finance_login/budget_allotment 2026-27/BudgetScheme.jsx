@@ -1,5 +1,5 @@
 
-import React, { useState, useEffect, useMemo, useCallback } from "react";
+import React, { useState, useEffect, useMemo, useCallback, useRef } from "react";
 import {
   Container,
   Card,
@@ -25,7 +25,6 @@ import {
   FaLandmark,
   FaEdit,
   FaTrash,
-  FaHistory,
   FaPlus,
   FaTimes,
   FaCheck,
@@ -37,7 +36,7 @@ import {
 import FinanceLeftNav from "../FinanceLeftNav";
 import FinanceHeader from "../FinanceHeader";
 import { useAuth } from "../../../../context/AuthContext";
-import { apiUrl } from "../../../../api";
+import { apiUrl, getCurrentFinancialYear } from "../../../../api";
 
 import "./BudgetScheme.css";
 
@@ -46,7 +45,12 @@ const COMPONENTS_API = apiUrl("components/");
 const FINANCIAL_API = apiUrl("scheme-financial-allotment/");
 const PHYSICAL_API = apiUrl("component-physical-allotment/");
 
-const currentFinancialYear = "2026-27";
+const currentFinancialYear = getCurrentFinancialYear();
+
+const getFinancialYearValue = (value) => {
+  const financialYear = String(value ?? "").trim();
+  return financialYear || "Unassigned";
+};
 
 // Helper functions
 const getArray = (response) => {
@@ -125,6 +129,9 @@ const BudgetScheme = () => {
   const [search, setSearch] = useState("");
   const [typeFilter, setTypeFilter] = useState("All");
   const [statusFilter, setStatusFilter] = useState("All");
+  const [financialYearFilter, setFinancialYearFilter] = useState(
+    currentFinancialYear
+  );
 
   // ------------------------------------
   // FINANCIAL MODAL
@@ -152,11 +159,11 @@ const BudgetScheme = () => {
   const [showPhysicalModal, setShowPhysicalModal] = useState(false);
   const [showPhysicalHistory, setShowPhysicalHistory] = useState(false);
   const [editingPhysicalAllotment, setEditingPhysicalAllotment] = useState(null);
-  const [physicalTargets, setPhysicalTargets] = useState({});
-  const [originalPhysicalTargets, setOriginalPhysicalTargets] = useState({});
+  const [physicalEntries, setPhysicalEntries] = useState([]);
   const [physicalBillDate, setPhysicalBillDate] = useState("");
   const [physicalSaving, setPhysicalSaving] = useState(false);
   const [physicalError, setPhysicalError] = useState("");
+  const physicalEntryKeyRef = useRef(0);
 
   // ------------------------------------
   // DELETE MODAL
@@ -349,29 +356,83 @@ const BudgetScheme = () => {
           : latest;
       }, null);
 
+  const financialYearOptions = useMemo(
+    () =>
+      [
+        ...new Set([
+          "All",
+          currentFinancialYear,
+          ...schemes.map((scheme) =>
+            getFinancialYearValue(scheme.financial_year)
+          ),
+        ]),
+      ].sort((first, second) => {
+        if (first === "All") return -1;
+        if (second === "All") return 1;
+        if (first === currentFinancialYear) return -1;
+        if (second === currentFinancialYear) return 1;
+        return first.localeCompare(second);
+      }),
+    [schemes]
+  );
+
+  const sessionSchemes = useMemo(
+    () =>
+      schemes.filter(
+        (scheme) =>
+          financialYearFilter === "All" ||
+          getFinancialYearValue(scheme.financial_year) === financialYearFilter
+      ),
+    [schemes, financialYearFilter]
+  );
+
+  const sessionSchemeIds = useMemo(
+    () => new Set(sessionSchemes.map((scheme) => scheme.scheme_id)),
+    [sessionSchemes]
+  );
+
+  const sessionComponents = useMemo(
+    () =>
+      components.filter((component) =>
+        sessionSchemeIds.has(getComponentSchemeId(component))
+      ),
+    [components, sessionSchemeIds]
+  );
+
+  const sessionComponentIds = useMemo(
+    () => new Set(sessionComponents.map((component) => component.component_id)),
+    [sessionComponents]
+  );
+
   const totalFinancial = useMemo(
     () =>
       financialAllotments.reduce(
-        (total, item) => total + Number(item.amount || 0),
+        (total, item) =>
+          sessionSchemeIds.has(getSchemeId(item.scheme))
+            ? total + Number(item.amount || 0)
+            : total,
         0
       ),
-    [financialAllotments]
+    [financialAllotments, sessionSchemeIds]
   );
 
   const totalPhysical = useMemo(
     () =>
       physicalAllotments.reduce(
-        (total, item) => total + Number(item.target || 0),
+        (total, item) =>
+          sessionComponentIds.has(getPhysicalComponentId(item))
+            ? total + Number(item.target || 0)
+            : total,
         0
       ),
-    [physicalAllotments]
+    [physicalAllotments, sessionComponentIds]
   );
 
-  const activeSchemes = schemes.filter((item) =>
+  const activeSchemes = sessionSchemes.filter((item) =>
     isActive(item.scheme_is_active)
   ).length;
 
-  const activeComponents = components.filter((item) =>
+  const activeComponents = sessionComponents.filter((item) =>
     isActive(item.comp_is_active)
   ).length;
 
@@ -380,7 +441,7 @@ const BudgetScheme = () => {
   // ------------------------------------
 
   const filteredSchemes = useMemo(() => {
-    return schemes.filter((scheme) => {
+    return sessionSchemes.filter((scheme) => {
       const matchesSearch =
         scheme.scheme_name?.toLowerCase().includes(search.toLowerCase()) ||
         scheme.scheme_id?.toLowerCase().includes(search.toLowerCase());
@@ -398,11 +459,15 @@ const BudgetScheme = () => {
 
       return matchesSearch && matchesType && matchesStatus;
     });
-  }, [schemes, search, typeFilter, statusFilter]);
+  }, [sessionSchemes, search, typeFilter, statusFilter]);
 
   const schemeTypes = useMemo(
-    () => [...new Set(schemes.map((item) => item.scheme_type).filter(Boolean))],
-    [schemes]
+    () => [
+      ...new Set(
+        sessionSchemes.map((item) => item.scheme_type).filter(Boolean)
+      ),
+    ],
+    [sessionSchemes]
   );
 
   // ------------------------------------
@@ -575,24 +640,47 @@ const BudgetScheme = () => {
     if (!isActive(scheme.scheme_is_active)) return;
 
     const billDate = allotment?.bill_date?.slice(0, 10) || "";
-    const initialTargets = getSchemeComponents(scheme.scheme_id).reduce(
-      (targets, component) => {
-        const isEditingThisComponent =
-          allotment &&
-          getPhysicalComponentId(allotment) === component.component_id;
-        const record = isEditingThisComponent
-          ? allotment
-          : getComponentPhysicalRecord(component.component_id, billDate);
-        targets[component.component_id] = record?.target ?? "";
-        return targets;
-      },
-      {}
-    );
+    const schemeComponents = getSchemeComponents(scheme.scheme_id);
+    const dateRecords = allotment
+      ? getSchemePhysicalAllotments(scheme.scheme_id).filter(
+          (item) => item.bill_date?.slice(0, 10) === billDate
+        )
+      : [];
+    const initialEntries = schemeComponents.flatMap((component) => {
+      const recordsForComponent = dateRecords.filter(
+        (item) =>
+          getPhysicalComponentId(item) === component.component_id
+      );
+
+      if (recordsForComponent.length > 0) {
+        return recordsForComponent.map((record) => ({
+          key: `physical-entry-${++physicalEntryKeyRef.current}`,
+          component_id: component.component_id,
+          target: String(record.target ?? ""),
+          originalTarget: String(record.target ?? ""),
+          allotmentId: record.id,
+          forceCreate: false,
+        }));
+      }
+
+      const latestRecord = allotment
+        ? null
+        : getComponentPhysicalRecord(component.component_id);
+      const target = String(latestRecord?.target ?? "");
+
+      return [{
+        key: `physical-entry-${++physicalEntryKeyRef.current}`,
+        component_id: component.component_id,
+        target,
+        originalTarget: target,
+        allotmentId: null,
+        forceCreate: false,
+      }];
+    });
 
     setSelectedScheme(scheme);
     setEditingPhysicalAllotment(allotment);
-    setPhysicalTargets(initialTargets);
-    setOriginalPhysicalTargets(initialTargets);
+    setPhysicalEntries(initialEntries);
     setPhysicalBillDate(billDate);
     setPhysicalError("");
     setShowPhysicalHistory(false);
@@ -603,8 +691,7 @@ const BudgetScheme = () => {
     setShowPhysicalModal(false);
     setSelectedScheme(null);
     setEditingPhysicalAllotment(null);
-    setPhysicalTargets({});
-    setOriginalPhysicalTargets({});
+    setPhysicalEntries([]);
     setPhysicalBillDate("");
     setPhysicalError("");
   };
@@ -619,11 +706,40 @@ const BudgetScheme = () => {
     setSelectedScheme(null);
   };
 
-  const handlePhysicalTargetChange = (componentId, value) => {
-    setPhysicalTargets((prev) => ({
-      ...prev,
-      [componentId]: value,
-    }));
+  const addPhysicalEntry = (componentId) => {
+    const newEntry = {
+      key: `physical-entry-${++physicalEntryKeyRef.current}`,
+      component_id: componentId,
+      target: "",
+      originalTarget: "",
+      allotmentId: null,
+      forceCreate: true,
+    };
+
+    setPhysicalEntries((prev) => {
+      const insertAfter = prev.reduce(
+        (lastIndex, entry, index) =>
+          entry.component_id === componentId ? index : lastIndex,
+        -1
+      );
+      const next = [...prev];
+      next.splice(insertAfter + 1, 0, newEntry);
+      return next;
+    });
+  };
+
+  const removePhysicalEntry = (entryKey) => {
+    setPhysicalEntries((prev) =>
+      prev.filter((entry) => entry.key !== entryKey)
+    );
+  };
+
+  const handlePhysicalTargetChange = (entryKey, value) => {
+    setPhysicalEntries((prev) =>
+      prev.map((entry) =>
+        entry.key === entryKey ? { ...entry, target: value } : entry
+      )
+    );
   };
 
   const handlePhysicalSubmit = async (e) => {
@@ -636,27 +752,27 @@ const BudgetScheme = () => {
       return;
     }
 
-    const changedComponents = getSchemeComponents(selectedScheme.scheme_id)
-      .filter((component) => isActive(component.comp_is_active))
-      .filter((component) => {
-        const currentTarget = physicalTargets[component.component_id] ?? "";
-        const originalTarget =
-          originalPhysicalTargets[component.component_id] ?? "";
+    const schemeComponents = getSchemeComponents(selectedScheme.scheme_id);
+    const changedEntries = physicalEntries.filter((entry) => {
+      const component = schemeComponents.find(
+        (item) => item.component_id === entry.component_id
+      );
+      if (!component || !isActive(component.comp_is_active)) return false;
 
-        if (currentTarget === "" || originalTarget === "") {
-          return currentTarget !== originalTarget;
-        }
+      if (entry.target === "" || entry.originalTarget === "") {
+        return entry.target !== entry.originalTarget;
+      }
 
-        return Number(currentTarget) !== Number(originalTarget);
-      });
+      return Number(entry.target) !== Number(entry.originalTarget);
+    });
 
-    if (changedComponents.length === 0) {
+    if (changedEntries.length === 0) {
       setPhysicalError("Change at least one component target before saving.");
       return;
     }
 
-    const invalidTarget = changedComponents.some((component) => {
-      const target = physicalTargets[component.component_id];
+    const invalidTarget = changedEntries.some((entry) => {
+      const target = entry.target;
       return (
         target === "" ||
         !Number.isFinite(Number(target)) ||
@@ -674,17 +790,20 @@ const BudgetScheme = () => {
 
     try {
       const results = await Promise.allSettled(
-        changedComponents.map((component) => {
-          const componentId = component.component_id;
-          const isEditingThisRecord =
-            editingPhysicalAllotment &&
-            getPhysicalComponentId(editingPhysicalAllotment) === componentId;
-          const existingRecord = isEditingThisRecord
-            ? editingPhysicalAllotment
-            : getComponentPhysicalRecord(componentId, physicalBillDate);
+        changedEntries.map((entry) => {
+          const existingRecord = entry.allotmentId
+            ? physicalAllotments.find(
+                (item) => item.id === entry.allotmentId
+              )
+            : entry.forceCreate
+            ? null
+            : getComponentPhysicalRecord(
+                entry.component_id,
+                physicalBillDate
+              );
           const payload = {
-            component_id: componentId,
-            target: physicalTargets[componentId],
+            component_id: entry.component_id,
+            target: entry.target,
             bill_date: physicalBillDate,
           };
 
@@ -705,11 +824,18 @@ const BudgetScheme = () => {
 
       if (failures.length > 0) {
         const failureMessage = getErrorMessage(failures[0].reason);
-        setPhysicalError(
-          savedCount > 0
-            ? `${savedCount} component(s) saved, but ${failures.length} failed: ${failureMessage}`
-            : failureMessage
-        );
+        const savedLabel = savedCount === 1 ? "entry" : "entries";
+        const failureLabel = failures.length === 1 ? "entry" : "entries";
+        const message = savedCount > 0
+          ? `${savedCount} ${savedLabel} saved, but ${failures.length} ${failureLabel} failed: ${failureMessage}`
+          : failureMessage;
+
+        if (savedCount > 0) {
+          setError(message);
+          closePhysicalModal();
+        } else {
+          setPhysicalError(message);
+        }
         return;
       }
 
@@ -844,7 +970,7 @@ const BudgetScheme = () => {
 
                 <div className="budget-overview-details">
                   <span>Total Schemes</span>
-                  <h3>{schemes.length}</h3>
+                  <h3>{sessionSchemes.length}</h3>
                   <small>{activeSchemes} active schemes</small>
                 </div>
 
@@ -890,7 +1016,7 @@ const BudgetScheme = () => {
 
                 <div className="budget-overview-details">
                   <span>Total Components</span>
-                  <h3>{components.length}</h3>
+                  <h3>{sessionComponents.length}</h3>
                   <small>{activeComponents} active components</small>
                 </div>
 
@@ -968,6 +1094,23 @@ const BudgetScheme = () => {
                   <option value="Inactive">Hidden</option>
                 </Form.Select>
 
+                <Form.Select
+                  className="budget-filter-select"
+                  aria-label="Filter schemes by financial year"
+                  value={financialYearFilter}
+                  onChange={(e) => setFinancialYearFilter(e.target.value)}
+                >
+                  {financialYearOptions.map((financialYear) => (
+                    <option key={financialYear} value={financialYear}>
+                      {financialYear === "All"
+                        ? "All Sessions"
+                        : financialYear === "Unassigned"
+                        ? "Unassigned Session"
+                        : `Session ${financialYear}`}
+                    </option>
+                  ))}
+                </Form.Select>
+
               </div>
 
               {/* MAIN TABLE */}
@@ -981,6 +1124,7 @@ const BudgetScheme = () => {
                       <th className="text-center">S.No</th>
                       <th>Scheme Details</th>
                       <th>Scheme Type</th>
+                      <th>Financial Year</th>
                       <th className="text-end">
                         Financial Budget
                         <br />
@@ -991,7 +1135,7 @@ const BudgetScheme = () => {
                       </th>
                       <th className="text-center">Components</th>
                       <th className="text-center">Budget Actions</th>
-                      <th className="text-center">History</th>
+                      <th className="text-center">Edit Budget</th>
                     </tr>
                   </thead>
 
@@ -1000,7 +1144,7 @@ const BudgetScheme = () => {
                     {filteredSchemes.length === 0 ? (
 
                       <tr>
-                        <td colSpan="8" className="text-center py-5">
+                        <td colSpan="9" className="text-center py-5">
                           <FaLayerGroup className="budget-empty-icon" />
                           <p className="text-muted mt-2 mb-0">
                             No schemes found.
@@ -1066,6 +1210,12 @@ const BudgetScheme = () => {
                             <td>
                               <span className="budget-type-label">
                                 {scheme.scheme_type || "Not specified"}
+                              </span>
+                            </td>
+
+                            <td>
+                              <span className="budget-type-label">
+                                {getFinancialYearValue(scheme.financial_year)}
                               </span>
                             </td>
 
@@ -1142,9 +1292,10 @@ const BudgetScheme = () => {
                                   size="sm"
                                   disabled={!active}
                                   onClick={() => openFinancialHistory(scheme)}
+                                  title="Edit financial budget"
                                 >
-                                  <FaHistory />
-                                  Financial
+                                  <FaEdit />
+                                  Edit Fin Budget
                                 </Button>
 
                                 <Button
@@ -1152,9 +1303,10 @@ const BudgetScheme = () => {
                                   size="sm"
                                   disabled={!active}
                                   onClick={() => openPhysicalHistory(scheme)}
+                                  title="Edit physical budget"
                                 >
-                                  <FaHistory />
-                                  Physical
+                                  <FaEdit />
+                                  Edit Physical Budget
                                 </Button>
                               </div>
 
@@ -1177,7 +1329,12 @@ const BudgetScheme = () => {
 
                 <span>
                   Showing <strong>{filteredSchemes.length}</strong> of{" "}
-                  <strong>{schemes.length}</strong> schemes
+                  <strong>{sessionSchemes.length}</strong> schemes for{" "}
+                  <strong>
+                    {financialYearFilter === "All"
+                      ? "all sessions"
+                      : financialYearFilter}
+                  </strong>
                 </span>
 
                 <span>
@@ -1219,7 +1376,8 @@ const BudgetScheme = () => {
             </Modal.Title>
 
             <div className="budget-modal-subtitle">
-              {selectedScheme?.scheme_name} | {currentFinancialYear}
+              {selectedScheme?.scheme_name} |{" "}
+              {getFinancialYearValue(selectedScheme?.financial_year)}
             </div>
           </div>
 
@@ -1428,7 +1586,8 @@ const BudgetScheme = () => {
             </Modal.Title>
 
             <div className="budget-modal-subtitle">
-              {selectedScheme?.scheme_name} | {currentFinancialYear}
+              {selectedScheme?.scheme_name} |{" "}
+              {getFinancialYearValue(selectedScheme?.financial_year)}
             </div>
           </div>
 
@@ -1467,10 +1626,10 @@ const BudgetScheme = () => {
 
             <div className="physical-table-heading mt-4">
               <div>
-                <h6>Component-wise Physical Targets</h6>
+                <h6>Component-wise Physical Allocations</h6>
                 <p>
-                  Only changed targets will be saved using the selected bill
-                  date.
+                  Use + to add another entry for a component. Only changed
+                  entries will be saved with the selected bill date.
                 </p>
               </div>
               <Badge bg="primary">
@@ -1484,16 +1643,16 @@ const BudgetScheme = () => {
                 <thead>
                   <tr>
                     <th width="7%">S.No</th>
-                    <th width="48%">Component Name</th>
-                    <th width="30%">Target</th>
-                    <th width="15%">Unit</th>
+                    <th width="40%">Component Name</th>
+                    <th width="25%">Target</th>
+                    <th width="12%">Unit</th>
+                    <th width="16%">Entries</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {getSchemeComponents(selectedScheme?.scheme_id).length ===
-                  0 ? (
+                  {physicalEntries.length === 0 ? (
                     <tr>
-                      <td colSpan="4" className="text-center py-5">
+                      <td colSpan="5" className="text-center py-5">
                         <FaLayerGroup className="budget-empty-icon" />
                         <p className="text-muted mt-2 mb-0">
                           No components are available for this scheme.
@@ -1501,15 +1660,21 @@ const BudgetScheme = () => {
                       </td>
                     </tr>
                   ) : (
-                    getSchemeComponents(selectedScheme?.scheme_id).map(
-                      (component, index) => {
+                    physicalEntries.map((entry, index) => {
+                      const component = getSchemeComponents(
+                        selectedScheme?.scheme_id
+                      ).find(
+                        (item) => item.component_id === entry.component_id
+                      );
+                      if (!component) return null;
+
                         const componentActive = isActive(
                           component.comp_is_active
                         );
 
                         return (
                           <tr
-                            key={component.component_id}
+                            key={entry.key}
                             className={
                               !componentActive ? "physical-inactive-row" : ""
                             }
@@ -1520,6 +1685,11 @@ const BudgetScheme = () => {
                                 <strong>{component.component_name}</strong>
                                 <small>
                                   {component.component_id}
+                                  {entry.allotmentId
+                                    ? ` · Record #${entry.allotmentId}`
+                                    : entry.forceCreate
+                                    ? " · Additional entry"
+                                    : ""}
                                   {!componentActive && (
                                     <Badge bg="secondary" className="ms-2">
                                       Hidden
@@ -1534,11 +1704,11 @@ const BudgetScheme = () => {
                                 min="0"
                                 step="any"
                                 placeholder="Enter target"
-                                value={physicalTargets[component.component_id] ?? ""}
+                                value={entry.target}
                                 disabled={!componentActive}
                                 onChange={(e) =>
                                   handlePhysicalTargetChange(
-                                    component.component_id,
+                                    entry.key,
                                     e.target.value
                                   )
                                 }
@@ -1549,10 +1719,39 @@ const BudgetScheme = () => {
                                 {component.component_unit || "Unit"}
                               </span>
                             </td>
+                            <td>
+                              <div className="physical-entry-actions">
+                                <Button
+                                  type="button"
+                                  className="physical-add-entry-btn"
+                                  title={`Add another entry for ${component.component_name}`}
+                                  aria-label={`Add another entry for ${component.component_name}`}
+                                  disabled={!componentActive || physicalSaving}
+                                  onClick={() =>
+                                    addPhysicalEntry(component.component_id)
+                                  }
+                                >
+                                  <FaPlus />
+                                </Button>
+                                {entry.forceCreate && (
+                                  <Button
+                                    type="button"
+                                    className="physical-remove-entry-btn"
+                                    title="Remove additional entry"
+                                    aria-label="Remove additional entry"
+                                    disabled={physicalSaving}
+                                    onClick={() =>
+                                      removePhysicalEntry(entry.key)
+                                    }
+                                  >
+                                    <FaTimes />
+                                  </Button>
+                                )}
+                              </div>
+                            </td>
                           </tr>
                         );
-                      }
-                    )
+                    })
                   )}
                 </tbody>
               </Table>
@@ -1561,17 +1760,21 @@ const BudgetScheme = () => {
             <div className="physical-total-panel">
                   <div>
                     <span>Current Physical Target Total</span>
-                    <small>Active component targets in this modal</small>
+                    <small>Sum of active entries in this modal</small>
                   </div>
                   <strong>
-                    {getSchemeComponents(selectedScheme?.scheme_id)
-                      .filter((item) => isActive(item.comp_is_active))
-                      .reduce(
-                        (sum, item) =>
-                          sum +
-                          Number(physicalTargets[item.component_id] || 0),
-                        0
-                      )
+                    {physicalEntries
+                      .reduce((sum, entry) => {
+                        const component = getSchemeComponents(
+                          selectedScheme?.scheme_id
+                        ).find(
+                          (item) =>
+                            item.component_id === entry.component_id
+                        );
+                        return component && isActive(component.comp_is_active)
+                          ? sum + Number(entry.target || 0)
+                          : sum;
+                      }, 0)
                       .toLocaleString("en-IN", { maximumFractionDigits: 2 })}
                   </strong>
             </div>
@@ -1648,7 +1851,8 @@ const BudgetScheme = () => {
             </Modal.Title>
 
             <div className="budget-modal-subtitle">
-              {selectedScheme?.scheme_name}
+              {selectedScheme?.scheme_name} |{" "}
+              {getFinancialYearValue(selectedScheme?.financial_year)}
             </div>
           </div>
 
@@ -1805,7 +2009,8 @@ const BudgetScheme = () => {
             </div>
             <Modal.Title>Physical Allocation History</Modal.Title>
             <div className="budget-modal-subtitle">
-              {selectedScheme?.scheme_name}
+              {selectedScheme?.scheme_name} |{" "}
+              {getFinancialYearValue(selectedScheme?.financial_year)}
             </div>
           </div>
         </Modal.Header>
