@@ -647,26 +647,28 @@ const DistrictBudget = () => {
         <FinanceHeader toggleSidebar={toggleSidebar} />
         <Container fluid className="dashboard-box mt-3 district-budget-shell">
           <div className="district-budget-page">
-            <header className="district-budget-hero">
-              <div className="district-hero-mark">
-                <FaMapMarkedAlt />
-              </div>
-              <div className="district-hero-copy">
-                <span>FINANCE MANAGEMENT · DISTRICT ALLOTMENTS</span>
-                <h1>District Component Allocation</h1>
-                <p>
-                  Allocate and track scheme budgets across Uttarakhand districts.
-                </p>
-              </div>
-              <div className="district-hero-session">
-                <small>FINANCIAL SESSION</small>
-                <strong>
-                  {financialYearFilter === "All"
-                    ? "All sessions"
-                    : financialYearFilter}
-                </strong>
-              </div>
-            </header>
+            {view === "overview" && (
+              <header className="district-budget-hero">
+                <div className="district-hero-mark">
+                  <FaMapMarkedAlt />
+                </div>
+                <div className="district-hero-copy">
+                  <span>FINANCE MANAGEMENT · DISTRICT ALLOTMENTS</span>
+                  <h1>District Component Allocation</h1>
+                  <p>
+                    Allocate and track scheme budgets across Uttarakhand districts.
+                  </p>
+                </div>
+                <div className="district-hero-session">
+                  <small>FINANCIAL SESSION</small>
+                  <strong>
+                    {financialYearFilter === "All"
+                      ? "All sessions"
+                      : financialYearFilter}
+                  </strong>
+                </div>
+              </header>
+            )}
 
             {error && (
               <Alert
@@ -922,8 +924,10 @@ const DistrictBudget = () => {
                           <th>No.</th>
                           <th>Scheme</th>
                           <th>Component</th>
-                          <th className="text-end">Financial allotted (₹ lakh)</th>
-                          <th className="text-end">Physical target</th>
+                          <th className="text-end">Allotted Budget</th>
+                          <th className="text-end">Expenditure Budget</th>
+                          <th className="text-end">Physical Target</th>
+                          <th className="text-end">Achieved Target</th>
                           <th className="text-center">Actions</th>
                         </tr>
                       </thead>
@@ -944,8 +948,14 @@ const DistrictBudget = () => {
                               <td className="text-end district-money">
                                 {formatLakhs(item.allot_financial_target)}
                               </td>
+                              <td className="text-end district-money">
+                                {formatLakhs(item.expenditure_budget)}
+                              </td>
                               <td className="text-end district-physical">
                                 {formatNumber(item.allot_physical_target, 2)}
+                              </td>
+                              <td className="text-end district-physical">
+                                {formatNumber(item.achieved_target, 2)}
                               </td>
                               <td>
                                 <div className="district-row-actions">
