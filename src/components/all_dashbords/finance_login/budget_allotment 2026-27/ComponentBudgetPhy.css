@@ -1,0 +1,484 @@
+/* ============================================================
+   ComponentBudgetPhy - Component-wise Physical Budget 2026-27
+   Independent blue theme matching Finance Left Nav
+   ============================================================ */
+
+.cbp-container {
+  max-width: 100%;
+  color: #34445a;
+  font-size: 12px;
+}
+
+.cbp-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(135deg, #1d85e9 0%, #0d5ab8 100%);
+  color: #ffffff;
+  padding: 16px 20px;
+  border-radius: 9px;
+  box-shadow: 0 4px 13px rgba(29, 91, 166, 0.14);
+  margin-bottom: 17px;
+  animation: cbpSlideDown 0.6s ease-out;
+}
+
+.cbp-header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cbp-header-mark {
+  width: 40px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.cbp-header-mark svg {
+  width: 19px;
+  height: 19px;
+  color: #ffffff;
+}
+
+.cbp-header-copy h1 {
+  margin: 0 0 4px 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  color: #ffffff;
+}
+
+.cbp-kicker {
+  display: block;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  opacity: 0.9;
+  margin-bottom: 2px;
+}
+
+.cbp-subtitle {
+  margin: 0;
+  font-size: 0.72rem;
+  opacity: 0.92;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.cbp-header-right {
+  text-align: right;
+}
+
+.cbp-session-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 11px;
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  border-radius: 7px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(4px);
+}
+
+.cbp-toolbar {
+  margin-bottom: 16px;
+}
+
+.cbp-year-filter-group {
+  align-items: center;
+}
+
+.cbp-year-label {
+  font-weight: 700;
+  font-size: 0.78rem;
+  color: #2c3e50;
+  padding-top: 6px;
+}
+
+.cbp-year-select {
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  background: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #2c3e50;
+  height: 37px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cbp-year-select:focus {
+  border-color: #1d85e9;
+  box-shadow: 0 0 0 2px rgba(29, 133, 233, 0.1);
+  outline: none;
+}
+
+.cbp-stats-row {
+  margin-bottom: 17px;
+}
+
+.cbp-stat-card {
+  background: #ffffff;
+  border-radius: 9px;
+  padding: 8px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  border: 1px solid #f1f5f9;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+  height: 100%;
+}
+
+.cbp-stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 18px rgba(0, 0, 0, 0.08);
+  border-color: #cfe8ff;
+}
+
+.cbp-stat-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.cbp-stat-card.cbp-stat-total .cbp-stat-icon {
+  background: linear-gradient(135deg, #1d85e9 0%, #0d5ab8 100%);
+  color: #ffffff;
+}
+
+.cbp-stat-card.cbp-stat-allotted .cbp-stat-icon {
+  background: linear-gradient(135deg, #0d5ab8 0%, #0a4a8c 100%);
+  color: #ffffff;
+}
+
+.cbp-stat-card.cbp-stat-achieved .cbp-stat-icon {
+  background: linear-gradient(135deg, #0d5ab8 0%, #0766b8 100%);
+  color: #ffffff;
+}
+
+.cbp-stat-card.cbp-stat-schemes .cbp-stat-icon {
+  background: linear-gradient(135deg, #1d85e9 0%, #0d5ab8 100%);
+  color: #ffffff;
+}
+
+.cbp-stat-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.cbp-stat-label {
+  display: block;
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: #64748b;
+  margin-bottom: 4px;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+.cbp-stat-value {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1d85e9;
+  letter-spacing: -0.2px;
+  line-height: 1.1;
+}
+
+.cbp-stat-unit {
+  font-size: 0.65rem;
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+.cbp-table-card {
+  border: none;
+  border-radius: 9px;
+  box-shadow: 0 3px 12px rgba(32, 50, 70, 0.04);
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.cbp-table-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 16px;
+  border-bottom: 1px solid #edf0f3;
+  background: #fff;
+}
+
+.cbp-table-heading div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cbp-section-kicker {
+  display: block;
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: #1d85e9;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+.cbp-table-heading h3 {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.cbp-record-count {
+  font-size: 0.68rem;
+  color: #64748b;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.cbp-table-wrap {
+  overflow-x: auto;
+  padding: 0 4px;
+}
+
+.cbp-table {
+  font-size: 0.72rem;
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.cbp-table thead th {
+  background: #f8fafc;
+  color: #334155;
+  font-weight: 700;
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  border: none;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 10px 9px;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.cbp-table tbody tr {
+  border-bottom: 1px solid #f1f5f9;
+  transition: background 0.2s ease;
+}
+
+.cbp-table tbody tr:hover {
+  background: #f1f9ff;
+}
+
+.cbp-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.cbp-table td {
+  border: none;
+  padding: 10px 9px;
+  vertical-align: middle;
+  color: #334155;
+}
+
+.cbp-col-sno {
+  width: 55px;
+  text-align: center;
+  font-weight: 700;
+  color: #64748b;
+}
+
+.cbp-col-scheme {
+  width: 220px;
+  font-weight: 700;
+  color: #1d85e9;
+  font-size: 0.78rem;
+}
+
+.cbp-scheme-group {
+  background: #eef7ff;
+  border-right: 4px solid #1d85e9;
+}
+
+.cbp-col-component {
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.cbp-col-numeric {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.cbp-val-allotted {
+  color: #0d5ab8;
+}
+
+.cbp-val-achieved {
+  color: #0766b8;
+}
+
+.cbp-loading-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 42px 18px;
+  text-align: center;
+}
+
+.cbp-loading-text {
+  color: #64748b;
+  font-weight: 500;
+}
+
+.cbp-error-alert {
+  border: none;
+  border-radius: 7px;
+  box-shadow: 0 3px 10px rgba(220, 53, 69, 0.08);
+  font-size: 0.75rem;
+}
+
+.cbp-empty-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 45px 20px;
+  text-align: center;
+}
+
+.cbp-empty-icon {
+  font-size: 38px;
+  color: #cbd5e1;
+  margin-bottom: 11px;
+}
+
+.cbp-empty-wrapper h3 {
+  margin: 0 0 8px 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.cbp-empty-wrapper p {
+  margin: 0;
+  font-size: 0.75rem;
+  color: #64748b;
+}
+
+.cbp-table-striped tbody tr:nth-of-type(even) {
+  background: #fbfdff;
+}
+
+@keyframes cbpSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 991px) {
+  .cbp-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 15px 18px;
+  }
+
+  .cbp-header-right {
+    text-align: left;
+    width: 100%;
+  }
+
+  .cbp-table-wrap {
+    padding: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .cbp-header {
+    padding: 14px 16px;
+  }
+
+  .cbp-header-copy h1 {
+    font-size: 1.15rem;
+  }
+
+  .cbp-stats-row {
+    margin-bottom: 16px;
+  }
+
+  .cbp-stat-card {
+    padding: 12px 9px;
+    min-height: 100px;
+  }
+
+  .cbp-stat-value {
+    font-size: 1.1rem;
+  }
+
+  .cbp-table thead th {
+    font-size: 0.65rem;
+    padding: 10px 6px;
+  }
+
+  .cbp-table td {
+    font-size: 0.7rem;
+    padding: 10px 6px;
+  }
+}
+
+@media (max-width: 576px) {
+  .cbp-header {
+    padding: 12px 14px;
+  }
+
+  .cbp-kicker {
+    font-size: 0.6rem;
+  }
+
+  .cbp-header-copy h1 {
+    font-size: 1rem;
+  }
+
+  .cbp-subtitle {
+    font-size: 0.7rem;
+  }
+
+  .cbp-table thead th {
+    font-size: 0.6rem;
+    padding: 8px 5px;
+  }
+
+  .cbp-table td {
+    font-size: 0.65rem;
+    padding: 8px 5px;
+  }
+}
