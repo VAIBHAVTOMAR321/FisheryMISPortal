@@ -1,0 +1,617 @@
+
+.hatchery-page {
+  --hatchery-blue: #155e91;
+  --hatchery-dark: #123f63;
+  --hatchery-light: #eaf4fb;
+  --hatchery-border: #e3eaf1;
+  --hatchery-text: #263746;
+  --hatchery-muted: #718096;
+  padding: 8px 2px 28px;
+  color: var(--hatchery-text);
+}
+
+/* Page header */
+.hatchery-page-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 19px 22px;
+  margin-bottom: 18px;
+  border: 1px solid #dce9f4;
+  border-radius: 12px;
+  background: linear-gradient(110deg, #ffffff 0%, #f0f7fc 100%);
+  box-shadow: 0 3px 12px rgba(24, 72, 110, 0.045);
+}
+
+.hatchery-heading-icon {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  color: #fff;
+  font-size: 21px;
+  background: linear-gradient(145deg, #1675a9, #124b78);
+  box-shadow: 0 5px 12px rgba(21, 94, 145, 0.2);
+}
+
+.hatchery-heading-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.hatchery-eyebrow,
+.hatchery-section-label {
+  display: block;
+  color: #27749d;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.15px;
+  margin-bottom: 4px;
+}
+
+.hatchery-heading-content h4 {
+  margin: 0;
+  color: var(--hatchery-dark);
+  font-size: 21px;
+  font-weight: 750;
+}
+
+.hatchery-heading-content p,
+.hatchery-card-heading p,
+.hatchery-table-heading p {
+  margin: 4px 0 0;
+  color: var(--hatchery-muted);
+  font-size: 12.5px;
+}
+
+.hatchery-refresh-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #cbddea;
+  border-radius: 7px;
+  padding: 8px 13px;
+  color: var(--hatchery-blue);
+  background: #fff;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.hatchery-refresh-btn:hover,
+.hatchery-refresh-btn:focus {
+  color: #fff;
+  border-color: var(--hatchery-blue);
+  background: var(--hatchery-blue);
+}
+
+/* Loading */
+.hatchery-loading {
+  min-height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  color: var(--hatchery-blue);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.hatchery-loading .spinner-border {
+  width: 30px;
+  height: 30px;
+}
+
+/* Alerts */
+.hatchery-alert {
+  border-radius: 8px;
+  font-size: 13px;
+  padding: 10px 14px;
+  margin-bottom: 15px;
+}
+
+/* Summary */
+.hatchery-summary-row {
+  margin-bottom: 17px;
+}
+
+.hatchery-summary-card {
+  min-height: 83px;
+  padding: 15px 17px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 13px;
+  border: 1px solid var(--hatchery-border);
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 3px 12px rgba(30, 65, 95, 0.035);
+}
+
+.hatchery-summary-icon {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 10px;
+  color: #176c9c;
+  background: #e8f3fb;
+  font-size: 18px;
+}
+
+.hatchery-summary-icon.district-icon {
+  color: #23836f;
+  background: #e7f6f1;
+}
+
+.hatchery-summary-card span {
+  display: block;
+  color: #647789;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.hatchery-summary-card h3 {
+  margin: 3px 0 0;
+  color: var(--hatchery-dark);
+  font-size: 23px;
+  font-weight: 750;
+  line-height: 1.1;
+}
+
+/* Common cards */
+.hatchery-form-card,
+.hatchery-table-card {
+  border: 1px solid var(--hatchery-border);
+  border-radius: 11px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 3px 14px rgba(30, 65, 95, 0.04);
+}
+
+.hatchery-form-card {
+  padding: 19px 20px 20px;
+  margin-bottom: 18px;
+}
+
+.hatchery-card-heading,
+.hatchery-table-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 17px;
+}
+
+.hatchery-card-heading h5,
+.hatchery-table-heading h5 {
+  margin: 0;
+  color: #203f58;
+  font-size: 16px;
+  font-weight: 750;
+}
+
+.hatchery-edit-badge {
+  padding: 6px 9px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* Form */
+.hatchery-form-card .form-label {
+  margin-bottom: 6px;
+  color: #344b5d;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.hatchery-form-card .form-control,
+.hatchery-form-card .form-select {
+  min-height: 41px;
+  border: 1px solid #d8e1e9;
+  border-radius: 7px;
+  color: #34495a;
+  font-size: 13px;
+  box-shadow: none;
+}
+
+.hatchery-form-card .form-control:focus,
+.hatchery-form-card .form-select:focus {
+  border-color: #4d9ac6;
+  box-shadow: 0 0 0 3px rgba(35, 119, 170, 0.1);
+}
+
+.hatchery-form-card .form-control::placeholder {
+  color: #a0acb7;
+}
+
+.hatchery-form-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hatchery-submit-btn {
+  min-height: 41px;
+  flex: 1;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #155e91;
+  border-radius: 7px;
+  padding: 8px 13px;
+  color: #fff;
+  background: linear-gradient(120deg, #176fa2, #154f7d);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.hatchery-submit-btn:hover,
+.hatchery-submit-btn:focus {
+  border-color: #103f66;
+  background: #103f66;
+}
+
+.hatchery-cancel-btn {
+  width: 41px;
+  height: 41px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #d9e1e8;
+  border-radius: 7px;
+  color: #657687;
+  background: #f7f9fb;
+}
+
+/* Table card */
+.hatchery-table-heading {
+  padding: 18px 20px 15px;
+  margin: 0;
+}
+
+.hatchery-record-count {
+  padding: 7px 11px;
+  border-radius: 20px;
+  color: #155e91;
+  background: #e9f3fa;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.hatchery-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border-top: 1px solid #e9eef3;
+}
+
+.hatchery-table {
+  min-width: 620px;
+  color: #34495a;
+  font-size: 13px;
+}
+
+.hatchery-table thead th {
+  padding: 13px 16px;
+  border: 0;
+  border-bottom: 1px solid #d8e5ef;
+  color: #234b68;
+  background: #edf5fb;
+  font-size: 11.5px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.hatchery-table tbody td {
+  padding: 12px 16px;
+  vertical-align: middle;
+  border-color: #edf1f5;
+  color: #405366;
+}
+
+.hatchery-table tbody tr {
+  transition: background 0.15s ease;
+}
+
+.hatchery-table tbody tr:hover {
+  background: #f7fbfe;
+}
+
+.hatchery-sno {
+  width: 75px;
+  color: #60778a !important;
+  font-weight: 700;
+}
+
+.hatchery-name-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hatchery-row-icon {
+  width: 33px;
+  height: 33px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 8px;
+  color: #1b6d9b;
+  background: #eaf4fa;
+  font-size: 13px;
+}
+
+.hatchery-name-cell strong {
+  display: block;
+  color: #2c4356;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.hatchery-name-cell small {
+  display: block;
+  margin-top: 3px;
+  color: #98a5b1;
+  font-size: 10px;
+}
+
+.hatchery-district {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #536b7d;
+  font-size: 12px;
+}
+
+.hatchery-district svg {
+  color: #3b8caa;
+  font-size: 11px;
+}
+
+.hatchery-row-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+}
+
+.hatchery-edit-btn,
+.hatchery-delete-btn {
+  width: 31px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: 6px;
+  font-size: 11px;
+}
+
+.hatchery-edit-btn {
+  border: 1px solid #cfe2f0;
+  color: #176b9b;
+  background: #eff7fc;
+}
+
+.hatchery-edit-btn:hover {
+  border-color: #176b9b;
+  color: #fff;
+  background: #176b9b;
+}
+
+.hatchery-delete-btn {
+  border: 1px solid #f1d6d6;
+  color: #c65353;
+  background: #fff4f3;
+}
+
+.hatchery-delete-btn:hover {
+  border-color: #c65353;
+  color: #fff;
+  background: #c65353;
+}
+
+/* Empty state */
+.hatchery-empty-state {
+  min-height: 185px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  color: #8b9baa;
+  text-align: center;
+}
+
+.hatchery-empty-state svg {
+  margin-bottom: 5px;
+  color: #9bbbd0;
+  font-size: 27px;
+}
+
+.hatchery-empty-state strong {
+  color: #526b7e;
+  font-size: 13px;
+}
+
+.hatchery-empty-state span {
+  font-size: 11.5px;
+}
+
+.hatchery-table-footer {
+  padding: 11px 18px;
+  border-top: 1px solid #e9eef3;
+  color: #77899a;
+  background: #fbfcfd;
+  font-size: 11.5px;
+}
+
+.hatchery-table-footer strong {
+  color: #245c80;
+}
+
+/* Delete modal */
+.hatchery-delete-modal .modal-content {
+  border: 0;
+  border-radius: 12px;
+  box-shadow: 0 12px 35px rgba(24, 52, 76, 0.16);
+}
+
+.hatchery-delete-modal .modal-body {
+  padding: 25px 22px 22px;
+  text-align: center;
+}
+
+.hatchery-delete-icon {
+  width: 45px;
+  height: 45px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 13px;
+  border-radius: 50%;
+  color: #c65353;
+  background: #fff0ef;
+  font-size: 17px;
+}
+
+.hatchery-delete-modal h5 {
+  margin-bottom: 7px;
+  color: #2d4051;
+  font-size: 16px;
+  font-weight: 750;
+}
+
+.hatchery-delete-modal p {
+  margin-bottom: 20px;
+  color: #758493;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.hatchery-delete-actions {
+  display: flex;
+  justify-content: center;
+  gap: 9px;
+}
+
+.hatchery-delete-actions .btn {
+  min-width: 90px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+/* Animation */
+.hatchery-spin {
+  animation: hatchery-rotate 1s linear infinite;
+}
+
+@keyframes hatchery-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsive */
+@media (max-width: 991px) {
+  .hatchery-form-actions {
+    margin-top: 2px;
+  }
+}
+
+@media (max-width: 767px) {
+  .hatchery-page {
+    padding: 5px 0 20px;
+  }
+
+  .hatchery-page-header {
+    padding: 14px;
+    gap: 11px;
+    flex-wrap: wrap;
+  }
+
+  .hatchery-heading-icon {
+    width: 41px;
+    height: 41px;
+    font-size: 18px;
+  }
+
+  .hatchery-heading-content h4 {
+    font-size: 18px;
+  }
+
+  .hatchery-heading-content p {
+    font-size: 11.5px;
+  }
+
+  .hatchery-refresh-btn {
+    margin-left: auto;
+    padding: 7px 10px;
+  }
+
+  .hatchery-form-card {
+    padding: 15px;
+  }
+
+  .hatchery-card-heading,
+  .hatchery-table-heading {
+    align-items: flex-start;
+  }
+
+  .hatchery-card-heading h5,
+  .hatchery-table-heading h5 {
+    font-size: 14px;
+  }
+
+  .hatchery-card-heading p,
+  .hatchery-table-heading p {
+    font-size: 11.5px;
+  }
+
+  .hatchery-summary-card {
+    min-height: 74px;
+    padding: 12px;
+  }
+
+  .hatchery-summary-card h3 {
+    font-size: 21px;
+  }
+
+  .hatchery-form-actions {
+    width: 100%;
+  }
+
+  .hatchery-submit-btn {
+    min-height: 40px;
+  }
+
+  .hatchery-table-heading {
+    padding: 15px;
+  }
+
+  .hatchery-table thead th,
+  .hatchery-table tbody td {
+    padding: 11px 12px;
+  }
+}
+
+@media (max-width: 420px) {
+  .hatchery-heading-content {
+    flex-basis: calc(100% - 60px);
+  }
+
+  .hatchery-refresh-btn {
+    margin-left: 52px;
+  }
+
+  .hatchery-record-count {
+    font-size: 10px;
+  }
+
+  .hatchery-edit-badge {
+    white-space: normal;
+  }
+}
