@@ -415,6 +415,7 @@ const DistrictBudget = () => {
 
   const openDistrictDetails = (district) => {
     setSelectedDistrict(district);
+    setReturnView("overview");
     setView("details");
     setError("");
   };
@@ -479,10 +480,20 @@ const DistrictBudget = () => {
 
   const goBack = () => {
     setError("");
-    if (view === "allocate" && editingAllocation) {
-      setView("details");
+    if (view === "allocate") {
+      if (editingAllocation || selectedDistrict) {
+        setView("details");
+        setEditingAllocation(null);
+        if (editingAllocation) setEntries([]);
+        return;
+      }
+      setView(returnView);
       setEditingAllocation(null);
-      setEntries([]);
+      return;
+    }
+    if (view === "details") {
+      setView("overview");
+      setEditingAllocation(null);
       return;
     }
     setView(returnView);
