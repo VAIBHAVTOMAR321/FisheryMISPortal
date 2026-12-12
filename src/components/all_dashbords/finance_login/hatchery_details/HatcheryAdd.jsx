@@ -558,12 +558,16 @@ const HatcheryAdd = () => {
               <div className="hatchery-table-wrap">
                 <Table responsive className="hatchery-table mb-0">
                   <thead>
-                    <tr>
-                      <th className="text-center">S.No.</th>
-                      <th>Hatchery Name</th>
-                      <th>District</th>
-                      <th className="text-center">Actions</th>
-                    </tr>
+                      <tr>
+                        <th className="text-center">S.No.</th>
+                        <th>Hatchery Name</th>
+                        <th>District</th>
+                        <th className="text-center">Block</th>
+                        <th className="text-center">Area (hect)</th>
+                        <th className="text-center">Status</th>
+                        <th className="text-center">Hatchery Type</th>
+                        <th className="text-center">Actions</th>
+                      </tr>
                   </thead>
 
                   <tbody>
@@ -598,15 +602,39 @@ const HatcheryAdd = () => {
                             </div>
                           </td>
 
-                          <td>
-                            <span className="hatchery-district">
-                              <FaMapMarkerAlt />
-                              {hatchery.district || "-"}
-                            </span>
-                          </td>
+                            <td>
+                              <span className="hatchery-district">
+                                <FaMapMarkerAlt />
+                                {hatchery.district || "-"}
+                              </span>
+                            </td>
 
-                          <td>
-                            <div className="hatchery-row-actions">
+                            <td className="text-center hatchery-block">
+                              {hatchery.block || "-"}
+                            </td>
+
+                            <td className="text-center hatchery-area">
+                              {hatchery.area_in_hect !== null && hatchery.area_in_hect !== undefined
+                                ? hatchery.area_in_hect
+                                : "-"}
+                            </td>
+
+                            <td className="text-center hatchery-status">
+                              <span
+                                className={`hatchery-status-badge ${
+                                  hatchery.hatc_is_active ? "hatchery-active" : "hatchery-inactive"
+                                }`}
+                              >
+                                {hatchery.hatc_is_active ? "Active" : "Inactive"}
+                              </span>
+                            </td>
+
+                            <td className="text-center hatchery-type">
+                              {hatchery.hatchery_type || "-"}
+                            </td>
+
+                            <td>
+                              <div className="hatchery-row-actions">
                               <Button
                                 className="hatchery-edit-btn"
                                 title="Edit hatchery"

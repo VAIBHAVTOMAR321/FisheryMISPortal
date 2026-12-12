@@ -372,6 +372,47 @@
   font-size: 11px;
 }
 
+.hatchery-block,
+.hatchery-area,
+.hatchery-type {
+  color: #405366;
+  font-size: 12px;
+}
+
+.hatchery-status {
+  color: #405366;
+  font-size: 12px;
+}
+
+.hatchery-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+.hatchery-status-badge.hatchery-active {
+  color: #1e7d46;
+  background: #eaf6f0;
+}
+
+.hatchery-status-badge.hatchery-active svg {
+  color: #1e7d46;
+}
+
+.hatchery-status-badge.hatchery-inactive {
+  color: #b35454;
+  background: #fbecec;
+}
+
+.hatchery-status-badge.hatchery-inactive svg {
+  color: #b35454;
+}
+
 .hatchery-row-actions {
   display: flex;
   justify-content: center;
