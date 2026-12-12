@@ -105,7 +105,7 @@ const FinanceLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNav
         icon: <FaPlusSquare />,
       },
       {
-        label: "  Budget Physical",
+        label: "Component Budget Physical",
         path: "/ComponentBudgetPhy",
         icon: <FaPlusSquare />,
       },
