@@ -22,6 +22,8 @@ import {
   FaEdit,
   FaExclamationTriangle,
   FaCheckCircle,
+  FaEye,
+  FaArrowLeft,
 } from "react-icons/fa";
 import ADLeftNav from "../ADLeftNav";
 import AdHeader from "../AdHeader";
@@ -159,6 +161,8 @@ const BudgetDistrictExpenditure = () => {
   const [achievementInputs, setAchievementInputs] = useState({});
   const [expenditureInputs, setExpenditureInputs] = useState({});
   const [selectedBlocks, setSelectedBlocks] = useState({});
+  const [selectedTableComponents, setSelectedTableComponents] = useState({});
+  const [entriesViewScheme, setEntriesViewScheme] = useState(null);
 
   useEffect(() => {
     const handleResize = () => {
@@ -396,6 +400,10 @@ const BudgetDistrictExpenditure = () => {
       }
       groups.get(key).blocks.push({
         id: String(item.id), recordId: item.id,
+        componentId,
+        componentName: String(item.component_name || "").trim(),
+        schemeName: String(item.scheme_name || "").trim(),
+        unit: String(item.component_unit || item.unit || "Unit").trim(),
         block: String(item.block || "-").trim(),
         blockAllottedPhysical: toNumber(item.allot_physical_target),
         // block-allotment API stores this amount in LAKHS, while the
@@ -436,6 +444,30 @@ const BudgetDistrictExpenditure = () => {
     totals.availableFinancial = Math.max(totals.districtBudgetFinancial - totals.blockAllottedFinancial, 0);
     return { tableRows: rows, totals };
   }, [filteredBlockAllotments, filteredDistrictAllotments, financialYear]);
+
+  // The table is grouped by scheme. The Block selector controls the
+  // Component selector, and the selected pair resolves to one block record.
+  const schemeRows = useMemo(() => {
+    const grouped = new Map();
+    tableRows.forEach((componentRow) => {
+      const key = `${componentRow.schemeId}::${componentRow.financialYear}::${componentRow.district}`;
+      if (!grouped.has(key)) {
+        grouped.set(key, {
+          key,
+          schemeId: componentRow.schemeId,
+          schemeName: componentRow.schemeName,
+          financialYear: componentRow.financialYear,
+          district: componentRow.district,
+          components: [],
+        });
+      }
+      grouped.get(key).components.push(componentRow);
+    });
+    return [...grouped.values()].map((schemeRow) => ({
+      ...schemeRow,
+      components: schemeRow.components.sort((a, b) => a.componentName.localeCompare(b.componentName)),
+    })).sort((a, b) => a.schemeName.localeCompare(b.schemeName));
+  }, [tableRows]);
 
   const getAchievementInput = (row) => {
     if (achievementInputs[row.key]) return achievementInputs[row.key];
@@ -616,6 +648,7 @@ const BudgetDistrictExpenditure = () => {
     setAchievementInputs({});
     setExpenditureInputs({});
     setSelectedBlocks({});
+    setSelectedTableComponents({});
   };
 
   const clearFilters = () => {
@@ -629,6 +662,7 @@ const BudgetDistrictExpenditure = () => {
     setAchievementInputs({});
     setExpenditureInputs({});
     setSelectedBlocks({});
+    setSelectedTableComponents({});
   };
 
   const hasFilters = schemeSector !== "All" || selectedScheme || selectedComponent || selectedDistrictFilter;
@@ -640,6 +674,160 @@ const BudgetDistrictExpenditure = () => {
           <Spinner animation="border" role="status" />
           <span>Loading district expenditure data...</span>
         </div>
+      );
+    }
+
+    if (entriesViewScheme) {
+      const schemeRecords = filteredBlockAllotments
+        .filter((item) =>
+          getReferenceId(item.scheme_id) === entriesViewScheme.schemeId &&
+          getFinancialYear(item, entriesViewScheme.financialYear) === entriesViewScheme.financialYear &&
+          getDistrictName(item.district) === entriesViewScheme.district
+        );
+
+      const schemeEntries = schemeRecords.map((item) => {
+        const schemeId = getReferenceId(item.scheme_id);
+        const componentId = getReferenceId(item.component_id);
+        const itemDistrict = getDistrictName(item.district);
+        const itemYear = getFinancialYear(item, entriesViewScheme.financialYear);
+        const matchingDistrictRows = filteredDistrictAllotments.filter((districtItem) =>
+          getReferenceId(districtItem.scheme_id) === schemeId &&
+          getReferenceId(districtItem.component_id) === componentId &&
+          getDistrictName(districtItem.district) === itemDistrict &&
+          getFinancialYear(districtItem, itemYear) === itemYear
+        );
+        const districtTargetPhysical = matchingDistrictRows.reduce(
+          (sum, districtItem) => sum + toNumber(districtItem.allot_physical_target), 0
+        );
+        const districtBudgetFinancial = matchingDistrictRows.reduce(
+          (sum, districtItem) => sum + toNumber(districtItem.allot_financial_target), 0
+        );
+        const matchingBlockRows = schemeRecords.filter((blockItem) =>
+          getReferenceId(blockItem.scheme_id) === schemeId &&
+          getReferenceId(blockItem.component_id) === componentId
+        );
+        const blockAllottedPhysicalTotal = matchingBlockRows.reduce(
+          (sum, blockItem) => sum + toNumber(blockItem.allot_physical_target), 0
+        );
+        const blockAllottedFinancialTotal = matchingBlockRows.reduce(
+          (sum, blockItem) => sum + toNumber(blockItem.allot_financial_target), 0
+        );
+        const achievementList = Array.isArray(item.achievement_list) ? item.achievement_list : [];
+        const expenditureList = Array.isArray(item.expenditure_list) ? item.expenditure_list : [];
+        const achievementFilled = String(achievementList[0] ?? "").trim() !== "";
+        const expenditureFilled = String(expenditureList[0] ?? "").trim() !== "";
+        return {
+          id: item.id,
+          block: String(item.block || "-").trim(),
+          schemeName: String(item.scheme_name || entriesViewScheme.schemeName || "-").trim(),
+          componentName: String(item.component_name || "-").trim(),
+          unit: String(item.component_unit || item.unit || "-").trim(),
+          districtTargetPhysical,
+          blockAllottedPhysical: toNumber(item.allot_physical_target),
+          availablePhysical: Math.max(districtTargetPhysical - blockAllottedPhysicalTotal, 0),
+          districtBudgetFinancial,
+          // Block allotment and expenditure values are stored in lakhs.
+          blockAllottedFinancial: toNumber(item.allot_financial_target),
+          availableFinancial: Math.max(districtBudgetFinancial - blockAllottedFinancialTotal * 100000, 0),
+          achievementList,
+          expenditureList,
+          hasEntry: achievementFilled || expenditureFilled,
+          achievementFilled,
+          expenditureFilled,
+        };
+      }).sort((a, b) => Number(b.hasEntry) - Number(a.hasEntry) || a.block.localeCompare(b.block) || a.componentName.localeCompare(b.componentName));
+
+      const filledEntries = schemeEntries.filter((item) => item.hasEntry);
+      const unfilledEntries = schemeEntries.filter((item) => !item.hasEntry);
+      const renderEntryRows = (records, startIndex) => records.map((record, index) => (
+        <tr key={record.id}>
+          <td className="bde-sno">{startIndex + index + 1}</td>
+          <td className="bde-blocks-cell">{record.block}</td>
+          <td className="bde-scheme-cell" title={record.schemeName}>{record.schemeName}</td>
+          <td className="bde-component-cell" title={record.componentName}>{record.componentName}</td>
+          <td className="bde-unit-cell">{record.unit}</td>
+          <td className="text-end bde-target-cell"><strong>{formatNumber(record.districtTargetPhysical)}</strong></td>
+          <td className="text-end bde-allotted-cell">{formatNumber(record.blockAllottedPhysical)}</td>
+          <td className="text-end bde-balance-cell">{formatNumber(record.availablePhysical)}</td>
+          <td className="bde-entry-value-cell">
+            {record.achievementFilled ? (
+              <div className="bde-entry-detail">
+                <strong>{formatNumber(record.achievementList[0])}</strong>
+                <span>{record.achievementList[1] || "—"}</span>
+                <small>{record.achievementList[2] || "—"}</small>
+              </div>
+            ) : <Badge bg="secondary">Not entered</Badge>}
+          </td>
+          <td className="bde-action-cell">
+            {record.achievementFilled ? <Badge bg="success">Saved</Badge> : <Badge bg="warning" text="dark">Pending</Badge>}
+          </td>
+          <td className="text-end bde-target-cell"><strong>{formatCurrency(record.districtBudgetFinancial / 100000)}</strong></td>
+          <td className="text-end bde-allotted-cell">{formatCurrency(record.blockAllottedFinancial)}</td>
+          <td className="text-end bde-balance-cell">{formatCurrency(record.availableFinancial / 100000)}</td>
+          <td className="bde-entry-value-cell">
+            {record.expenditureFilled ? (
+              <div className="bde-entry-detail">
+                <strong>{formatCurrency(record.expenditureList[0])} L</strong>
+                <span>{record.expenditureList[1] || "—"}</span>
+                <small>{record.expenditureList[2] || "—"}</small>
+              </div>
+            ) : <Badge bg="secondary">Not entered</Badge>}
+          </td>
+          <td className="bde-action-cell">
+            {record.expenditureFilled ? <Badge bg="success">Saved</Badge> : <Badge bg="warning" text="dark">Pending</Badge>}
+          </td>
+        </tr>
+      ));
+
+      return (
+        <section className="bde-entries-page">
+          <div className="bde-entries-toolbar">
+            <Button variant="outline-primary" size="sm" onClick={() => setEntriesViewScheme(null)}>
+              <FaArrowLeft className="me-1" /> Back
+            </Button>
+            <div>
+              <span className="bde-table-kicker">BLOCK-WISE ENTRY REGISTER</span>
+              <h2>{entriesViewScheme.schemeName}</h2>
+              <small>{entriesViewScheme.district} · {entriesViewScheme.financialYear}</small>
+            </div>
+            <div className="bde-entries-counts">
+              <Badge bg="success">Filled: {filledEntries.length}</Badge>
+              <Badge bg="warning" text="dark">Pending: {unfilledEntries.length}</Badge>
+            </div>
+          </div>
+          <Card className="bde-table-card">
+            <div className="bde-table-scroll">
+              <Table className="bde-table bde-entries-table mb-0">
+                <thead>
+                  <tr>
+                    <th rowSpan={2}>S.No.</th><th rowSpan={2}>Block</th><th rowSpan={2}>Scheme</th>
+                    <th rowSpan={2}>Component</th><th rowSpan={2}>Unit</th>
+                    <th colSpan={5} className="bde-header-group-physical">Physical Target</th>
+                    <th colSpan={5} className="bde-header-group-financial">Financial Budget (₹ Lakh)</th>
+                  </tr>
+                  <tr>
+                    <th>District Target</th><th>Block Allotted</th><th>Available</th>
+                    <th>Achievement: Value / Date / Remark</th><th>Action</th>
+                    <th>District Budget</th><th>Block Allotted</th><th>Available</th>
+                    <th>Expenditure: Value / Date / Remark</th><th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {schemeEntries.length === 0 ? (
+                    <tr><td colSpan={15} className="bde-empty-cell">No block entries found for this scheme.</td></tr>
+                  ) : (
+                    <>
+                      {filledEntries.length > 0 && <tr className="bde-entry-section"><td colSpan={15}>Completed / Partially Filled Entries</td></tr>}
+                      {renderEntryRows(filledEntries, 0)}
+                      {unfilledEntries.length > 0 && <tr className="bde-entry-section"><td colSpan={15}>Pending Entries</td></tr>}
+                      {renderEntryRows(unfilledEntries, filledEntries.length)}
+                    </>
+                  )}
+                </tbody>
+              </Table>
+            </div>
+          </Card>
+        </section>
       );
     }
 
@@ -901,7 +1089,7 @@ const BudgetDistrictExpenditure = () => {
                   Loading records...
                 </>
               ) : (
-                <span>{tableRows.length} scheme-components</span>
+                <span>{schemeRows.length} schemes</span>
               )}
             </div>
           </Card.Header>
@@ -911,6 +1099,7 @@ const BudgetDistrictExpenditure = () => {
                 <tr>
                   <th rowSpan={2}>S.No.</th><th rowSpan={2}>Block</th><th rowSpan={2}>Scheme</th>
                   <th rowSpan={2}>Component</th><th rowSpan={2}>Unit</th>
+                  <th rowSpan={2}>View</th>
                   <th colSpan={5} className="bde-header-group-physical">Physical Target</th>
                   <th colSpan={5} className="bde-header-group-financial">Financial Budget (₹ Lakh)</th>
                 </tr>
@@ -924,109 +1113,162 @@ const BudgetDistrictExpenditure = () => {
               <tbody>
                 {(blockDataLoading || districtDataLoading) ? (
                   <tr>
-                    <td colSpan={15} className="bde-loading-cell">
+                    <td colSpan={16} className="bde-loading-cell">
                       <div className="bde-loading-content">
                         <Spinner animation="border" />
                         <span>Loading scheme component data...</span>
                       </div>
                     </td>
                   </tr>
-                ) : tableRows.length === 0 ? (
+                ) : schemeRows.length === 0 ? (
                   <tr>
-                    <td colSpan={15} className="bde-empty-cell">
+                    <td colSpan={16} className="bde-empty-cell">
                       <FaChartLine className="bde-empty-icon" />
                       <p>No scheme components found for the selected filters.</p>
                       <small>Try adjusting your filters or refresh the data.</small>
                     </td>
                   </tr>
                 ) : (
-                  tableRows.map((row, index) => {
-                    const selectedBlockId = selectedBlocks[row.key] || "ALL";
-                    const activeBlock = selectedBlockId === "ALL" ? null : row.blocks.find((block) => block.id === selectedBlockId);
-                    const isAllBlocks = !activeBlock;
-                    const displayRow = activeBlock ? {
-                      ...row, ...activeBlock, key: activeBlock.id,
-                      availablePhysical: row.availablePhysical,
-                      availableFinancial: row.availableFinancial,
-                    } : {
-                      ...row, key: `${row.key}::ALL`, recordId: null,
-                      achievementList: [String(row.achievementTotal), "", ""],
-                      expenditureList: [String(row.expenditureTotal), "", ""],
-                    };
-                    const achievementInput = getAchievementInput(displayRow);
-                    const expenditureInput = getExpenditureInput(displayRow);
-                    const achievementFilled = Boolean(activeBlock?.achievementList?.[0] !== undefined && String(activeBlock?.achievementList?.[0]).trim() !== "");
-                    const expenditureFilled = Boolean(activeBlock?.expenditureList?.[0] !== undefined && String(activeBlock?.expenditureList?.[0]).trim() !== "");
-                    const isSavingAchievement = savingAchievementId === displayRow.key;
-                    const isSavingExpenditure = savingExpenditureId === displayRow.key;
-                    const canSaveBlock = Boolean(activeBlock?.recordId);
+                  schemeRows.map((schemeRow, index) => {
+                    const selectedBlock = selectedBlocks[schemeRow.key] || "ALL";
+                    const blockOptions = [...new Set(
+                      schemeRow.components.flatMap((component) => component.blocks.map((block) => block.block))
+                    )].sort((a, b) => a.localeCompare(b));
+                    const availableComponents = schemeRow.components.filter((component) =>
+                      selectedBlock === "ALL" || component.blocks.some((block) => block.block === selectedBlock)
+                    );
+                    const selectedComponentId = selectedTableComponents[schemeRow.key] || "ALL";
+                    const validComponentId = selectedComponentId === "ALL" || availableComponents.some((component) => component.componentId === selectedComponentId)
+                      ? selectedComponentId : "ALL";
+                    const chosenComponents = validComponentId === "ALL"
+                      ? availableComponents
+                      : availableComponents.filter((component) => component.componentId === validComponentId);
+                    const selectedRecords = chosenComponents.flatMap((component) =>
+                      component.blocks
+                        .filter((block) => selectedBlock === "ALL" || block.block === selectedBlock)
+                        .map((block) => ({ ...block, componentName: component.componentName, componentId: component.componentId, unit: component.unit }))
+                    );
+                    const exactRecord = selectedBlock !== "ALL" && validComponentId !== "ALL"
+                      ? selectedRecords.find((record) => record.block === selectedBlock && record.componentId === validComponentId)
+                      : null;
+                    const isExactRecord = Boolean(exactRecord);
+                    const selectedDistrictPhysical = chosenComponents.reduce((sum, component) => sum + component.districtTargetPhysical, 0);
+                    const selectedDistrictFinancial = chosenComponents.reduce((sum, component) => sum + component.districtBudgetFinancial, 0);
+                    const selectedAllottedPhysical = selectedRecords.reduce((sum, record) => sum + record.blockAllottedPhysical, 0);
+                    const selectedAllottedFinancial = selectedRecords.reduce((sum, record) => sum + record.blockAllottedFinancial, 0);
+                    const selectedAchievementTotal = selectedRecords.reduce((sum, record) => sum + toNumber(record.achievementList?.[0]), 0);
+                    const selectedExpenditureTotal = selectedRecords.reduce((sum, record) => sum + toNumber(record.expenditureList?.[0]) * 100000, 0);
+                    const availablePhysical = Math.max(selectedDistrictPhysical - chosenComponents.reduce((sum, component) => sum + component.blockAllottedPhysical, 0), 0);
+                    const availableFinancial = Math.max(selectedDistrictFinancial - chosenComponents.reduce((sum, component) => sum + component.blockAllottedFinancial, 0), 0);
+                    const editRow = exactRecord ? {
+                      ...exactRecord,
+                      key: String(exactRecord.recordId),
+                      recordId: exactRecord.recordId,
+                      componentName: exactRecord.componentName,
+                    } : null;
+                    const achievementInput = editRow ? getAchievementInput(editRow) : null;
+                    const expenditureInput = editRow ? getExpenditureInput(editRow) : null;
+                    const achievementFilled = Boolean(exactRecord?.achievementList?.[0] !== undefined && String(exactRecord.achievementList[0]).trim() !== "");
+                    const expenditureFilled = Boolean(exactRecord?.expenditureList?.[0] !== undefined && String(exactRecord.expenditureList[0]).trim() !== "");
+                    const isSavingAchievement = editRow && savingAchievementId === editRow.key;
+                    const isSavingExpenditure = editRow && savingExpenditureId === editRow.key;
+                    const unitLabel = validComponentId === "ALL"
+                      ? [...new Set(chosenComponents.map((component) => component.unit).filter(Boolean))].join(", ") || "-"
+                      : chosenComponents[0]?.unit || "-";
+
                     return (
-                      <tr key={row.key} className={index % 2 === 0 ? "bde-row-even" : "bde-row-odd"}>
+                      <tr key={schemeRow.key} className={index % 2 === 0 ? "bde-row-even" : "bde-row-odd"}>
                         <td className="bde-sno">{index + 1}</td>
                         <td className="bde-blocks-cell">
-                          <Form.Select size="sm" className="bde-block-select" value={selectedBlockId}
-                            onChange={(e) => setSelectedBlocks((prev) => ({ ...prev, [row.key]: e.target.value }))}>
+                          <Form.Select size="sm" className="bde-block-select" value={selectedBlock}
+                            onChange={(e) => {
+                              setSelectedBlocks((prev) => ({ ...prev, [schemeRow.key]: e.target.value }));
+                              setSelectedTableComponents((prev) => ({ ...prev, [schemeRow.key]: "ALL" }));
+                            }}>
                             <option value="ALL">All Blocks</option>
-                            {row.blocks.map((block) => <option key={block.id} value={block.id}>{block.block}</option>)}
+                            {blockOptions.map((blockName) => <option key={blockName} value={blockName}>{blockName}</option>)}
                           </Form.Select>
-                          {activeBlock && <small className="bde-selected-block-name">{activeBlock.block}</small>}
                         </td>
-                        <td className="bde-scheme-cell" title={row.schemeName}>{row.schemeName}</td>
-                        <td className="bde-component-cell" title={row.componentName}><strong>{row.componentName}</strong></td>
-                        <td className="bde-unit-cell">{row.unit}</td>
-                        <td className="text-end bde-target-cell"><strong>{formatNumber(row.districtTargetPhysical)}</strong></td>
-                        <td className="text-end bde-allotted-cell">{formatNumber(isAllBlocks ? row.blockAllottedPhysical : activeBlock.blockAllottedPhysical)}</td>
-                        <td className="text-end bde-balance-cell"><span className={row.availablePhysical <= 0 ? "bde-balance-negative" : "bde-balance-positive"}>{formatNumber(row.availablePhysical)}</span></td>
-                        <td className={`bde-input-cell ${isAllBlocks ? "bde-aggregate-cell" : ""}`}>
-                          {isAllBlocks ? (
-                            <div className="bde-aggregate-summary">
-                              <span className="bde-aggregate-label">Total Achievement</span>
-                              <strong>{formatNumber(row.achievementTotal)}</strong>
-                            </div>
-                          ) : (
+                        <td className="bde-scheme-cell" title={schemeRow.schemeName}>{schemeRow.schemeName}</td>
+                        <td className="bde-component-cell">
+                          <Form.Select size="sm" className="bde-component-select" value={validComponentId}
+                            onChange={(e) => setSelectedTableComponents((prev) => ({ ...prev, [schemeRow.key]: e.target.value }))}
+                            disabled={!availableComponents.length}>
+                            <option value="ALL">All Components</option>
+                            {availableComponents.map((component) => (
+                              <option key={component.componentId} value={component.componentId}>{component.componentName}</option>
+                            ))}
+                          </Form.Select>
+                        </td>
+                        <td className="bde-unit-cell">{unitLabel}</td>
+                        <td className="bde-view-cell">
+                          <Button
+                            variant="outline-primary"
+                            size="sm"
+                            className="bde-view-btn"
+                            onClick={() => setEntriesViewScheme({
+                              schemeId: schemeRow.schemeId,
+                              schemeName: schemeRow.schemeName,
+                              financialYear: schemeRow.financialYear,
+                              district: schemeRow.district,
+                            })}
+                          >
+                            <FaEye className="me-1" /> View
+                          </Button>
+                        </td>
+                        <td className="text-end bde-target-cell"><strong>{formatNumber(selectedDistrictPhysical)}</strong></td>
+                        <td className="text-end bde-allotted-cell">{formatNumber(selectedAllottedPhysical)}</td>
+                        <td className="text-end bde-balance-cell"><span className={availablePhysical <= 0 ? "bde-balance-negative" : "bde-balance-positive"}>{formatNumber(availablePhysical)}</span></td>
+                        <td className={`bde-input-cell ${!isExactRecord ? "bde-aggregate-cell" : ""}`}>
+                          {isExactRecord ? (
                             <div className="bde-inline-inputs">
                               <Form.Control type="number" min="0" step="0.01" placeholder="Value" value={achievementInput.value}
-                                onChange={(e) => updateAchievementInput(displayRow, "value", e.target.value)}
-                                disabled={achievementFilled || isSavingAchievement || isSavingExpenditure || !canSaveBlock} className="bde-number-input" />
+                                onChange={(e) => updateAchievementInput(editRow, "value", e.target.value)}
+                                disabled={achievementFilled || isSavingAchievement || isSavingExpenditure} className="bde-number-input" />
                               <Form.Control type="date" value={achievementInput.date}
-                                onChange={(e) => updateAchievementInput(displayRow, "date", e.target.value)}
-                                disabled={achievementFilled || isSavingAchievement || isSavingExpenditure || !canSaveBlock} className="bde-date-input" />
+                                onChange={(e) => updateAchievementInput(editRow, "date", e.target.value)}
+                                disabled={achievementFilled || isSavingAchievement || isSavingExpenditure} className="bde-date-input" />
                               <Form.Control type="text" placeholder="Remark" value={achievementInput.remark}
-                                onChange={(e) => updateAchievementInput(displayRow, "remark", e.target.value)}
-                                disabled={achievementFilled || isSavingAchievement || isSavingExpenditure || !canSaveBlock} className="bde-remark-input" />
-                            </div>
-                          )}
-                        </td>
-                        <td className="bde-action-cell">
-                          {!isAllBlocks && (achievementFilled ? <Badge bg="success">Saved</Badge> :
-                            <Button variant="success" size="sm" onClick={() => saveAchievement(displayRow)} disabled={isSavingAchievement || isSavingExpenditure || !canSaveBlock || !achievementInput.value.trim() || !achievementInput.date} className="bde-save-btn bde-achievement-btn">{isSavingAchievement ? <Spinner size="sm" animation="border" /> : <><FaSave className="me-1" /> Save</>}</Button>)}
-                        </td>
-                        <td className="text-end bde-target-cell"><strong>{formatCurrency(row.districtBudgetFinancial / 100000)}</strong></td>
-                        <td className="text-end bde-allotted-cell">{formatCurrency((isAllBlocks ? row.blockAllottedFinancial : activeBlock.blockAllottedFinancial) / 100000)}</td>
-                        <td className="text-end bde-balance-cell"><span className={row.availableFinancial <= 0 ? "bde-balance-negative" : "bde-balance-positive"}>{formatCurrency(row.availableFinancial / 100000)}</span></td>
-                        <td className={`bde-input-cell ${isAllBlocks ? "bde-aggregate-cell" : ""}`}>
-                          {isAllBlocks ? (
-                            <div className="bde-aggregate-summary">
-                              <span className="bde-aggregate-label">Total Expenditure</span>
-                              <strong>{formatCurrency(row.expenditureTotal / 100000)} L</strong>
+                                onChange={(e) => updateAchievementInput(editRow, "remark", e.target.value)}
+                                disabled={achievementFilled || isSavingAchievement || isSavingExpenditure} className="bde-remark-input" />
                             </div>
                           ) : (
-                            <div className="bde-inline-inputs">
-                              <Form.Control type="number" min="0" step="0.01" placeholder="Value" value={expenditureInput.value}
-                                onChange={(e) => updateExpenditureInput(displayRow, "value", e.target.value)}
-                                disabled={expenditureFilled || isSavingAchievement || isSavingExpenditure || !canSaveBlock} className="bde-number-input" />
-                              <Form.Control type="date" value={expenditureInput.date}
-                                onChange={(e) => updateExpenditureInput(displayRow, "date", e.target.value)}
-                                disabled={expenditureFilled || isSavingAchievement || isSavingExpenditure || !canSaveBlock} className="bde-date-input" />
-                              <Form.Control type="text" placeholder="Remark" value={expenditureInput.remark}
-                                onChange={(e) => updateExpenditureInput(displayRow, "remark", e.target.value)}
-                                disabled={expenditureFilled || isSavingAchievement || isSavingExpenditure || !canSaveBlock} className="bde-remark-input" />
+                            <div className="bde-aggregate-summary">
+                              <span className="bde-aggregate-label">Total Achievement</span>
+                              <strong>{formatNumber(selectedAchievementTotal)}</strong>
                             </div>
                           )}
                         </td>
                         <td className="bde-action-cell">
-                          {!isAllBlocks && (expenditureFilled ? <Badge bg="success">Saved</Badge> :
-                            <Button variant="warning" size="sm" onClick={() => saveExpenditure(displayRow)} disabled={isSavingAchievement || isSavingExpenditure || !canSaveBlock || !expenditureInput.value.trim() || !expenditureInput.date} className="bde-save-btn bde-expenditure-btn">{isSavingExpenditure ? <Spinner size="sm" animation="border" /> : <><FaSave className="me-1" /> Save</>}</Button>)}
+                          {isExactRecord && (achievementFilled ? <Badge bg="success">Saved</Badge> :
+                            <Button variant="success" size="sm" onClick={() => saveAchievement(editRow)} disabled={isSavingAchievement || isSavingExpenditure || !achievementInput.value.trim() || !achievementInput.date} className="bde-save-btn bde-achievement-btn">{isSavingAchievement ? <Spinner size="sm" animation="border" /> : <><FaSave className="me-1" /> Save</>}</Button>)}
+                        </td>
+                        <td className="text-end bde-target-cell"><strong>{formatCurrency(selectedDistrictFinancial / 100000)}</strong></td>
+                        <td className="text-end bde-allotted-cell">{formatCurrency(selectedAllottedFinancial / 100000)}</td>
+                        <td className="text-end bde-balance-cell"><span className={availableFinancial <= 0 ? "bde-balance-negative" : "bde-balance-positive"}>{formatCurrency(availableFinancial / 100000)}</span></td>
+                        <td className={`bde-input-cell ${!isExactRecord ? "bde-aggregate-cell" : ""}`}>
+                          {isExactRecord ? (
+                            <div className="bde-inline-inputs">
+                              <Form.Control type="number" min="0" step="0.01" placeholder="Value" value={expenditureInput.value}
+                                onChange={(e) => updateExpenditureInput(editRow, "value", e.target.value)}
+                                disabled={expenditureFilled || isSavingAchievement || isSavingExpenditure} className="bde-number-input" />
+                              <Form.Control type="date" value={expenditureInput.date}
+                                onChange={(e) => updateExpenditureInput(editRow, "date", e.target.value)}
+                                disabled={expenditureFilled || isSavingAchievement || isSavingExpenditure} className="bde-date-input" />
+                              <Form.Control type="text" placeholder="Remark" value={expenditureInput.remark}
+                                onChange={(e) => updateExpenditureInput(editRow, "remark", e.target.value)}
+                                disabled={expenditureFilled || isSavingAchievement || isSavingExpenditure} className="bde-remark-input" />
+                            </div>
+                          ) : (
+                            <div className="bde-aggregate-summary">
+                              <span className="bde-aggregate-label">Total Expenditure</span>
+                              <strong>{formatCurrency(selectedExpenditureTotal / 100000)} L</strong>
+                            </div>
+                          )}
+                        </td>
+                        <td className="bde-action-cell">
+                          {isExactRecord && (expenditureFilled ? <Badge bg="success">Saved</Badge> :
+                            <Button variant="warning" size="sm" onClick={() => saveExpenditure(editRow)} disabled={isSavingAchievement || isSavingExpenditure || !expenditureInput.value.trim() || !expenditureInput.date} className="bde-save-btn bde-expenditure-btn">{isSavingExpenditure ? <Spinner size="sm" animation="border" /> : <><FaSave className="me-1" /> Save</>}</Button>)}
                         </td>
                       </tr>
                     );
@@ -1034,7 +1276,7 @@ const BudgetDistrictExpenditure = () => {
                 )}
               </tbody>
               <tfoot><tr className="bde-total-row">
-                <th colSpan={5} className="text-end">TOTAL</th>
+                <th colSpan={6} className="text-end">TOTAL</th>
                 <th className="text-end">{formatNumber(totals.districtTargetPhysical)}</th>
                 <th className="text-end">{formatNumber(totals.blockAllottedPhysical)}</th>
                 <th className="text-end">{formatNumber(totals.availablePhysical)}</th><th colSpan={2}></th>
