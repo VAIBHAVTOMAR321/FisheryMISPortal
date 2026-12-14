@@ -97,6 +97,13 @@ const formatNumber = (value, fractionDigits = 2) =>
     maximumFractionDigits: fractionDigits,
   });
 
+// single-district-allotment API returns the remaining balance for a
+// scheme/component as avail_phy_allo (units) / avail_fin_allo (rupees).
+// Prefer those values for the Balance (available) columns; fall back to
+// annual target - committed block allotments for records without them.
+const hasAvailValue = (value) =>
+  value !== null && value !== undefined && String(value).trim() !== "";
+
 const todayAsDateInput = () => {
   const today = new Date();
   const localDate = new Date(today.getTime() - today.getTimezoneOffset() * 60000);
@@ -347,12 +354,25 @@ const BudgetBlockAllotment = () => {
         financialYear: rowFinancialYear,
         annualPhysical: 0,
         annualFinancial: 0,
+        availPhysical: 0,
+        availFinancial: 0,
+        hasAvailPhysical: false,
+        hasAvailFinancial: false,
         schemeName: "",
         componentName: "",
         unit: "",
       };
       target.annualPhysical += toNumber(item.allot_physical_target);
       target.annualFinancial += toNumber(item.allot_financial_target);
+      if (hasAvailValue(item.avail_phy_allo)) {
+        target.hasAvailPhysical = true;
+        target.availPhysical += toNumber(item.avail_phy_allo);
+      }
+      if (hasAvailValue(item.avail_fin_allo)) {
+        target.hasAvailFinancial = true;
+        // avail_fin_allo is in rupees, same unit as allot_financial_target.
+        target.availFinancial += toNumber(item.avail_fin_allo);
+      }
       target.schemeName = target.schemeName || item.scheme_name || "";
       target.componentName = target.componentName || item.component_name || "";
       target.unit = target.unit || item.unit || item.component_unit || "";
@@ -382,6 +402,10 @@ const BudgetBlockAllotment = () => {
           financialYear: rowFinancialYear,
           annualPhysical: 0,
           annualFinancial: 0,
+          availPhysical: 0,
+          availFinancial: 0,
+          hasAvailPhysical: false,
+          hasAvailFinancial: false,
           schemeName: schemeId,
           componentName: componentId,
           unit: "",
@@ -429,11 +453,16 @@ const BudgetBlockAllotment = () => {
         unit: target.unit || "Unit",
         annualPhysical,
         annualFinancial,
-        balancePhysical: Math.max(annualPhysical - committedPhysical, 0),
-        balanceFinancial: Math.max(
-          annualFinancial / 100000 - committedFinancial,
-          0
-        ),
+        // Balance (available) comes from avail_phy_allo/avail_fin_allo on
+        // the district API when present, for every block row of this
+        // scheme/component; otherwise annual target - block allotted.
+        // avail_fin_allo is in rupees, balanceFinancial is in lakhs.
+        balancePhysical: target.hasAvailPhysical
+          ? toNumber(target.availPhysical)
+          : Math.max(annualPhysical - committedPhysical, 0),
+        balanceFinancial: target.hasAvailFinancial
+          ? toNumber(target.availFinancial) / 100000
+          : Math.max(annualFinancial / 100000 - committedFinancial, 0),
         monthlyAllotments,
       };
 

@@ -21,6 +21,22 @@ const toNumber = (value) => {
 const formatNumber = (value) =>
   toNumber(value).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const formatLakhs = (rupees) => formatNumber(toNumber(rupees) / 100000);
+
+// single-district-allotment API returns the remaining balance per component
+// as avail_phy_allo (units) / avail_fin_allo (rupees). Prefer those values
+// for the "Available" columns; fall back to target - allotted for older
+// records that do not carry them.
+const hasAvailValue = (value) =>
+  value !== null && value !== undefined && String(value).trim() !== "";
+const getPhysicalAvailable = (record) =>
+  hasAvailValue(record?.avail_phy_allo)
+    ? toNumber(record.avail_phy_allo)
+    : Math.max(0, toNumber(record?.allot_physical_target) - toNumber(record?.dist_physical_allot));
+const getFinancialAvailable = (record) =>
+  hasAvailValue(record?.avail_fin_allo)
+    ? toNumber(record.avail_fin_allo)
+    : Math.max(0, toNumber(record?.allot_financial_target) - toNumber(record?.dist_financial_allot));
+
 const getErrorMessage = (data, fallback) =>
   typeof data === "string" ? data : data?.detail || data?.message || fallback;
 
@@ -131,10 +147,12 @@ const DistrictSectorBudget = () => {
   const totals = useMemo(() => rows.reduce((acc, row) => {
     acc.physicalTarget += toNumber(row.allot_physical_target);
     acc.physicalAllotted += toNumber(row.dist_physical_allot);
+    acc.physicalAvailable += getPhysicalAvailable(row);
     acc.financialTarget += toNumber(row.allot_financial_target);
     acc.financialAllotted += toNumber(row.dist_financial_allot);
+    acc.financialAvailable += getFinancialAvailable(row);
     return acc;
-  }, { physicalTarget: 0, physicalAllotted: 0, financialTarget: 0, financialAllotted: 0 }), [rows]);
+  }, { physicalTarget: 0, physicalAllotted: 0, physicalAvailable: 0, financialTarget: 0, financialAllotted: 0, financialAvailable: 0 }), [rows]);
 
   const updateDraft = (id, field, value) => {
     setDrafts((old) => ({ ...old, [id]: { ...(old[id] || {}), [field]: value } }));
@@ -230,11 +248,6 @@ const DistrictSectorBudget = () => {
       setSavingEntryId(null);
     }
   };
-
-  const getPhysicalAvailable = (record) =>
-    Math.max(0, toNumber(record.allot_physical_target) - toNumber(record.dist_physical_allot));
-  const getFinancialAvailable = (record) =>
-    Math.max(0, toNumber(record.allot_financial_target) - toNumber(record.dist_financial_allot));
 
   return (
     <div className="dashboard-container dsector-dashboard">
@@ -462,9 +475,9 @@ const DistrictSectorBudget = () => {
                 </tbody>
                 {!loading && rows.length > 0 && <tfoot><tr>
                   <th colSpan={4} className="text-end">TOTAL</th>
-                  <th>{formatNumber(Math.max(0, totals.physicalTarget - totals.physicalAllotted))}</th>
+                  <th>{formatNumber(totals.physicalAvailable)}</th>
                   <th>{formatNumber(totals.physicalAllotted)}</th>
-                  <th>{formatLakhs(Math.max(0, totals.financialTarget - totals.financialAllotted))}</th>
+                  <th>{formatLakhs(totals.financialAvailable)}</th>
                   <th>{formatLakhs(totals.financialAllotted)}</th><th colSpan={2}>—</th>
                 </tr></tfoot>}
               </Table>

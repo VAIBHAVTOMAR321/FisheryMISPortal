@@ -86,6 +86,21 @@ const getSchemeSector = (item) =>
 const getFinancialYear = (item, fallback = "") =>
   String(item?.financial_year || fallback || "").trim();
 
+// single-district-allotment API returns the remaining balance for a
+// scheme/component as avail_phy_allo (units) / avail_fin_allo (rupees).
+// Prefer those values for the "Available" columns; fall back to
+// district target/budget - block allotted when a record does not carry them.
+const hasAvailValue = (value) =>
+  value !== null && value !== undefined && String(value).trim() !== "";
+const getAvailablePhysicalForComponent = (component, blockAllottedPhysical) =>
+  component?.hasAvailPhysical
+    ? toNumber(component.districtAvailPhysical)
+    : Math.max(toNumber(component?.districtTargetPhysical) - toNumber(blockAllottedPhysical), 0);
+const getAvailableFinancialForComponent = (component, blockAllottedFinancial) =>
+  component?.hasAvailFinancial
+    ? toNumber(component.districtAvailFinancial)
+    : Math.max(toNumber(component?.districtBudgetFinancial) - toNumber(blockAllottedFinancial), 0);
+
 const toNumber = (value) => {
   if (value === null || value === undefined || value === "") return 0;
   // API values are normally decimal strings. Also tolerate formatted numeric
@@ -368,12 +383,23 @@ const BudgetDistrictExpenditure = () => {
       const key = `${schemeId}::${componentId}::${year}::${districtName}`;
       const current = districtDataMap.get(key) || {
         districtTargetPhysical: 0, districtBudgetFinancial: 0,
+        districtAvailPhysical: 0, districtAvailFinancial: 0,
+        hasAvailPhysical: false, hasAvailFinancial: false,
         schemeName: String(item.scheme_name || "").trim(),
         componentName: String(item.component_name || "").trim(),
         unit: String(item.component_unit || item.unit || "").trim(),
       };
       current.districtTargetPhysical += toNumber(item.allot_physical_target);
       current.districtBudgetFinancial += toNumber(item.allot_financial_target);
+      if (hasAvailValue(item.avail_phy_allo)) {
+        current.hasAvailPhysical = true;
+        current.districtAvailPhysical += toNumber(item.avail_phy_allo);
+      }
+      if (hasAvailValue(item.avail_fin_allo)) {
+        current.hasAvailFinancial = true;
+        // avail_fin_allo is in rupees, same unit as allot_financial_target.
+        current.districtAvailFinancial += toNumber(item.avail_fin_allo);
+      }
       districtDataMap.set(key, current);
     });
 
@@ -395,6 +421,10 @@ const BudgetDistrictExpenditure = () => {
           district: districtName,
           districtTargetPhysical: toNumber(districtData.districtTargetPhysical),
           districtBudgetFinancial: toNumber(districtData.districtBudgetFinancial),
+          districtAvailPhysical: toNumber(districtData.districtAvailPhysical),
+          districtAvailFinancial: toNumber(districtData.districtAvailFinancial),
+          hasAvailPhysical: Boolean(districtData.hasAvailPhysical),
+          hasAvailFinancial: Boolean(districtData.hasAvailFinancial),
           blocks: [],
         });
       }
@@ -419,8 +449,8 @@ const BudgetDistrictExpenditure = () => {
       group.blocks.sort((a, b) => a.block.localeCompare(b.block));
       group.blockAllottedPhysical = group.blocks.reduce((sum, block) => sum + block.blockAllottedPhysical, 0);
       group.blockAllottedFinancial = group.blocks.reduce((sum, block) => sum + block.blockAllottedFinancial, 0);
-      group.availablePhysical = Math.max(group.districtTargetPhysical - group.blockAllottedPhysical, 0);
-      group.availableFinancial = Math.max(group.districtBudgetFinancial - group.blockAllottedFinancial, 0);
+      group.availablePhysical = getAvailablePhysicalForComponent(group, group.blockAllottedPhysical);
+      group.availableFinancial = getAvailableFinancialForComponent(group, group.blockAllottedFinancial);
       group.achievementTotal = group.blocks.reduce((sum, block) => sum + toNumber(block.achievementList?.[0]), 0);
       // Expenditure is entered/stored in lakhs; convert to rupees so it uses
       // the same internal unit as the district budget and display conversion.
@@ -499,10 +529,27 @@ const BudgetDistrictExpenditure = () => {
 
       result.districtTargetPhysical += districtTargetPhysical;
       result.blockAllottedPhysical += blockAllottedPhysical;
-      result.availablePhysical += Math.max(districtTargetPhysical - blockAllottedPhysical, 0);
+      // Available comes from avail_phy_allo/avail_fin_allo on the district
+      // API when present (per scheme/component, irrespective of the block
+      // filter); otherwise keep the target - selected-block-allotted calc.
+      result.availablePhysical += chosenComponents.some((component) => component.hasAvailPhysical)
+        ? chosenComponents.reduce((sum, component) => sum + getAvailablePhysicalForComponent(
+            component,
+            selectedRecords
+              .filter((block) => block.componentId === component.componentId)
+              .reduce((blockSum, block) => blockSum + block.blockAllottedPhysical, 0)
+          ), 0)
+        : Math.max(districtTargetPhysical - blockAllottedPhysical, 0);
       result.districtBudgetFinancial += districtBudgetFinancial;
       result.blockAllottedFinancial += blockAllottedFinancial;
-      result.availableFinancial += Math.max(districtBudgetFinancial - blockAllottedFinancial, 0);
+      result.availableFinancial += chosenComponents.some((component) => component.hasAvailFinancial)
+        ? chosenComponents.reduce((sum, component) => sum + getAvailableFinancialForComponent(
+            component,
+            selectedRecords
+              .filter((block) => block.componentId === component.componentId)
+              .reduce((blockSum, block) => blockSum + block.blockAllottedFinancial, 0)
+          ), 0)
+        : Math.max(districtBudgetFinancial - blockAllottedFinancial, 0);
     });
 
     return result;
@@ -741,6 +788,14 @@ const BudgetDistrictExpenditure = () => {
         const districtBudgetFinancial = matchingDistrictRows.reduce(
           (sum, districtItem) => sum + toNumber(districtItem.allot_financial_target), 0
         );
+        const hasAvailPhysical = matchingDistrictRows.some((districtItem) => hasAvailValue(districtItem.avail_phy_allo));
+        const districtAvailPhysical = matchingDistrictRows.reduce(
+          (sum, districtItem) => sum + toNumber(districtItem.avail_phy_allo), 0
+        );
+        const hasAvailFinancial = matchingDistrictRows.some((districtItem) => hasAvailValue(districtItem.avail_fin_allo));
+        const districtAvailFinancial = matchingDistrictRows.reduce(
+          (sum, districtItem) => sum + toNumber(districtItem.avail_fin_allo), 0
+        );
         const matchingBlockRows = schemeRecords.filter((blockItem) =>
           getReferenceId(blockItem.scheme_id) === schemeId &&
           getReferenceId(blockItem.component_id) === componentId
@@ -763,11 +818,16 @@ const BudgetDistrictExpenditure = () => {
           unit: String(item.component_unit || item.unit || "-").trim(),
           districtTargetPhysical,
           blockAllottedPhysical: toNumber(item.allot_physical_target),
-          availablePhysical: Math.max(districtTargetPhysical - blockAllottedPhysicalTotal, 0),
+          availablePhysical: hasAvailPhysical
+            ? districtAvailPhysical
+            : Math.max(districtTargetPhysical - blockAllottedPhysicalTotal, 0),
           districtBudgetFinancial,
           // Block allotment and expenditure values are stored in lakhs.
           blockAllottedFinancial: toNumber(item.allot_financial_target),
-          availableFinancial: Math.max(districtBudgetFinancial - blockAllottedFinancialTotal * 100000, 0),
+          // avail_fin_allo is in rupees, same unit as districtBudgetFinancial.
+          availableFinancial: hasAvailFinancial
+            ? districtAvailFinancial
+            : Math.max(districtBudgetFinancial - blockAllottedFinancialTotal * 100000, 0),
           achievementList,
           expenditureList,
           hasEntry: achievementFilled || expenditureFilled,
@@ -1197,8 +1257,22 @@ const BudgetDistrictExpenditure = () => {
                     const selectedAllottedFinancial = selectedRecords.reduce((sum, record) => sum + record.blockAllottedFinancial, 0);
                     const selectedAchievementTotal = selectedRecords.reduce((sum, record) => sum + toNumber(record.achievementList?.[0]), 0);
                     const selectedExpenditureTotal = selectedRecords.reduce((sum, record) => sum + toNumber(record.expenditureList?.[0]) * 100000, 0);
-                    const availablePhysical = Math.max(selectedDistrictPhysical - selectedAllottedPhysical, 0);
-                    const availableFinancial = Math.max(selectedDistrictFinancial - selectedAllottedFinancial, 0);
+                    const availablePhysical = chosenComponents.some((component) => component.hasAvailPhysical)
+                      ? chosenComponents.reduce((sum, component) => sum + getAvailablePhysicalForComponent(
+                          component,
+                          selectedRecords
+                            .filter((record) => record.componentId === component.componentId)
+                            .reduce((recordSum, record) => recordSum + record.blockAllottedPhysical, 0)
+                        ), 0)
+                      : Math.max(selectedDistrictPhysical - selectedAllottedPhysical, 0);
+                    const availableFinancial = chosenComponents.some((component) => component.hasAvailFinancial)
+                      ? chosenComponents.reduce((sum, component) => sum + getAvailableFinancialForComponent(
+                          component,
+                          selectedRecords
+                            .filter((record) => record.componentId === component.componentId)
+                            .reduce((recordSum, record) => recordSum + record.blockAllottedFinancial, 0)
+                        ), 0)
+                      : Math.max(selectedDistrictFinancial - selectedAllottedFinancial, 0);
                     const editRow = exactRecord ? {
                       ...exactRecord,
                       key: String(exactRecord.recordId),
