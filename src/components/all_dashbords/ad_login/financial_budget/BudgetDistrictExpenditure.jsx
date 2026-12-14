@@ -357,7 +357,7 @@ const BudgetDistrictExpenditure = () => {
     return [...districts].sort();
   }, [filteredBlockAllotments, filteredDistrictAllotments]);
 
-  const { tableRows, totals } = useMemo(() => {
+  const { tableRows } = useMemo(() => {
     const districtDataMap = new Map();
     filteredDistrictAllotments.forEach((item) => {
       const schemeId = getReferenceId(item.scheme_id);
@@ -431,18 +431,7 @@ const BudgetDistrictExpenditure = () => {
       return group;
     }).sort((a, b) => a.schemeName.localeCompare(b.schemeName) || a.componentName.localeCompare(b.componentName));
 
-    const districtTotals = [...districtDataMap.values()];
-    const totals = {
-      districtTargetPhysical: districtTotals.reduce((sum, item) => sum + toNumber(item.districtTargetPhysical), 0),
-      districtBudgetFinancial: districtTotals.reduce((sum, item) => sum + toNumber(item.districtBudgetFinancial), 0),
-      blockAllottedPhysical: rows.reduce((sum, item) => sum + item.blockAllottedPhysical, 0),
-      blockAllottedFinancial: rows.reduce((sum, item) => sum + item.blockAllottedFinancial, 0),
-      achievementTotal: rows.reduce((sum, item) => sum + item.achievementTotal, 0),
-      expenditureTotal: rows.reduce((sum, item) => sum + item.expenditureTotal, 0),
-    };
-    totals.availablePhysical = Math.max(totals.districtTargetPhysical - totals.blockAllottedPhysical, 0);
-    totals.availableFinancial = Math.max(totals.districtBudgetFinancial - totals.blockAllottedFinancial, 0);
-    return { tableRows: rows, totals };
+    return { tableRows: rows };
   }, [filteredBlockAllotments, filteredDistrictAllotments, financialYear]);
 
   // The table is grouped by scheme. The Block selector controls the
@@ -468,6 +457,56 @@ const BudgetDistrictExpenditure = () => {
       components: schemeRow.components.sort((a, b) => a.componentName.localeCompare(b.componentName)),
     })).sort((a, b) => a.schemeName.localeCompare(b.schemeName));
   }, [tableRows]);
+
+  const displayTotals = useMemo(() => {
+    const result = {
+      districtTargetPhysical: 0,
+      blockAllottedPhysical: 0,
+      availablePhysical: 0,
+      districtBudgetFinancial: 0,
+      blockAllottedFinancial: 0,
+      availableFinancial: 0,
+    };
+
+    schemeRows.forEach((schemeRow) => {
+      const selectedBlock = selectedBlocks[schemeRow.key] || "ALL";
+      const availableComponents = schemeRow.components.filter((component) =>
+        selectedBlock === "ALL" || component.blocks.some((block) => block.block === selectedBlock)
+      );
+      const selectedComponentId = selectedTableComponents[schemeRow.key] || "ALL";
+      const validComponentId = selectedComponentId === "ALL" ||
+        availableComponents.some((component) => component.componentId === selectedComponentId)
+        ? selectedComponentId
+        : "ALL";
+      const chosenComponents = validComponentId === "ALL"
+        ? availableComponents
+        : availableComponents.filter((component) => component.componentId === validComponentId);
+      const selectedRecords = chosenComponents.flatMap((component) =>
+        component.blocks.filter((block) => selectedBlock === "ALL" || block.block === selectedBlock)
+      );
+      const districtTargetPhysical = chosenComponents.reduce(
+        (sum, component) => sum + component.districtTargetPhysical, 0
+      );
+      const blockAllottedPhysical = selectedRecords.reduce(
+        (sum, block) => sum + block.blockAllottedPhysical, 0
+      );
+      const districtBudgetFinancial = chosenComponents.reduce(
+        (sum, component) => sum + component.districtBudgetFinancial, 0
+      );
+      const blockAllottedFinancial = selectedRecords.reduce(
+        (sum, block) => sum + block.blockAllottedFinancial, 0
+      );
+
+      result.districtTargetPhysical += districtTargetPhysical;
+      result.blockAllottedPhysical += blockAllottedPhysical;
+      result.availablePhysical += Math.max(districtTargetPhysical - blockAllottedPhysical, 0);
+      result.districtBudgetFinancial += districtBudgetFinancial;
+      result.blockAllottedFinancial += blockAllottedFinancial;
+      result.availableFinancial += Math.max(districtBudgetFinancial - blockAllottedFinancial, 0);
+    });
+
+    return result;
+  }, [schemeRows, selectedBlocks, selectedTableComponents]);
 
   const getAchievementInput = (row) => {
     if (achievementInputs[row.key]) return achievementInputs[row.key];
@@ -994,7 +1033,7 @@ const BudgetDistrictExpenditure = () => {
                 <span className="bde-summary-icon"><FaChartLine /></span>
                 <div>
                   <span className="bde-summary-label">District Physical Target</span>
-                  <strong>{formatNumber(totals.districtTargetPhysical)}</strong>
+                  <strong>{formatNumber(displayTotals.districtTargetPhysical)}</strong>
                   <small>Units</small>
                 </div>
               </Card.Body>
@@ -1008,7 +1047,7 @@ const BudgetDistrictExpenditure = () => {
                 </span>
                 <div>
                   <span className="bde-summary-label">Block Allotted Physical</span>
-                  <strong>{formatNumber(totals.blockAllottedPhysical)}</strong>
+                  <strong>{formatNumber(displayTotals.blockAllottedPhysical)}</strong>
                   <small>Units</small>
                 </div>
               </Card.Body>
@@ -1022,8 +1061,8 @@ const BudgetDistrictExpenditure = () => {
                 </span>
                 <div>
                   <span className="bde-summary-label">Available Physical Balance</span>
-                  <strong className={totals.availablePhysical <= 0 ? "bde-balance-negative" : ""}>
-                    {formatNumber(totals.availablePhysical)}
+                  <strong className={displayTotals.availablePhysical <= 0 ? "bde-balance-negative" : ""}>
+                    {formatNumber(displayTotals.availablePhysical)}
                   </strong>
                   <small>Units</small>
                 </div>
@@ -1038,7 +1077,7 @@ const BudgetDistrictExpenditure = () => {
                 </span>
                 <div>
                   <span className="bde-summary-label">District Financial Budget</span>
-                  <strong>{formatCurrency(totals.districtBudgetFinancial / 100000)} L</strong>
+                  <strong>{formatCurrency(displayTotals.districtBudgetFinancial / 100000)} L</strong>
                   <small>in Lakhs</small>
                 </div>
               </Card.Body>
@@ -1052,7 +1091,7 @@ const BudgetDistrictExpenditure = () => {
                 </span>
                 <div>
                   <span className="bde-summary-label">Block Allotted Budget</span>
-                  <strong>{formatCurrency(totals.blockAllottedFinancial / 100000)} L</strong>
+                  <strong>{formatCurrency(displayTotals.blockAllottedFinancial / 100000)} L</strong>
                   <small>in Lakhs</small>
                 </div>
               </Card.Body>
@@ -1066,8 +1105,8 @@ const BudgetDistrictExpenditure = () => {
                 </span>
                 <div>
                   <span className="bde-summary-label">Available Financial Balance</span>
-                  <strong className={totals.availableFinancial <= 0 ? "bde-balance-negative" : ""}>
-                    {formatCurrency(totals.availableFinancial / 100000)} L
+                  <strong className={displayTotals.availableFinancial <= 0 ? "bde-balance-negative" : ""}>
+                    {formatCurrency(displayTotals.availableFinancial / 100000)} L
                   </strong>
                   <small>in Lakhs</small>
                 </div>
@@ -1158,8 +1197,8 @@ const BudgetDistrictExpenditure = () => {
                     const selectedAllottedFinancial = selectedRecords.reduce((sum, record) => sum + record.blockAllottedFinancial, 0);
                     const selectedAchievementTotal = selectedRecords.reduce((sum, record) => sum + toNumber(record.achievementList?.[0]), 0);
                     const selectedExpenditureTotal = selectedRecords.reduce((sum, record) => sum + toNumber(record.expenditureList?.[0]) * 100000, 0);
-                    const availablePhysical = Math.max(selectedDistrictPhysical - chosenComponents.reduce((sum, component) => sum + component.blockAllottedPhysical, 0), 0);
-                    const availableFinancial = Math.max(selectedDistrictFinancial - chosenComponents.reduce((sum, component) => sum + component.blockAllottedFinancial, 0), 0);
+                    const availablePhysical = Math.max(selectedDistrictPhysical - selectedAllottedPhysical, 0);
+                    const availableFinancial = Math.max(selectedDistrictFinancial - selectedAllottedFinancial, 0);
                     const editRow = exactRecord ? {
                       ...exactRecord,
                       key: String(exactRecord.recordId),
@@ -1277,12 +1316,12 @@ const BudgetDistrictExpenditure = () => {
               </tbody>
               <tfoot><tr className="bde-total-row">
                 <th colSpan={6} className="text-end">TOTAL</th>
-                <th className="text-end">{formatNumber(totals.districtTargetPhysical)}</th>
-                <th className="text-end">{formatNumber(totals.blockAllottedPhysical)}</th>
-                <th className="text-end">{formatNumber(totals.availablePhysical)}</th><th colSpan={2}></th>
-                <th className="text-end">{formatCurrency(totals.districtBudgetFinancial / 100000)}</th>
-                <th className="text-end">{formatCurrency(totals.blockAllottedFinancial / 100000)}</th>
-                <th className="text-end">{formatCurrency(totals.availableFinancial / 100000)}</th><th colSpan={2}></th>
+                <th className="text-end">{formatNumber(displayTotals.districtTargetPhysical)}</th>
+                <th className="text-end">{formatNumber(displayTotals.blockAllottedPhysical)}</th>
+                <th className="text-end">{formatNumber(displayTotals.availablePhysical)}</th><th colSpan={2}></th>
+                <th className="text-end">{formatCurrency(displayTotals.districtBudgetFinancial / 100000)}</th>
+                <th className="text-end">{formatCurrency(displayTotals.blockAllottedFinancial / 100000)}</th>
+                <th className="text-end">{formatCurrency(displayTotals.availableFinancial / 100000)}</th><th colSpan={2}></th>
               </tr></tfoot>
             </Table>
           </div>
