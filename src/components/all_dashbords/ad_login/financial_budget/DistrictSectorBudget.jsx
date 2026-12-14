@@ -3,7 +3,7 @@ import {
   Alert, Badge, Button, Card, Col, Container, Form, Row, Spinner, Table,
 } from "react-bootstrap";
 import {
-  FaArrowLeft, FaChevronDown, FaChevronUp, FaRedoAlt, FaSave, FaWallet,
+  FaArrowLeft, FaChevronDown, FaChevronUp, FaEye, FaRedoAlt, FaSave, FaWallet,
 } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 import ADLeftNav from "../ADLeftNav";
@@ -45,6 +45,7 @@ const DistrictSectorBudget = () => {
   const [drafts, setDrafts] = useState({});
   const [entryDrafts, setEntryDrafts] = useState({});
   const [expandedId, setExpandedId] = useState(null);
+  const [viewId, setViewId] = useState(null);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [savingId, setSavingId] = useState(null);
@@ -290,16 +291,17 @@ const DistrictSectorBudget = () => {
                     <th rowSpan={2} className="dsector-unit-col">Unit</th>
                     <th colSpan={2} className="dsector-physical-group">Physical Target</th>
                     <th colSpan={2} className="dsector-financial-group">Financial Budget (₹ Lakh)</th>
-                    <th rowSpan={2} className="dsector-action-col">Action</th>
+                    <th colSpan={2} className="dsector-action-col">Actions</th>
                   </tr>
                   <tr>
                     <th>Available</th><th>Allot</th><th>Available</th><th>Allot</th>
-                    <th className="dsector-action-subhead">Achievement / Expenditure</th>
+                    <th className="dsector-action-subhead">Entry</th>
+                    <th className="dsector-view-subhead">Achievement / Expenditure</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {loading ? <tr><td colSpan={9} className="dsector-state-cell"><Spinner animation="border" size="sm" /> Loading component budgets...</td></tr>
-                    : rows.length === 0 ? <tr><td colSpan={9} className="dsector-state-cell">No district-sector component budgets found.</td></tr>
+                  {loading ? <tr><td colSpan={10} className="dsector-state-cell"><Spinner animation="border" size="sm" /> Loading component budgets...</td></tr>
+                    : rows.length === 0 ? <tr><td colSpan={10} className="dsector-state-cell">No district-sector component budgets found.</td></tr>
                     : rows.map((record, index) => {
                       const id = String(record.id);
                       const draft = drafts[id] || { physical: "0", financial: "0" };
@@ -308,6 +310,7 @@ const DistrictSectorBudget = () => {
                       const savingEntry = savingEntryId === id;
                       const expenditureLocked = hasSavedValue(record.dist_expenditure_list);
                       const expanded = expandedId === id;
+                      const viewing = viewId === id;
                       return (
                         <React.Fragment key={record.id}>
                           <tr>
@@ -340,6 +343,7 @@ const DistrictSectorBudget = () => {
                                 <Button size="sm" className="dsector-entry-toggle"
                                   onClick={() => {
                                     setError(""); setSuccess("");
+                                    setViewId(null);
                                     setExpandedId(expanded ? null : id);
                                     if (!expanded) setEntryDrafts((old) => ({ ...old, [id]: makeEntryDraft(record) }));
                                   }}>
@@ -347,10 +351,22 @@ const DistrictSectorBudget = () => {
                                 </Button>
                               )}
                             </td>
+                            <td className="dsector-view-cell">
+                              <Button size="sm" variant="outline-primary" className="dsector-view-btn"
+                                onClick={() => {
+                                  setError(""); setSuccess("");
+                                  setExpandedId(null);
+                                  setViewId(viewing ? null : id);
+                                }}
+                                aria-label={`View achievement and expenditure for ${record.component_name || "this component"}`}>
+                                {viewing ? <FaChevronUp /> : <FaEye />}
+                                <span>{viewing ? "Close" : "View"}</span>
+                              </Button>
+                            </td>
                           </tr>
                           {expanded && !expenditureLocked && (
                             <tr className="dsector-entry-row">
-                              <td colSpan={9}>
+                              <td colSpan={10}>
                                 <div className="dsector-entry-panel">
                                   <div className="dsector-entry-heading">
                                     <div><strong>{record.scheme_name || "Scheme"}</strong><span>{record.component_name || "Component"} · {record.component_unit || ""}</span></div>
@@ -394,6 +410,52 @@ const DistrictSectorBudget = () => {
                               </td>
                             </tr>
                           )}
+                          {viewing && (
+                            <tr className="dsector-view-row">
+                              <td colSpan={10}>
+                                <div className="dsector-entry-panel dsector-view-panel">
+                                  <div className="dsector-entry-heading">
+                                    <div>
+                                      <strong>{record.scheme_name || "Scheme"}</strong>
+                                      <span>{record.component_name || "Component"} · {record.component_unit || ""}</span>
+                                    </div>
+                                    <Badge bg="success">Saved entries</Badge>
+                                  </div>
+                                  <Row className="g-3">
+                                    {[
+                                      { title: "Achievement", list: record.dist_achievement_list, currency: false },
+                                      { title: "Expenditure", list: record.dist_expenditure_list, currency: true },
+                                    ].map(({ title, list, currency }) => {
+                                      const values = Array.isArray(list) ? list : [];
+                                      const saved = hasSavedValue(values);
+                                      return (
+                                        <Col lg={6} key={title}>
+                                          <section className={`dsector-entry-section ${title === "Achievement" ? "achievement-section" : "expenditure-section"}`}>
+                                            <h3>{title}</h3>
+                                            {saved ? (
+                                              <dl className="dsector-view-detail-grid">
+                                                <dt>Value</dt>
+                                                <dd>
+                                                  {currency ? `₹ ${formatNumber(values[0])}` : formatNumber(values[0])}
+                                                  {!currency && ` ${record.component_unit || "Units"}`}
+                                                </dd>
+                                                <dt>Date</dt>
+                                                <dd>{values[1] || "—"}</dd>
+                                                <dt>Remark</dt>
+                                                <dd>{values[2] || "—"}</dd>
+                                              </dl>
+                                            ) : (
+                                              <p className="dsector-view-empty">No {title.toLowerCase()} entered yet.</p>
+                                            )}
+                                          </section>
+                                        </Col>
+                                      );
+                                    })}
+                                  </Row>
+                                </div>
+                              </td>
+                            </tr>
+                          )}
                         </React.Fragment>
                       );
                     })}
@@ -403,7 +465,7 @@ const DistrictSectorBudget = () => {
                   <th>{formatNumber(Math.max(0, totals.physicalTarget - totals.physicalAllotted))}</th>
                   <th>{formatNumber(totals.physicalAllotted)}</th>
                   <th>{formatLakhs(Math.max(0, totals.financialTarget - totals.financialAllotted))}</th>
-                  <th>{formatLakhs(totals.financialAllotted)}</th><th>—</th>
+                  <th>{formatLakhs(totals.financialAllotted)}</th><th colSpan={2}>—</th>
                 </tr></tfoot>}
               </Table>
             </div>

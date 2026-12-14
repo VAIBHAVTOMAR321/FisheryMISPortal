@@ -259,14 +259,45 @@
   font-size: 0.58rem;
 }
 .dsector-action-col {
-  min-width: 180px;
+  min-width: 245px;
 }
 .dsector-action-subhead {
-  min-width: 180px;
+  min-width: 120px;
+}
+.dsector-view-subhead {
+  min-width: 125px;
 }
 .dsector-action-cell {
-  min-width: 180px;
+  min-width: 120px;
   text-align: center;
+}
+.dsector-view-cell {
+  min-width: 125px;
+  text-align: center;
+}
+.dsector-view-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  width: 100%;
+  max-width: 104px;
+  min-height: 32px;
+  padding: 0.3rem 0.55rem;
+  border: 1px solid #c8dceb;
+  border-radius: 0.35rem;
+  background: #f7fbff;
+  color: #17639c;
+  font-size: 0.67rem;
+  font-weight: 650;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+.dsector-view-btn:hover,
+.dsector-view-btn:focus-visible {
+  border-color: #17639c;
+  background: #eaf4fb;
+  color: #124e7b;
 }
 .dsector-inline-save-btn,
 .dsector-entry-save-btn {
@@ -292,7 +323,9 @@
   align-items: center;
   justify-content: center;
   gap: 0.35rem;
-  max-width: 170px;
+  width: 100%;
+  max-width: 140px;
+  min-height: 34px;
   padding: 0.38rem 0.55rem;
   border: 0;
   border-radius: 0.35rem;
@@ -300,16 +333,24 @@
   color: #fff;
   font-size: 0.64rem;
   font-weight: 650;
+  line-height: 1.2;
   white-space: normal;
 }
 .dsector-entry-toggle:hover {
   background: #12557f;
 }
 .dsector-locked-badge {
+  display: inline-block;
+  max-width: 116px;
   white-space: normal;
   font-size: 0.62rem;
+  line-height: 1.25;
 }
 .dsector-entry-row td {
+  padding: 0.65rem !important;
+  background: #f4f8fc !important;
+}
+.dsector-view-row td {
   padding: 0.65rem !important;
   background: #f4f8fc !important;
 }
@@ -319,6 +360,36 @@
   border-radius: 0.55rem;
   background: #fff;
   box-shadow: 0 2px 7px rgba(40, 70, 100, 0.04);
+}
+.dsector-view-panel {
+  border-color: #d7e5f0;
+  background: #fff;
+}
+.dsector-view-panel .dsector-entry-section {
+  background: #fbfdff;
+}
+.dsector-view-detail-grid {
+  display: grid;
+  grid-template-columns: minmax(4rem, 0.22fr) minmax(0, 1fr);
+  gap: 0.48rem 0.8rem;
+  margin: 0;
+  font-size: 0.69rem;
+}
+.dsector-view-detail-grid dt {
+  color: #78899a;
+  font-weight: 650;
+}
+.dsector-view-detail-grid dd {
+  min-width: 0;
+  margin: 0;
+  color: #314b63;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.dsector-view-empty {
+  margin: 0;
+  color: #8291a0;
+  font-size: 0.68rem;
 }
 .dsector-entry-heading {
   display: flex;
