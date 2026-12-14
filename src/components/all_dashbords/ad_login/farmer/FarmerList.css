@@ -1,0 +1,294 @@
+/* Farmer List - professional compact MIS styling */
+.farmer-dashboard {
+  background: #f3f6fa;
+}
+.farmer-page {
+  width: 100%;
+  max-width: none;
+  padding: 1rem 1.2rem 1.6rem;
+  color: #26384b;
+  font-size: 0.8rem;
+}
+.farmer-page-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.9rem;
+  padding: 0.9rem 1.1rem;
+  background: #fff;
+  border: 1px solid #e5edf5;
+  border-radius: 0.65rem;
+  box-shadow: 0 2px 8px rgba(34, 57, 82, 0.04);
+}
+.farmer-eyebrow {
+  display: block;
+  margin-bottom: 0.2rem;
+  color: #2877ad;
+  font-size: 0.62rem;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+}
+.farmer-page-heading h1 {
+  margin: 0;
+  color: #263c52;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+.farmer-page-heading p {
+  margin: 0.2rem 0 0;
+  color: #77889a;
+  font-size: 0.75rem;
+}
+.farmer-refresh-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 32px;
+  padding: 0.3rem 0.65rem;
+  font-size: 0.7rem;
+}
+.farmer-alert {
+  padding: 0.55rem 0.8rem;
+  font-size: 0.76rem;
+}
+.farmer-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-bottom: 0.85rem;
+}
+.farmer-summary-card {
+  border: 1px solid #e4ebf2;
+  border-radius: 0.6rem;
+  box-shadow: 0 2px 8px rgba(34, 57, 82, 0.035);
+}
+.farmer-summary-card .card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  padding: 0.7rem 0.85rem;
+}
+.farmer-summary-card span {
+  color: #718297;
+  font-size: 0.68rem;
+  font-weight: 650;
+}
+.farmer-summary-card strong {
+  color: #203d59;
+  font-size: 1.12rem;
+  font-weight: 750;
+}
+.farmer-approved-count {
+  color: #16815f !important;
+}
+.farmer-unapproved-count {
+  color: #d23b3b !important;
+}
+.farmer-table-card {
+  overflow: hidden;
+  border: 1px solid #e2eaf2;
+  border-radius: 0.65rem;
+  box-shadow: 0 2px 9px rgba(34, 57, 82, 0.045);
+  background: #fff;
+}
+.farmer-table-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+  padding: 0.7rem 0.9rem;
+  background: #fff;
+  border-bottom: 1px solid #e8eef4;
+}
+.farmer-table-title {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: #2877ad;
+}
+.farmer-table-title > svg {
+  font-size: 1rem;
+}
+.farmer-table-title h2 {
+  margin: 0;
+  color: #2c435a;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+.farmer-table-title small {
+  color: #8998a8;
+  font-size: 0.62rem;
+}
+.farmer-filters {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.45rem;
+  flex: 1;
+}
+.farmer-search-wrap {
+  position: relative;
+  width: min(330px, 100%);
+}
+.farmer-search-wrap > svg {
+  position: absolute;
+  top: 50%;
+  left: 0.6rem;
+  z-index: 2;
+  transform: translateY(-50%);
+  color: #91a0ae;
+  font-size: 0.68rem;
+}
+.farmer-search-wrap .form-control {
+  padding-left: 1.75rem;
+}
+.farmer-filters .form-control,
+.farmer-filters .form-select {
+  min-height: 32px;
+  border-color: #d6e0e9;
+  border-radius: 0.35rem;
+  font-size: 0.68rem;
+}
+.farmer-filters .form-select {
+  width: 145px;
+}
+.farmer-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+.farmer-table {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: separate;
+  border-spacing: 0;
+  color: #40546a;
+  font-size: 0.73rem;
+  vertical-align: middle;
+}
+.farmer-table thead th {
+  padding: 0.62rem 0.65rem;
+  border: 0;
+  border-right: 1px solid rgba(255, 255, 255, 0.2);
+  border-bottom: 1px solid #d6e7eb;
+  background: #bce5e9;
+  color: #263e50;
+  font-size: 0.69rem;
+  font-weight: 700;
+  text-align: left;
+  white-space: nowrap;
+}
+.farmer-table tbody td {
+  padding: 0.62rem 0.65rem;
+  border-bottom: 1px solid #e8edf1;
+  border-right: 1px solid #edf1f5;
+  color: #344b60;
+  font-size: 0.72rem;
+}
+.farmer-table tbody tr:nth-child(even) td {
+  background: #fbfdff;
+}
+.farmer-table tbody tr:hover td {
+  background: #f1f7fc;
+}
+.farmer-table .farmer-sno {
+  width: 60px;
+  text-align: left;
+}
+.farmer-table tbody .farmer-sno {
+  color: #718297;
+  font-weight: 700;
+}
+.farmer-name {
+  min-width: 220px;
+  color: #253f56 !important;
+  font-weight: 700;
+}
+.farmer-mobile {
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+}
+.farmer-status {
+  display: inline-flex;
+  min-width: 82px;
+  justify-content: center;
+  padding: 0.32rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.64rem;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+.farmer-status-unapproved {
+  background: #fff0ee;
+  color: #ffffff;
+}
+.farmer-status-approved {
+  background: #e5f5ec;
+  color: #18794e;
+}
+.farmer-status-pending {
+  background: #fff5dd;
+  color: #9a6a13;
+}
+.farmer-status-unknown {
+  background: #eef2f6;
+  color: #64748b;
+}
+.farmer-state-cell {
+  padding: 2rem 1rem !important;
+  color: #77889a !important;
+  text-align: center;
+}
+.farmer-state-cell .spinner-border {
+  margin-right: 0.4rem;
+}
+.farmer-table-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+  padding: 0.55rem 0.85rem;
+  background: #fafcfe;
+  color: #8291a0;
+  font-size: 0.63rem;
+}
+@media (max-width: 767.98px) {
+  .farmer-page {
+    padding: 0.65rem;
+  }
+  .farmer-page-heading {
+    align-items: flex-start;
+    padding: 0.75rem;
+  }
+  .farmer-page-heading h1 {
+    font-size: 1rem;
+  }
+  .farmer-summary-grid {
+    gap: 0.4rem;
+  }
+  .farmer-summary-card .card-body {
+    padding: 0.6rem;
+  }
+  .farmer-summary-card strong {
+    font-size: 0.98rem;
+  }
+  .farmer-table-toolbar {
+    align-items: stretch;
+  }
+  .farmer-filters {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .farmer-search-wrap {
+    grid-column: 1/-1;
+    width: 100%;
+  }
+  .farmer-filters .form-select {
+    width: 100%;
+  }
+  .farmer-table {
+    min-width: 760px;
+  }
+}
