@@ -21,6 +21,7 @@ import HistoryFinancialold from "./components/all_dashbords/finance_login/budget
 import BudgetScheme from "./components/all_dashbords/finance_login/budget_allotment 2026-27/BudgetScheme";
 import DistrictBudget from "./components/all_dashbords/finance_login/budget_allotment 2026-27/DistrictBudget";
 import ADDashBoard from "./components/all_dashbords/ad_login/ADDashBoard";
+import InspectorDashBoard from "./components/all_dashbords/inspector_login/InspectorDashBoard";
 import ComponentBudgetPhy from "./components/all_dashbords/finance_login/budget_allotment 2026-27/ComponentBudgetPhy";
 import HatcheryList from "./components/all_dashbords/ad_login/our_inspector/HatcheryList";
 import InspectorList from "./components/all_dashbords/ad_login/our_inspector/InspectorList";
@@ -44,7 +45,7 @@ import StatsEntryHistory from "./components/all_dashbords/ad_login/entry_history
 // A wrapper component to conditionally render the NavBar
 const AppContent = () => {
   const location = useLocation();
-  const isDisRoute = ["/DisDashboard", "/FinanceDashBoard", "/MySchemes", "/HatcheryAdd", "/HistoryFinancialold", "/BudgetScheme", "/DistrictBudget", "/ADDashBoard", "/ComponentBudgetPhy", "/HatcheryList", "/InspectorList", "/BlockwiseList", "/HistoryPhysicalold", "/DistrictSectorBudget", "/BudgetReportFinancial", "/BudgetReportPhysical", "/BudgetDistrictExpenditure", "/BudgetBlockAllotment", "/StatsEntryHistory","/AnglingBeats","/FishStock","/OurHatcheries"].some((route) =>
+  const isDisRoute = ["/DisDashboard", "/InspectorDashBoard", "/FinanceDashBoard", "/MySchemes", "/HatcheryAdd", "/HistoryFinancialold", "/BudgetScheme", "/DistrictBudget", "/ADDashBoard", "/ComponentBudgetPhy", "/HatcheryList", "/InspectorList", "/BlockwiseList", "/HistoryPhysicalold", "/DistrictSectorBudget", "/BudgetReportFinancial", "/BudgetReportPhysical", "/BudgetDistrictExpenditure", "/BudgetBlockAllotment", "/StatsEntryHistory","/AnglingBeats","/FishStock","/OurHatcheries"].some((route) =>
     location.pathname.startsWith(route)
   );
 
@@ -59,6 +60,7 @@ const AppContent = () => {
 
           {/* Dis Routes */}
           <Route path="/DisDashboard" element={<DisDashBoard />} />
+<Route path="/InspectorDashBoard" element={<InspectorDashBoard />} />
           <Route path="/ADDashBoard" element={<ADDashBoard />} />
           <Route path="/FinanceDashboard" element={<FinanceDashBoard />} />
           <Route path="/MySchemes" element={<MySchemes />} />

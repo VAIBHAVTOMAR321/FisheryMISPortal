@@ -390,6 +390,8 @@ function Home() {
         navigate('/FinanceDashBoard');
       } else if (form.role === 'AD') {
         navigate('/ADDashBoard');
+      } else if (form.role === 'Inspector') {
+        navigate('/InspectorDashBoard');
       } else {
         navigate('/DisDashboard');
       }
