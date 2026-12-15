@@ -5,7 +5,10 @@ import {
   FaSignOutAlt,
   FaChevronDown,
   FaChevronRight,
-  
+  FaFish,
+  FaBuilding,
+  FaTasks,
+  FaBoxOpen,
 } from "react-icons/fa";
 
 import "../../../../src/assets/css/adminleftnav.css";
@@ -49,9 +52,34 @@ const FarmerLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNavC
       {
         icon: <FaTachometerAlt />,
         label: "DashBoard",
-        path: "/AdminDashBoard",
+        path: "/FarmerDashBoard",
         active: true,
       },
+       {
+        icon: <FaFish />,
+        label: "My Fishes ",
+        path: "#",
+   
+      },
+        {
+        icon: <FaBuilding />,
+        label: "Fish Farm / Hatchery ",
+        path: "#",
+        
+      },
+       {
+        icon: <FaBoxOpen />,
+        label: "Feed Info  ",
+        path: "#",
+    
+      },
+       {
+        icon: <FaTasks />,
+        label: "Inspections   ",
+        path: "#",
+    
+      },
+      
       
       
       

@@ -595,13 +595,16 @@ function Home() {
               </div>
 
               <div className="login-fields-grid">
+                {form.role !== 'Inspector' && (
                 <div className="field-group">
                   <label className="form-label">
                     {form.role === 'Deputy Director'
                       ? 'Select Region User'
                       : ['Farmer', 'Finance', 'AD'].includes(form.role)
                         ? 'Email or Phone'
-                        : 'Select User'}
+                        : form.role === 'Inspector'
+                          ? ''
+                          : 'Select User'}
                   </label>
                   <div className="input-with-icon">
                     {['Farmer', 'Finance'].includes(form.role) && (
@@ -610,6 +613,23 @@ function Home() {
                     {renderRoleSelector()}
                   </div>
                 </div>
+              )}
+
+                {form.role === 'Inspector' && (
+                  <div className="field-group">
+                    <label className="form-label">Enter Mobile Number</label>
+                    <Form.Control
+                      type="tel"
+                      name="mobile"
+                      placeholder="Enter your mobile number"
+                      value={form.mobile || ''}
+                      onChange={(e) =>
+                        setForm((prev) => ({ ...prev, mobile: e.target.value }))
+                      }
+                      required
+                    />
+                  </div>
+                )}
 
                 <div className="field-group">
                   <label className="form-label">
@@ -627,22 +647,6 @@ function Home() {
                     />
                   </div>
                 </div>
-
-                {form.role === 'Inspector' && (
-                  <div className="field-group">
-                    <label className="form-label">Enter Mobile Number</label>
-                    <Form.Control
-                      type="tel"
-                      name="mobile"
-                      placeholder="Enter your mobile number"
-                      value={form.mobile || ''}
-                      onChange={(e) =>
-                        setForm((prev) => ({ ...prev, mobile: e.target.value }))
-                      }
-                      required
-                    />
-                  </div>
-                )}
 
                 <div className={`field-group ${form.role !== 'Inspector' ? 'full' : ''}`}>
                   <label className="form-label">Enter Captcha</label>
@@ -685,13 +689,13 @@ function Home() {
                 type="submit"
                 variant="primary"
                 className="login-btn w-100"
-                disabled={
-                  loading ||
-                  !form.username ||
-                  !form.password ||
-                  !form.captcha ||
-                  (form.role === 'Inspector' && !form.mobile)
-                }
+disabled={
+                   loading ||
+                   (form.role !== 'Inspector' && !form.username) ||
+                   !form.password ||
+                   !form.captcha ||
+                   (form.role === 'Inspector' && !form.mobile)
+                 }
               >
                 {loading ? 'Logging in...' : 'Login'}
               </Button>

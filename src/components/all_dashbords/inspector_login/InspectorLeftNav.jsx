@@ -28,6 +28,9 @@ import {
   FaGraduationCap, 
   FaUsersCog, // Added for Our Team icon
   FaTasks,
+  FaChartLine,
+  FaFish,
+  FaCoins,
   FaClock
 } from "react-icons/fa";
 
@@ -80,7 +83,7 @@ const InspectorLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onN
         active: true,
       },
        {
-    icon: <FaUsers />,
+    icon: <FaChartLine />,
     label: " Our Stats",
     submenu: [
       {
@@ -107,13 +110,13 @@ const InspectorLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onN
     ],
   },
    {
-        icon: <FaTachometerAlt />,
+        icon: <FaFish />,
         label: "Fish Production",
         path: "#",
         
       },
     {
-    icon: <FaUsers />,
+    icon: <FaBuilding />,
     label: "Our Hatchery",
     submenu: [
       {
@@ -139,7 +142,7 @@ const InspectorLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onN
     ],
   },
   {
-        icon: <FaTachometerAlt />,
+        icon: <FaUsers />,
         label: "My Farmers",
         path: "#",
       
@@ -157,14 +160,14 @@ const InspectorLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onN
      
       },
         {
-        icon: <FaTachometerAlt />,
+        icon: <FaTasks />,
         label: "Inspection",
         path: "#",
        
       },
   
       {
-    icon: <FaUsers />,
+    icon: <FaCoins />,
     label: "Financial/Physical",
     submenu: [
       {
