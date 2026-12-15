@@ -144,7 +144,7 @@ const InspectorLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onN
   {
         icon: <FaUsers />,
         label: "My Farmers",
-        path: "#",
+        path: "/MyFarmers",
       
       },
        {

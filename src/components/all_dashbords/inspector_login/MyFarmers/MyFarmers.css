@@ -1,0 +1,260 @@
+/* My Farmers - Inspector portal */
+.myfarmers-dashboard {
+  background: #f3f6fa;
+}
+.myfarmers-page {
+  width: 100%;
+  max-width: none;
+  padding: 1rem 1.2rem 1.6rem;
+  color: #2d4054;
+  font-size: 0.8rem;
+}
+.myfarmers-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.85rem;
+  padding: 0.9rem 1.1rem;
+  background: #fff;
+  border: 1px solid #e5edf5;
+  border-radius: 0.65rem;
+  box-shadow: 0 2px 8px rgba(34, 57, 82, 0.04);
+}
+.myfarmers-eyebrow,
+.myfarmers-section-label {
+  display: block;
+  color: #2877ad;
+  font-size: 0.61rem;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+}
+.myfarmers-heading h1 {
+  margin: 0.08rem 0 0;
+  color: #263c52;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+.myfarmers-heading p {
+  margin: 0.2rem 0 0;
+  color: #77889a;
+  font-size: 0.74rem;
+}
+.myfarmers-heading p strong {
+  color: #3e5d78;
+}
+.myfarmers-refresh {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.68rem;
+}
+.myfarmers-alert {
+  padding: 0.55rem 0.8rem;
+  font-size: 0.75rem;
+}
+.myfarmers-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.7rem;
+  margin-bottom: 0.85rem;
+}
+.myfarmers-stat-card {
+  border: 1px solid #e3ebf2;
+  border-radius: 0.6rem;
+  box-shadow: 0 2px 8px rgba(34, 57, 82, 0.035);
+}
+.myfarmers-stat-card .card-body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.7rem 0.9rem;
+}
+.myfarmers-stat-card span {
+  color: #718398;
+  font-size: 0.7rem;
+  font-weight: 650;
+}
+.myfarmers-stat-card strong {
+  color: #294a66;
+  font-size: 1.15rem;
+  font-weight: 750;
+}
+.myfarmers-stat-card.approved strong {
+  color: #168052;
+}
+.myfarmers-stat-card.unapproved strong {
+  color: #c34343;
+}
+.myfarmers-list-card {
+  overflow: hidden;
+  border: 1px solid #e2eaf2;
+  border-radius: 0.65rem;
+  box-shadow: 0 2px 9px rgba(34, 57, 82, 0.045);
+  background: #fff;
+}
+.myfarmers-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  padding: 0.7rem 0.9rem;
+  background: #fff;
+  border-bottom: 1px solid #e8eef4;
+}
+.myfarmers-toolbar h2 {
+  margin: 0.1rem 0 0;
+  color: #2c435a;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+.myfarmers-toolbar small {
+  color: #8998a8;
+  font-size: 0.62rem;
+}
+.myfarmers-filters {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.myfarmers-filters .form-control,
+.myfarmers-filters .form-select {
+  min-height: 32px;
+  border-color: #d6e0e9;
+  border-radius: 0.35rem;
+  font-size: 0.68rem;
+}
+.myfarmers-filters .form-control {
+  width: 260px;
+}
+.myfarmers-filters .form-select {
+  width: 145px;
+}
+.myfarmers-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+.myfarmers-table {
+  width: 100%;
+  min-width: 850px;
+  border-collapse: separate;
+  border-spacing: 0;
+  color: #40546a;
+  font-size: 0.71rem;
+  vertical-align: middle;
+}
+.myfarmers-table thead th {
+  padding: 0.58rem 0.55rem;
+  border: 0;
+  border-right: 1px solid rgba(255, 255, 255, 0.2);
+  border-bottom: 1px solid #d6e7eb;
+  background: #bce5e9;
+  color: #263e50;
+  font-size: 0.66rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.myfarmers-table tbody td {
+  padding: 0.55rem 0.55rem;
+  border-bottom: 1px solid #e8edf1;
+  border-right: 1px solid #edf1f5;
+  color: #40546a;
+  font-size: 0.69rem;
+  white-space: nowrap;
+}
+.myfarmers-table tbody tr:nth-child(even) td {
+  background: #fbfdff;
+}
+.myfarmers-table tbody tr:hover td {
+  background: #f1f7fc;
+}
+.myfarmers-name {
+  min-width: 170px;
+  color: #294761 !important;
+  font-weight: 700;
+}
+.myfarmers-action-heading {
+  text-align: center;
+}
+.myfarmers-status {
+  padding: 0.3rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.61rem;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+.myfarmers-status.is-approved {
+  background: #e5f5ec;
+  color: #ffffff;
+}
+.myfarmers-status.is-unapproved {
+  background: #fff0ee;
+  color: #ffffff;
+}
+.myfarmers-status-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-width: 112px;
+  padding: 0.32rem 0.55rem;
+  font-size: 0.65rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.myfarmers-state {
+  padding: 1.8rem !important;
+  color: #8291a0 !important;
+  text-align: center;
+}
+.myfarmers-state .spinner-border {
+  margin-right: 0.4rem;
+}
+.myfarmers-footer {
+  display: flex;
+  gap: 1.1rem;
+  flex-wrap: wrap;
+  padding: 0.55rem 0.85rem;
+  background: #fafcfe;
+  color: #8291a0;
+  font-size: 0.63rem;
+}
+.myfarmers-footer strong {
+  color: #49647d;
+  font-weight: 700;
+}
+@media (max-width: 767.98px) {
+  .myfarmers-page {
+    padding: 0.65rem;
+  }
+  .myfarmers-heading {
+    align-items: flex-start;
+    padding: 0.75rem;
+  }
+  .myfarmers-heading h1 {
+    font-size: 1rem;
+  }
+  .myfarmers-refresh {
+    white-space: nowrap;
+  }
+  .myfarmers-summary {
+    grid-template-columns: 1fr;
+    gap: 0.45rem;
+  }
+  .myfarmers-stat-card .card-body {
+    padding: 0.55rem 0.75rem;
+  }
+  .myfarmers-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .myfarmers-filters {
+    display: grid;
+    width: 100%;
+    grid-template-columns: 1fr;
+  }
+  .myfarmers-filters .form-control,
+  .myfarmers-filters .form-select {
+    width: 100%;
+  }
+}

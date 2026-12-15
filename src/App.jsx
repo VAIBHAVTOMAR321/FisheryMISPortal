@@ -42,12 +42,13 @@ import OurHatcheries from "./components/all_dashbords/ad_login/entry_history/Our
 import StatsEntryHistory from "./components/all_dashbords/ad_login/entry_history/StatsEntryHistory";
 import AddFarmer from "./components/all_dashbords/finance_login/farmer_entry/AddFarmer";
 import FarmerDashBoard from "./components/all_dashbords/farmer_login/FarmerDashBoard";
+import MyFarmers from "./components/all_dashbords/inspector_login/MyFarmers/MyFarmers";
 
 
 // A wrapper component to conditionally render the NavBar
 const AppContent = () => {
   const location = useLocation();
-  const isDisRoute = ["/DisDashboard","/AddFarmer", "/InspectorDashBoard", "/FinanceDashBoard", "/MySchemes", "/HatcheryAdd", "/HistoryFinancialold", "/BudgetScheme", "/DistrictBudget", "/ADDashBoard", "/ComponentBudgetPhy", "/HatcheryList", "/InspectorList", "/BlockwiseList", "/HistoryPhysicalold", "/DistrictSectorBudget", "/BudgetReportFinancial", "/BudgetReportPhysical", "/BudgetDistrictExpenditure", "/BudgetBlockAllotment", "/StatsEntryHistory","/AnglingBeats","/FishStock","/OurHatcheries","/FarmerDashBoard"].some((route) =>
+  const isDisRoute = ["/DisDashboard","/AddFarmer","/MyFarmers", "/InspectorDashBoard", "/FinanceDashBoard", "/MySchemes", "/HatcheryAdd", "/HistoryFinancialold", "/BudgetScheme", "/DistrictBudget", "/ADDashBoard", "/ComponentBudgetPhy", "/HatcheryList", "/InspectorList", "/BlockwiseList", "/HistoryPhysicalold", "/DistrictSectorBudget", "/BudgetReportFinancial", "/BudgetReportPhysical", "/BudgetDistrictExpenditure", "/BudgetBlockAllotment", "/StatsEntryHistory","/AnglingBeats","/FishStock","/OurHatcheries","/FarmerDashBoard"].some((route) =>
     location.pathname.startsWith(route)
   );
 
@@ -90,6 +91,7 @@ const AppContent = () => {
           <Route path="/StatsEntryHistory" element={<StatsEntryHistory />} />
           <Route path="/AddFarmer" element={<AddFarmer />} />
           <Route path="/FarmerDashBoard" element={<FarmerDashBoard />} />
+          <Route path="/MyFarmers" element={<MyFarmers />} />
 
           
          
