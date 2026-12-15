@@ -58,7 +58,7 @@ const FarmerLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNavC
        {
         icon: <FaFish />,
         label: "My Fishes ",
-        path: "#",
+        path: "/FarmerAddFish",
    
       },
         {
