@@ -172,7 +172,7 @@ const InspectorLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onN
           {sidebarOpen ? (
             <div className="logo-container">
               <div className="logo">
-                  Finance Panel
+                  Inspector Panel
               </div>
             </div>
           ) : (
