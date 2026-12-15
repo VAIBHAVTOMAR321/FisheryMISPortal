@@ -245,8 +245,13 @@ const FarmerSeedRequest = () => {
                     </Form.Group>
                     <Form.Group className="mb-3">
                       <Form.Label>Fish Size / मछली का आकार <b>*</b></Form.Label>
-                      <Form.Control value={form.fish_size} onChange={e => changeForm("fish_size", e.target.value)} maxLength={100} placeholder="e.g. Fingerling" />
-                      <Form.Text><FaFish /> Enter the required fish seed size.</Form.Text>
+                      <Form.Select value={form.fish_size} onChange={e => changeForm("fish_size", e.target.value)}>
+                        <option value="">Select Fish Size</option>
+                        <option value="Brooder">Brooder / बूडर</option>
+                        <option value="Yearling">Yearling / इयरलिंग</option>
+                        <option value="Fingerling">Fingerling / फिंगरलिंग</option>
+                      </Form.Select>
+                      <Form.Text><FaFish /> Select the required fish seed size.</Form.Text>
                     </Form.Group>
                     <Form.Group className="mb-3">
                       <Form.Label>Seed Quantity / बीज की मात्रा <b>*</b></Form.Label>
@@ -315,7 +320,7 @@ const FarmerSeedRequest = () => {
                 {fishList.map(fish => <option key={fish.id} value={fish.fish_name}>{fish.fish_name}</option>)}
               </Form.Select>
             </Form.Group>
-            <Form.Group className="mb-3"><Form.Label>Fish Size *</Form.Label><Form.Control value={editForm.fish_size} onChange={e => setEditForm(p => ({ ...p, fish_size: e.target.value }))} /></Form.Group>
+            <Form.Group className="mb-3"><Form.Label>Fish Size *</Form.Label><Form.Select value={editForm.fish_size} onChange={e => setEditForm(p => ({ ...p, fish_size: e.target.value }))}><option value="">Select Fish Size</option><option value="Brooder">Brooder / बूडर</option><option value="Yearling">Yearling / इयरलिंग</option><option value="Fingerling">Fingerling / फिंगरलिंग</option></Form.Select></Form.Group>
             <Form.Group><Form.Label>Seed Quantity *</Form.Label><Form.Control type="number" min="1" step="1" value={editForm.seed_quan} onChange={e => setEditForm(p => ({ ...p, seed_quan: e.target.value }))} /></Form.Group>
           </Modal.Body>
           <Modal.Footer>
