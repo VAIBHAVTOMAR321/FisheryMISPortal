@@ -392,6 +392,8 @@ function Home() {
         navigate('/ADDashBoard');
       } else if (form.role === 'Inspector') {
         navigate('/InspectorDashBoard');
+      } else if (form.role === 'Farmer') {
+        navigate('/FarmerDashBoard');
       } else {
         navigate('/DisDashboard');
       }

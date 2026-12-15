@@ -41,12 +41,13 @@ import FishStock from "./components/all_dashbords/ad_login/entry_history/FishSto
 import OurHatcheries from "./components/all_dashbords/ad_login/entry_history/OurHatcheries";
 import StatsEntryHistory from "./components/all_dashbords/ad_login/entry_history/StatsEntryHistory";
 import AddFarmer from "./components/all_dashbords/finance_login/farmer_entry/AddFarmer";
+import FarmerDashBoard from "./components/all_dashbords/farmer_login/FarmerDashBoard";
 
 
 // A wrapper component to conditionally render the NavBar
 const AppContent = () => {
   const location = useLocation();
-  const isDisRoute = ["/DisDashboard","/AddFarmer", "/InspectorDashBoard", "/FinanceDashBoard", "/MySchemes", "/HatcheryAdd", "/HistoryFinancialold", "/BudgetScheme", "/DistrictBudget", "/ADDashBoard", "/ComponentBudgetPhy", "/HatcheryList", "/InspectorList", "/BlockwiseList", "/HistoryPhysicalold", "/DistrictSectorBudget", "/BudgetReportFinancial", "/BudgetReportPhysical", "/BudgetDistrictExpenditure", "/BudgetBlockAllotment", "/StatsEntryHistory","/AnglingBeats","/FishStock","/OurHatcheries"].some((route) =>
+  const isDisRoute = ["/DisDashboard","/AddFarmer", "/InspectorDashBoard", "/FinanceDashBoard", "/MySchemes", "/HatcheryAdd", "/HistoryFinancialold", "/BudgetScheme", "/DistrictBudget", "/ADDashBoard", "/ComponentBudgetPhy", "/HatcheryList", "/InspectorList", "/BlockwiseList", "/HistoryPhysicalold", "/DistrictSectorBudget", "/BudgetReportFinancial", "/BudgetReportPhysical", "/BudgetDistrictExpenditure", "/BudgetBlockAllotment", "/StatsEntryHistory","/AnglingBeats","/FishStock","/OurHatcheries","/FarmerDashBoard"].some((route) =>
     location.pathname.startsWith(route)
   );
 
@@ -88,6 +89,7 @@ const AppContent = () => {
           <Route path="/OurHatcheries" element={<OurHatcheries />} />
           <Route path="/StatsEntryHistory" element={<StatsEntryHistory />} />
           <Route path="/AddFarmer" element={<AddFarmer />} />
+          <Route path="/FarmerDashBoard" element={<FarmerDashBoard />} />
 
           
          
