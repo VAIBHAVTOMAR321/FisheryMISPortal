@@ -76,7 +76,7 @@ const InspectorLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onN
       {
         icon: <FaTachometerAlt />,
         label: "DashBoard",
-        path: "/FinanceDashBoard",
+        path: "/InspectorDashBoard",
         active: true,
       },
        {
@@ -110,55 +110,88 @@ const InspectorLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onN
         icon: <FaTachometerAlt />,
         label: "Fish Production",
         path: "#",
-        active: true,
+        
       },
     {
     icon: <FaUsers />,
-    label: "Budget Allotment",
+    label: "Our Hatchery",
     submenu: [
       {
-        label: "Schemes Budget",
-        path: "/BudgetScheme",
+        label: "Add Area & Type",
+        path: "#",
         icon: <FaPlusSquare />,
       },
       {
-        label: "District Budget",
-        path: "/DistrictBudget",
+        label: "Ponds Details",
+        path: "#",
         icon: <FaPlusSquare />,
       },
       {
-        label: "Component Budget Physical",
-        path: "/ComponentBudgetPhy",
+        label: "Seed Production",
+        path: "#",
+        icon: <FaPlusSquare />,
+      },
+       {
+        label: "Seed Distribution",
+        path: "#",
         icon: <FaPlusSquare />,
       },
     ],
   },
-   {
-    icon: <FaUsers />,
-    label: "Hatchery Details",
-    submenu: [
-      {
-        label: "Add New Hatchery",
-        path: "/HatcheryAdd",
-        icon: <FaPlusSquare />,
+  {
+        icon: <FaTachometerAlt />,
+        label: "My Farmers",
+        path: "#",
+      
       },
-    ],
-  },
-   {
-    icon: <FaUsers />,
-    label: "Budget History old",
-    submenu: [
-      {
-        label: "history financial old",
-        path: "/HistoryFinancialold",
-        icon: <FaPlusSquare />,
+       {
+        icon: <FaTachometerAlt />,
+        label: "Seed Request",
+        path: "#",
+      
       },
-    ],
-  },
+       {
+        icon: <FaTachometerAlt />,
+        label: "Feed Request",
+        path: "#",
+     
+      },
+        {
+        icon: <FaTachometerAlt />,
+        label: "Inspection",
+        path: "#",
+       
+      },
   
-   
+      {
+    icon: <FaUsers />,
+    label: "Financial/Physical",
+    submenu: [
+      {
+        label: "Block Budget/Target",
+        path: "#",
+        icon: <FaPlusSquare />,
+      },
+      {
+        label: "Budget/Target Stats",
+        path: "#",
+        icon: <FaPlusSquare />,
+      },
+      {
+        label: "Physical Log",
+        path: "#",
+        icon: <FaPlusSquare />,
+      },
+       {
+        label: "Financial Log",
+        path: "#",
+        icon: <FaPlusSquare />,
+      },
+    ],
+  },
       
      ];
+     
 
   //  Auto-close sidebar when switching to mobile or tablet
 
