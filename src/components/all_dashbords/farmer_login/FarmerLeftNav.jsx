@@ -73,6 +73,12 @@ const FarmerLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNavC
         path: "/FarmerFeedRequest",
     
       },
+      {
+        icon: <FaBoxOpen />,
+        label: "Seed Info  ",
+        path: "/FarmerSeedRequest",
+    
+      },
        {
         icon: <FaTasks />,
         label: "Inspections   ",

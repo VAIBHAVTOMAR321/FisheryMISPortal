@@ -45,12 +45,12 @@ import FarmerDashBoard from "./components/all_dashbords/farmer_login/FarmerDashB
 import MyFarmers from "./components/all_dashbords/inspector_login/MyFarmers/MyFarmers";
 import FarmerAddFish from "./components/all_dashbords/farmer_login/FarmerFish/FarmerAddFish";
 import FarmerFeedRequest from "./components/all_dashbords/farmer_login/FarmerFeedRequest/FarmerFeedRequest";
-
+import FarmerSeedRequest from "./components/all_dashbords/farmer_login/FarmerSeedRequest/FarmerSeedRequest";
 
 // A wrapper component to conditionally render the NavBar
 const AppContent = () => {
   const location = useLocation();
-  const isDisRoute = ["/DisDashboard","/AddFarmer","/MyFarmers","/FarmerAddFish","/FarmerFeedRequest", "/InspectorDashBoard", "/FinanceDashBoard", "/MySchemes", "/HatcheryAdd", "/HistoryFinancialold", "/BudgetScheme", "/DistrictBudget", "/ADDashBoard", "/ComponentBudgetPhy", "/HatcheryList", "/InspectorList", "/BlockwiseList", "/HistoryPhysicalold", "/DistrictSectorBudget", "/BudgetReportFinancial", "/BudgetReportPhysical", "/BudgetDistrictExpenditure", "/BudgetBlockAllotment", "/StatsEntryHistory","/AnglingBeats","/FishStock","/OurHatcheries","/FarmerDashBoard"].some((route) =>
+  const isDisRoute = ["/DisDashboard","/AddFarmer","/MyFarmers","/FarmerAddFish","/FarmerFeedRequest","/FarmerSeedRequest", "/InspectorDashBoard", "/FinanceDashBoard", "/MySchemes", "/HatcheryAdd", "/HistoryFinancialold", "/BudgetScheme", "/DistrictBudget", "/ADDashBoard", "/ComponentBudgetPhy", "/HatcheryList", "/InspectorList", "/BlockwiseList", "/HistoryPhysicalold", "/DistrictSectorBudget", "/BudgetReportFinancial", "/BudgetReportPhysical", "/BudgetDistrictExpenditure", "/BudgetBlockAllotment", "/StatsEntryHistory","/AnglingBeats","/FishStock","/OurHatcheries","/FarmerDashBoard"].some((route) =>
     location.pathname.startsWith(route)
   );
 
@@ -96,6 +96,7 @@ const AppContent = () => {
           <Route path="/MyFarmers" element={<MyFarmers />} />
           <Route path="/FarmerAddFish" element={<FarmerAddFish />} />
           <Route path="/FarmerFeedRequest" element={<FarmerFeedRequest />} />
+          <Route path="/FarmerSeedRequest" element={<FarmerSeedRequest />} />
 
           
          

@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { Alert, Badge, Button, Card, Col, Container, Form, Modal, Row, Spinner, Table } from "react-bootstrap";
-import { FaEdit, FaFish, FaInfoCircle, FaLeaf, FaListUl, FaPlus, FaRedoAlt, FaScaleBalanced, FaUtensils, FaPaperPlane, FaTag } from "react-icons/fa";
+import { FaEdit, FaFish, FaInfoCircle, FaLeaf, FaListUl, FaPlus, FaRedoAlt, FaBalanceScale, FaUtensils, FaPaperPlane, FaTag } from "react-icons/fa";
 import FarmerHeader from "../FarmerHeader";
 import FarmerLeftNav from "../FarmerLeftNav";
 import { useAuth } from "../../../../context/AuthContext";
@@ -249,7 +249,7 @@ const FarmerFeedRequest = () => {
                     <Form.Group className="mb-3">
                       <Form.Label>Feed Quantity / आहार की मात्रा (Kg) <b>*</b></Form.Label>
                       <Form.Control type="number" min="0.01" step="0.01" value={form.feed_quan} onChange={e => changeForm("feed_quan", e.target.value)} placeholder="Enter required feed quantity" />
-                      <Form.Text><FaScaleBalanced /> Enter the required quantity in kilograms.</Form.Text>
+                      <Form.Text><FaBalanceScale /> Enter the required quantity in kilograms.</Form.Text>
                     </Form.Group>
                     <div className="farmer-feed-note"><FaInfoCircle /><span>Your feed request will initially be marked as Pending. The allotment status will be updated after verification.</span></div>
                     <Button type="submit" className="farmer-feed-submit-btn w-100" disabled={saving || loadingFish || authLoading}>
@@ -285,7 +285,7 @@ const FarmerFeedRequest = () => {
                           <td>{index + 1}</td>
                           <td><span className="feed-name-cell"><FaLeaf /> {item.feed_name || "—"}</span></td>
                           <td className="feed-fish-cell">{item.fish_name || "—"}</td>
-                          <td><span className="feed-quantity"><FaScaleBalanced /> {Number(item.feed_quan || 0).toLocaleString("en-IN")} Kg</span></td>
+                          <td><span className="feed-quantity"><FaBalanceScale /> {Number(item.feed_quan || 0).toLocaleString("en-IN")} Kg</span></td>
                           <td>{statusBadge(item.status)}</td>
                           <td><Button size="sm" variant="outline-primary" className="feed-edit-btn" onClick={() => openEdit(item)}><FaEdit /> Edit</Button></td>
                         </tr>

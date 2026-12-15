@@ -1,0 +1,410 @@
+/* Farmer Fish Seed Request - blue theme */
+.farmer-seed-dashboard {
+  background: #f3f6fa;
+}
+.farmer-seed-page {
+  width: 100%;
+  max-width: none;
+  padding: 1rem 1.2rem 1.6rem;
+  color: #344b61;
+  font-size: 0.8rem;
+}
+.farmer-seed-heading {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-height: 88px;
+  margin-bottom: 1rem;
+  padding: 1rem 1.35rem;
+  background: #fff;
+  border: 1px solid #e2eaf1;
+  border-radius: 0.7rem;
+  box-shadow: 0 2px 8px rgba(34, 57, 82, 0.035);
+}
+.farmer-seed-heading:before {
+  position: absolute;
+  left: 0;
+  top: 12px;
+  bottom: 12px;
+  width: 5px;
+  border-radius: 0 5px 5px 0;
+  background: #176b9b;
+  content: "";
+}
+.farmer-seed-title-icon,
+.seed-header-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 48px;
+  height: 48px;
+  border-radius: 0.6rem;
+  background: #edf5fb;
+  color: #176b9b;
+  font-size: 1.1rem;
+}
+.farmer-seed-title-copy h1 {
+  margin: 0;
+  color: #194d70;
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+.farmer-seed-title-copy p {
+  margin: 0.2rem 0 0;
+  color: #8998a6;
+  font-size: 0.7rem;
+}
+.farmer-seed-id {
+  margin-left: auto;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid #e3eaf0;
+  border-radius: 0.45rem;
+  background: #fafcfe;
+  color: #718398;
+  font-size: 0.67rem;
+  white-space: nowrap;
+}
+.farmer-seed-id strong {
+  margin-left: 0.2rem;
+  color: #3f5e78;
+}
+.farmer-seed-alert {
+  padding: 0.55rem 0.8rem;
+  font-size: 0.73rem;
+}
+.farmer-seed-layout {
+  align-items: stretch;
+}
+.farmer-seed-form-card,
+.farmer-seed-list-card {
+  overflow: hidden;
+  border: 1px solid #e0e8ef;
+  border-radius: 0.7rem;
+  background: #fff;
+  box-shadow: 0 3px 12px rgba(34, 57, 82, 0.045);
+}
+.farmer-seed-card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 78px;
+  padding: 0.85rem 1rem;
+  background: #fff;
+  border-bottom: 1px solid #e9eff4;
+}
+.farmer-seed-card-header .seed-header-icon {
+  flex-basis: 38px;
+  height: 38px;
+  font-size: 0.95rem;
+}
+.farmer-seed-card-header h2 {
+  margin: 0;
+  color: #304b62;
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+.farmer-seed-card-header small {
+  display: block;
+  margin-top: 0.18rem;
+  color: #98a5b0;
+  font-size: 0.64rem;
+}
+.farmer-seed-form-card .card-body {
+  padding: 1rem 1.1rem 1.1rem;
+}
+.farmer-seed-form-card .form-label,
+.farmer-seed-modal .form-label {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: #405a70;
+  font-size: 0.68rem;
+  font-weight: 750;
+}
+.farmer-seed-form-card .form-label b {
+  color: #c34c4c;
+}
+.farmer-seed-form-card .form-control,
+.farmer-seed-form-card .form-select,
+.farmer-seed-modal .form-control,
+.farmer-seed-modal .form-select {
+  min-height: 39px;
+  padding: 0.48rem 0.65rem;
+  border: 1px solid #d9e2eb;
+  border-radius: 0.42rem;
+  color: #536a7c;
+  font-size: 0.7rem;
+}
+.farmer-seed-form-card .form-control:focus,
+.farmer-seed-form-card .form-select:focus,
+.farmer-seed-modal .form-control:focus,
+.farmer-seed-modal .form-select:focus {
+  border-color: #79afd0;
+  box-shadow: 0 0 0 0.14rem rgba(23, 107, 155, 0.1);
+}
+.farmer-seed-form-card .form-text {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.35rem;
+  color: #9aa8b4;
+  font-size: 0.59rem;
+}
+.farmer-seed-form-card .form-text svg {
+  color: #176b9b;
+  font-size: 0.6rem;
+}
+.farmer-seed-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  margin: 1rem 0;
+  padding: 0.7rem;
+  border: 1px solid #e5edf4;
+  border-radius: 0.45rem;
+  background: #f7fafc;
+  color: #8798a7;
+  font-size: 0.63rem;
+  line-height: 1.55;
+}
+.farmer-seed-note svg {
+  flex: 0 0 auto;
+  margin-top: 0.12rem;
+  color: #176b9b;
+}
+.farmer-seed-submit-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 42px;
+  border-color: #176b9b;
+  background: #176b9b;
+  color: #fff;
+  font-size: 0.69rem;
+  font-weight: 750;
+}
+.farmer-seed-submit-btn:hover {
+  border-color: #12577f;
+  background: #12577f;
+  color: #fff;
+}
+.seed-list-header {
+  flex-wrap: wrap;
+  min-height: 78px;
+}
+.seed-list-heading {
+  min-width: 200px;
+}
+.seed-list-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-left: auto;
+}
+.seed-list-actions .form-control {
+  width: 220px;
+  min-height: 32px;
+  font-size: 0.65rem;
+}
+.seed-list-actions .btn {
+  min-width: 34px;
+  height: 32px;
+}
+.farmer-seed-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+.farmer-seed-table {
+  width: 100%;
+  min-width: 650px;
+  border-collapse: separate;
+  border-spacing: 0;
+  vertical-align: middle;
+}
+.farmer-seed-table thead th {
+  padding: 0.7rem 0.65rem;
+  border-bottom: 1px solid #dce7f0;
+  background: #f4f8fb;
+  color: #52697a;
+  font-size: 0.65rem;
+  font-weight: 750;
+  white-space: nowrap;
+}
+.farmer-seed-table thead th small {
+  display: block;
+  margin-top: 0.12rem;
+  color: #9baab5;
+  font-size: 0.57rem;
+  font-weight: 500;
+}
+.farmer-seed-table tbody td {
+  padding: 0.78rem 0.65rem;
+  border-bottom: 1px solid #edf1f5;
+  color: #536879;
+  font-size: 0.68rem;
+  white-space: nowrap;
+}
+.farmer-seed-table tbody tr:hover td {
+  background: #fbfdff;
+}
+.seed-fish-cell {
+  color: #405d72 !important;
+  font-weight: 700;
+}
+.seed-fish-cell svg {
+  margin-right: 0.35rem;
+  color: #176b9b;
+}
+.seed-size-chip {
+  display: inline-block;
+  padding: 0.35rem 0.55rem;
+  border: 1px solid #dceaf5;
+  border-radius: 0.38rem;
+  background: #f1f7fc;
+  color: #46718f;
+  font-size: 0.64rem;
+  font-weight: 700;
+}
+.seed-quantity {
+  display: inline-block;
+  padding: 0.4rem 0.55rem;
+  border: 1px solid #dceaf5;
+  border-radius: 0.4rem;
+  background: #eff6fc;
+  color: #28668f;
+  font-size: 0.65rem;
+  font-weight: 750;
+}
+.farmer-seed-status {
+  min-width: 72px;
+  padding: 0.42rem 0.6rem;
+  border: 1px solid transparent;
+  border-radius: 2rem;
+  font-size: 0.59rem;
+  font-weight: 750;
+  text-transform: capitalize;
+}
+.farmer-seed-status.pending {
+  border-color: #f0e2b8;
+  background: #fff9e9 !important;
+  color: #a17b20;
+}
+.farmer-seed-status.approved,
+.farmer-seed-status.allotted {
+  border-color: #cde7d8;
+  background: #eff9f2 !important;
+  color: #328153;
+}
+.farmer-seed-status.rejected {
+  border-color: #f0d0d0;
+  background: #fff2f2 !important;
+  color: #b64e4e;
+}
+.seed-edit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.3rem 0.5rem;
+  font-size: 0.61rem;
+}
+.seed-table-state {
+  padding: 2rem !important;
+  text-align: center;
+  color: #8999a7 !important;
+  font-size: 0.68rem !important;
+}
+.seed-table-state .spinner-border {
+  margin-right: 0.4rem;
+}
+.farmer-seed-footer {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.65rem 0.85rem;
+  border-top: 0;
+  background: #fbfdff;
+  color: #98a5af;
+  font-size: 0.62rem;
+}
+.farmer-seed-footer svg {
+  color: #176b9b;
+}
+.farmer-seed-modal .modal-content {
+  overflow: hidden;
+  border: 1px solid #e1e9f1;
+  border-radius: 0.7rem;
+  box-shadow: 0 12px 40px rgba(27, 48, 70, 0.16);
+}
+.farmer-seed-modal .modal-header {
+  padding: 0.8rem 1rem;
+  background: #f8fbfd;
+  border-bottom: 1px solid #e8eef4;
+}
+.farmer-seed-modal .modal-title {
+  margin-top: 0.12rem;
+  color: #304b62;
+  font-size: 0.92rem;
+  font-weight: 750;
+}
+.farmer-seed-modal .modal-body {
+  padding: 1rem;
+}
+.farmer-seed-modal .modal-footer {
+  padding: 0.65rem 1rem;
+  background: #fafcfe;
+  border-top: 1px solid #e8eef4;
+}
+.farmer-seed-modal .modal-footer .btn {
+  font-size: 0.67rem;
+}
+.farmer-seed-eyebrow {
+  display: block;
+  color: #287eae;
+  font-size: 0.6rem;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+}
+@media (max-width: 1199.98px) {
+  .farmer-seed-page {
+    padding: 0.85rem;
+  }
+  .farmer-seed-form-card .card-body {
+    padding: 0.85rem;
+  }
+}
+@media (max-width: 767.98px) {
+  .farmer-seed-page {
+    padding: 0.6rem;
+  }
+  .farmer-seed-heading {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    padding: 0.85rem;
+  }
+  .farmer-seed-title-icon {
+    flex-basis: 40px;
+    height: 40px;
+  }
+  .farmer-seed-title-copy h1 {
+    font-size: 1rem;
+  }
+  .farmer-seed-id {
+    width: 100%;
+    margin-left: 48px;
+  }
+  .seed-list-actions {
+    width: 100%;
+    margin-left: 0;
+  }
+  .seed-list-actions .form-control {
+    width: 100%;
+    flex: 1;
+  }
+  .farmer-seed-card-header {
+    min-height: 68px;
+  }
+  .farmer-seed-form-card .card-body {
+    padding: 0.85rem;
+  }
+}

@@ -29,7 +29,7 @@
   bottom: 12px;
   width: 5px;
   border-radius: 0 5px 5px 0;
-  background: #17696a;
+  background: #35a6ed;
   content: "";
 }
 .farmer-feed-title-icon,
@@ -40,7 +40,7 @@
   height: 48px;
   border-radius: 0.6rem;
   background: #edf7f4;
-  color: #17696a;
+  color: #35a6ed;
   font-size: 1.1rem;
 }
 .farmer-feed-title-copy h1 {
@@ -151,7 +151,7 @@
   font-size: 0.59rem;
 }
 .farmer-feed-form-card .form-text svg {
-  color: #17696a;
+  color: #35a6ed;
   font-size: 0.6rem;
 }
 .farmer-feed-note {
@@ -170,7 +170,7 @@
 .farmer-feed-note svg {
   flex: 0 0 auto;
   margin-top: 0.12rem;
-  color: #17696a;
+  color: #35a6ed;
 }
 .farmer-feed-submit-btn {
   display: inline-flex;
@@ -178,8 +178,8 @@
   justify-content: center;
   gap: 0.55rem;
   min-height: 42px;
-  border-color: #17696a;
-  background: #17696a;
+  border-color: #35a6ed;
+  background: #35a6ed;
   color: #fff;
   font-size: 0.69rem;
   font-weight: 750;
@@ -256,7 +256,7 @@
   font-weight: 750;
 }
 .feed-name-cell svg {
-  color: #17696a;
+  color: #35a6ed;
   font-size: 0.7rem;
 }
 .feed-fish-cell {
@@ -296,7 +296,7 @@
 .feed-status-badge.allotted {
   border-color: #cde7d8;
   background: #eff9f2 !important;
-  color: #328153;
+  color: #35a6ed;
 }
 .feed-status-badge.rejected {
   border-color: #f0d0d0;
@@ -330,7 +330,7 @@
   font-size: 0.62rem;
 }
 .farmer-feed-footer svg {
-  color: #17696a;
+  color: #35a6ed;
 }
 .farmer-feed-modal .modal-content {
   overflow: hidden;
