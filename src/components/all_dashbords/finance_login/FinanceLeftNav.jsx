@@ -111,6 +111,17 @@ const FinanceLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNav
       },
     ],
   },
+  {
+    icon: <FaUsers />,
+    label: "Farmer Details",
+    submenu: [
+      {
+        label: "Farmer Enteries",
+        path: "/AddFarmer",
+        icon: <FaPlusSquare />,
+      },
+    ],
+  },
    {
     icon: <FaUsers />,
     label: "Hatchery Details",
