@@ -70,7 +70,7 @@ const FarmerLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNavC
        {
         icon: <FaBoxOpen />,
         label: "Feed Info  ",
-        path: "#",
+        path: "/FarmerFeedRequest",
     
       },
        {

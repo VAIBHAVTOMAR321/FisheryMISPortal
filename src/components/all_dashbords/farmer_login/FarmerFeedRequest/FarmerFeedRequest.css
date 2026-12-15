@@ -1,0 +1,412 @@
+/* Farmer Feed Request */
+.farmer-feed-dashboard {
+  background: #f6f8f7;
+}
+.farmer-feed-page {
+  width: 100%;
+  max-width: none;
+  padding: 1rem 1.2rem 1.6rem;
+  color: #344c53;
+  font-size: 0.8rem;
+}
+.farmer-feed-heading {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-height: 88px;
+  margin-bottom: 1rem;
+  padding: 1rem 1.35rem;
+  background: #fff;
+  border: 1px solid #e2e9e6;
+  border-radius: 0.7rem;
+  box-shadow: 0 2px 8px rgba(34, 57, 52, 0.035);
+}
+.farmer-feed-heading:before {
+  position: absolute;
+  left: 0;
+  top: 12px;
+  bottom: 12px;
+  width: 5px;
+  border-radius: 0 5px 5px 0;
+  background: #17696a;
+  content: "";
+}
+.farmer-feed-title-icon,
+.feed-header-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 48px;
+  height: 48px;
+  border-radius: 0.6rem;
+  background: #edf7f4;
+  color: #17696a;
+  font-size: 1.1rem;
+}
+.farmer-feed-title-copy h1 {
+  margin: 0;
+  color: #174d4e;
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+.farmer-feed-title-copy p {
+  margin: 0.2rem 0 0;
+  color: #899397;
+  font-size: 0.7rem;
+}
+.farmer-feed-id {
+  margin-left: auto;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid #e3e9e6;
+  border-radius: 0.45rem;
+  background: #fafcfb;
+  color: #718080;
+  font-size: 0.67rem;
+  white-space: nowrap;
+}
+.farmer-feed-id strong {
+  margin-left: 0.2rem;
+  color: #415c5a;
+}
+.farmer-feed-alert {
+  padding: 0.55rem 0.8rem;
+  font-size: 0.73rem;
+}
+.farmer-feed-layout {
+  align-items: stretch;
+}
+.farmer-feed-form-card,
+.farmer-feed-list-card {
+  overflow: hidden;
+  border: 1px solid #e0e7e3;
+  border-radius: 0.7rem;
+  background: #fff;
+  box-shadow: 0 3px 12px rgba(34, 57, 52, 0.045);
+}
+.farmer-feed-card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 78px;
+  padding: 0.85rem 1rem;
+  background: #fff;
+  border-bottom: 1px solid #e9eeeb;
+}
+.farmer-feed-card-header .feed-header-icon {
+  flex-basis: 38px;
+  height: 38px;
+  font-size: 0.95rem;
+}
+.farmer-feed-card-header h2 {
+  margin: 0;
+  color: #304a4b;
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+.farmer-feed-card-header small {
+  display: block;
+  margin-top: 0.18rem;
+  color: #9aa2a1;
+  font-size: 0.64rem;
+}
+.farmer-feed-form-card .card-body {
+  padding: 1rem 1.1rem 1.1rem;
+}
+.farmer-feed-form-card .form-label,
+.farmer-feed-modal .form-label {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: #40595a;
+  font-size: 0.68rem;
+  font-weight: 750;
+}
+.farmer-feed-form-card .form-label b {
+  color: #c34c4c;
+}
+.farmer-feed-form-card .form-control,
+.farmer-feed-form-card .form-select,
+.farmer-feed-modal .form-control,
+.farmer-feed-modal .form-select {
+  min-height: 39px;
+  padding: 0.48rem 0.65rem;
+  border: 1px solid #d9e2de;
+  border-radius: 0.42rem;
+  color: #536665;
+  font-size: 0.7rem;
+}
+.farmer-feed-form-card .form-control:focus,
+.farmer-feed-form-card .form-select:focus,
+.farmer-feed-modal .form-control:focus,
+.farmer-feed-modal .form-select:focus {
+  border-color: #70aaa2;
+  box-shadow: 0 0 0 0.14rem rgba(23, 105, 106, 0.1);
+}
+.farmer-feed-form-card .form-text {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.35rem;
+  color: #a0aaa7;
+  font-size: 0.59rem;
+}
+.farmer-feed-form-card .form-text svg {
+  color: #17696a;
+  font-size: 0.6rem;
+}
+.farmer-feed-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  margin: 1rem 0;
+  padding: 0.7rem;
+  border: 1px solid #e7eeea;
+  border-radius: 0.45rem;
+  background: #f8fbf9;
+  color: #8a9692;
+  font-size: 0.63rem;
+  line-height: 1.55;
+}
+.farmer-feed-note svg {
+  flex: 0 0 auto;
+  margin-top: 0.12rem;
+  color: #17696a;
+}
+.farmer-feed-submit-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 42px;
+  border-color: #17696a;
+  background: #17696a;
+  color: #fff;
+  font-size: 0.69rem;
+  font-weight: 750;
+}
+.farmer-feed-submit-btn:hover {
+  border-color: #115758;
+  background: #115758;
+  color: #fff;
+}
+.feed-list-header {
+  flex-wrap: wrap;
+  min-height: 78px;
+}
+.feed-list-heading {
+  min-width: 200px;
+}
+.feed-list-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-left: auto;
+}
+.feed-list-actions .form-control {
+  width: 220px;
+  min-height: 32px;
+  font-size: 0.65rem;
+}
+.feed-list-actions .btn {
+  min-width: 34px;
+  height: 32px;
+}
+.farmer-feed-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+.farmer-feed-table {
+  width: 100%;
+  min-width: 650px;
+  border-collapse: separate;
+  border-spacing: 0;
+  vertical-align: middle;
+}
+.farmer-feed-table thead th {
+  padding: 0.7rem 0.65rem;
+  border-bottom: 1px solid #dfe8e4;
+  background: #f5f8f6;
+  color: #526464;
+  font-size: 0.65rem;
+  font-weight: 750;
+  white-space: nowrap;
+}
+.farmer-feed-table thead th small {
+  display: block;
+  margin-top: 0.12rem;
+  color: #a0aaa6;
+  font-size: 0.57rem;
+  font-weight: 500;
+}
+.farmer-feed-table tbody td {
+  padding: 0.78rem 0.65rem;
+  border-bottom: 1px solid #edf1ee;
+  color: #536361;
+  font-size: 0.68rem;
+  white-space: nowrap;
+}
+.farmer-feed-table tbody tr:hover td {
+  background: #fbfdfc;
+}
+.feed-name-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: #52605e;
+  font-weight: 750;
+}
+.feed-name-cell svg {
+  color: #17696a;
+  font-size: 0.7rem;
+}
+.feed-fish-cell {
+  font-weight: 650;
+  color: #52605e !important;
+}
+.feed-quantity {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.55rem;
+  border: 1px solid #e1eeea;
+  border-radius: 0.4rem;
+  background: #f0f8f5;
+  color: #276c66;
+  font-size: 0.65rem;
+  font-weight: 750;
+}
+.feed-quantity svg {
+  font-size: 0.65rem;
+}
+.feed-status-badge {
+  min-width: 72px;
+  padding: 0.42rem 0.6rem;
+  border: 1px solid transparent;
+  border-radius: 2rem;
+  font-size: 0.59rem;
+  font-weight: 750;
+  text-transform: capitalize;
+}
+.feed-status-badge.pending {
+  border-color: #f0e2b8;
+  background: #fff9e9 !important;
+  color: #a17b20;
+}
+.feed-status-badge.approved,
+.feed-status-badge.allotted {
+  border-color: #cde7d8;
+  background: #eff9f2 !important;
+  color: #328153;
+}
+.feed-status-badge.rejected {
+  border-color: #f0d0d0;
+  background: #fff2f2 !important;
+  color: #b64e4e;
+}
+.feed-edit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.3rem 0.5rem;
+  font-size: 0.61rem;
+}
+.feed-table-state {
+  padding: 2rem !important;
+  text-align: center;
+  color: #899895 !important;
+  font-size: 0.68rem !important;
+}
+.feed-table-state .spinner-border {
+  margin-right: 0.4rem;
+}
+.farmer-feed-footer {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.65rem 0.85rem;
+  border-top: 0;
+  background: #fbfdfc;
+  color: #9aa5a1;
+  font-size: 0.62rem;
+}
+.farmer-feed-footer svg {
+  color: #17696a;
+}
+.farmer-feed-modal .modal-content {
+  overflow: hidden;
+  border: 1px solid #e1e9e1;
+  border-radius: 0.7rem;
+  box-shadow: 0 12px 40px rgba(27, 48, 40, 0.16);
+}
+.farmer-feed-modal .modal-header {
+  padding: 0.8rem 1rem;
+  background: #f8fbf9;
+  border-bottom: 1px solid #e8efeb;
+}
+.farmer-feed-modal .modal-title {
+  margin-top: 0.12rem;
+  color: #304a4b;
+  font-size: 0.92rem;
+  font-weight: 750;
+}
+.farmer-feed-modal .modal-body {
+  padding: 1rem;
+}
+.farmer-feed-modal .modal-footer {
+  padding: 0.65rem 1rem;
+  background: #fafcfb;
+  border-top: 1px solid #e8efeb;
+}
+.farmer-feed-modal .modal-footer .btn {
+  font-size: 0.67rem;
+}
+.farmer-feed-eyebrow {
+  display: block;
+  color: #21819a;
+  font-size: 0.6rem;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+}
+@media (max-width: 1199.98px) {
+  .farmer-feed-page {
+    padding: 0.85rem;
+  }
+  .farmer-feed-form-card .card-body {
+    padding: 0.85rem;
+  }
+}
+@media (max-width: 767.98px) {
+  .farmer-feed-page {
+    padding: 0.6rem;
+  }
+  .farmer-feed-heading {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    padding: 0.85rem;
+  }
+  .farmer-feed-title-icon {
+    flex-basis: 40px;
+    height: 40px;
+  }
+  .farmer-feed-title-copy h1 {
+    font-size: 1rem;
+  }
+  .farmer-feed-id {
+    width: 100%;
+    margin-left: 48px;
+  }
+  .feed-list-actions {
+    width: 100%;
+    margin-left: 0;
+  }
+  .feed-list-actions .form-control {
+    width: 100%;
+    flex: 1;
+  }
+  .farmer-feed-card-header {
+    min-height: 68px;
+  }
+  .farmer-feed-form-card .card-body {
+    padding: 0.85rem;
+  }
+}
