@@ -127,12 +127,12 @@ const ADLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNavClick
 
             {
               label: "Seed Request",
-              path: "/SeedRequest",
+              path: "/ADSeedRequest",
               icon: <FaSeedling />,
             },
              {
               label: "Feed Request",
-              path: "/FeedRequest",
+              path: "/ADFeedRequest",
               icon: <FaBoxOpen />,
             },
             {

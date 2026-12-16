@@ -346,7 +346,6 @@ const FarmerAddFish = () => {
         <Container fluid className="dashboard-box mt-3 farmer-fish-page">
           <div className="farmer-fish-heading">
             <div>
-              <span className="farmer-fish-eyebrow">FARMER PORTAL</span>
               <h1>
                 <FaFish /> Fish Stock Entry
               </h1>

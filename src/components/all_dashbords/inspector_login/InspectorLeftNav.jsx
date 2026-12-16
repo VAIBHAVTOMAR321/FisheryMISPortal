@@ -150,13 +150,13 @@ const InspectorLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onN
        {
         icon: <FaTachometerAlt />,
         label: "Seed Request",
-        path: "#",
+        path: "/SeedRequest",
       
       },
        {
         icon: <FaTachometerAlt />,
         label: "Feed Request",
-        path: "#",
+        path: "/FeedRequest",
      
       },
         {
