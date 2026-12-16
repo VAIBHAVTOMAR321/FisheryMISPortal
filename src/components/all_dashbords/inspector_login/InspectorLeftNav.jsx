@@ -172,12 +172,12 @@ const InspectorLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onN
     submenu: [
       {
         label: "Block Budget/Target",
-        path: "#",
+        path: "/BlockBudgetTarget",
         icon: <FaPlusSquare />,
       },
       {
         label: "Budget/Target Stats",
-        path: "#",
+        path: "/BudgetTargetStats",
         icon: <FaPlusSquare />,
       },
       {
