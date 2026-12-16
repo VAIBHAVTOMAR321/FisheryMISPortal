@@ -67,12 +67,12 @@ const ADLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNavClick
         path: "/ADDashBoard",
         active: true,
       },
-      {
-        icon: <FaChartBar />,
-        label: "Our Stats",
-        path: "/StatsEntryHistory",
-        active: true,
-      },
+      // {
+      //   icon: <FaChartBar />,
+      //   label: "Our Stats",
+      //   path: "/StatsEntryHistory",
+      //   active: true,
+      // },
        {
         icon: <FaFish />,
         label: "Fish Stock",
@@ -86,12 +86,12 @@ const ADLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNavClick
         path: "/OurHatcheries",
         active: true,
       },
-       {
-        icon: <FaMapMarkedAlt />,
-        label: "Angling Beats",
-        path: "/AnglingBeats",
-        active: true,
-      },
+      //  {
+      //   icon: <FaMapMarkedAlt />,
+      //   label: "Angling Beats",
+      //   path: "/AnglingBeats",
+      //   active: true,
+      // },
       {
           icon: <FaUserTie />,
           label: "Our Inspector",
@@ -102,16 +102,16 @@ const ADLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNavClick
               icon: <FaListUl />,
             },
 
-            {
-              label: "Block-wise List",
-              path: "/BlockwiseList",
-              icon: <FaMap />,
-            },
-             {
-              label: "Hatchery List",
-              path: "/HatcheryList",
-              icon: <FaEgg />,
-            },
+            // {
+            //   label: "Block-wise List",
+            //   path: "/BlockwiseList",
+            //   icon: <FaMap />,
+            // },
+            //  {
+            //   label: "Hatchery List",
+            //   path: "/HatcheryList",
+            //   icon: <FaEgg />,
+            // },
           ],
         },
       
