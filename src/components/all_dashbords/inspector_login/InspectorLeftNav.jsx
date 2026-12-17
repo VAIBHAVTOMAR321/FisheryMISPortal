@@ -162,7 +162,7 @@ const InspectorLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onN
         {
         icon: <FaTasks />,
         label: "Inspection",
-        path: "#",
+        path: "/InspectorInspection",
        
       },
   

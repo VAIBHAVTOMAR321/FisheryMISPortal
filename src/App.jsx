@@ -50,10 +50,11 @@ import SeedRequest from "./components/all_dashbords/inspector_login/FeedSeedRequ
 import FeedRequest from "./components/all_dashbords/inspector_login/FeedSeedRequest/FeedRequest";
 import BlockBudgetTarget from "./components/all_dashbords/inspector_login/BlockBudgetTarget/BlockBudgetTarget";
 import BudgetTargetStats from "./components/all_dashbords/inspector_login/BlockBudgetTarget/BudgetTargetStats";
+import InspectorInspection from "./components/all_dashbords/inspector_login/InspectorInspection/InspectorInspection";
 // A wrapper component to conditionally render the NavBar
 const AppContent = () => {
   const location = useLocation();
-  const isDisRoute = ["/DisDashboard","/AddFarmer","/BudgetTargetStats","/MyFarmers","/BlockBudgetTarget","/FarmerAddFish","/ADFeedRequest","/ADSeedRequest","/FarmerFeedRequest","/FarmerSeedRequest", "/InspectorDashBoard", "/FinanceDashBoard", "/MySchemes", "/HatcheryAdd", "/HistoryFinancialold", "/BudgetScheme", "/DistrictBudget", "/ADDashBoard", "/ComponentBudgetPhy", "/HatcheryList", "/InspectorList", "/BlockwiseList", "/HistoryPhysicalold", "/DistrictSectorBudget", "/BudgetReportFinancial", "/BudgetReportPhysical", "/BudgetDistrictExpenditure", "/BudgetBlockAllotment", "/StatsEntryHistory","/AnglingBeats","/FishStock","/OurHatcheries","/FarmerDashBoard"].some((route) =>
+  const isDisRoute = ["/DisDashboard","/AddFarmer","/BudgetTargetStats","/InspectorInspection","/MyFarmers","/BlockBudgetTarget","/FarmerAddFish","/ADFeedRequest","/ADSeedRequest","/FarmerFeedRequest","/FarmerSeedRequest", "/InspectorDashBoard", "/FinanceDashBoard", "/MySchemes", "/HatcheryAdd", "/HistoryFinancialold", "/BudgetScheme", "/DistrictBudget", "/ADDashBoard", "/ComponentBudgetPhy", "/HatcheryList", "/InspectorList", "/BlockwiseList", "/HistoryPhysicalold", "/DistrictSectorBudget", "/BudgetReportFinancial", "/BudgetReportPhysical", "/BudgetDistrictExpenditure", "/BudgetBlockAllotment", "/StatsEntryHistory","/AnglingBeats","/FishStock","/OurHatcheries","/FarmerDashBoard"].some((route) =>
     location.pathname.startsWith(route)
   );
 
@@ -104,6 +105,7 @@ const AppContent = () => {
           <Route path="/SeedRequest" element={<SeedRequest />} />
           <Route path="/BlockBudgetTarget" element={<BlockBudgetTarget />} />
           <Route path="/BudgetTargetStats" element={<BudgetTargetStats />} />
+          <Route path="/InspectorInspection" element={<InspectorInspection />} />
 
           
          
