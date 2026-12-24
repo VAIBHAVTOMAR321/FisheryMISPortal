@@ -82,7 +82,7 @@ const FarmerLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNavC
        {
         icon: <FaTasks />,
         label: "Inspections   ",
-        path: "#",
+        path: "/FarmerInspection",
     
       },
       
