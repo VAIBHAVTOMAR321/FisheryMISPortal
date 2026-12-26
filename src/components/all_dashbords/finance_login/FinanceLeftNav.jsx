@@ -138,8 +138,13 @@ const FinanceLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNav
     label: "Budget History old",
     submenu: [
       {
-        label: "history financial old",
+        label: "Financial Report",
         path: "/HistoryFinancialold",
+        icon: <FaPlusSquare />,
+      },
+      {
+        label: "Physical Report",
+        path: "/HistoryPhysicalold",
         icon: <FaPlusSquare />,
       },
     ],
