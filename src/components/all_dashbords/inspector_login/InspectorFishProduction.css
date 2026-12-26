@@ -1,0 +1,477 @@
+.inspector-production-dashboard {
+  min-height: 100vh;
+  background: #f3f6fc;
+}
+
+.inspector-production-main {
+  min-width: 0;
+}
+
+.inspector-production-page {
+  width: 100%;
+  max-width: none;
+  padding: 1rem 1.2rem 1.6rem !important;
+  color: #344b61;
+  background: #f7f8fc !important;
+  font-size: 0.8rem;
+}
+
+.inspector-production-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid #e2e8f4;
+  border-top: 3px solid #383be8;
+  border-radius: 0.7rem;
+  background: #fff;
+  box-shadow: 0 3px 11px rgba(34, 57, 82, 0.04);
+}
+
+.inspector-production-eyebrow,
+.inspector-production-section-label {
+  display: block;
+  color: #383be8;
+  font-size: 0.59rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+}
+
+.inspector-production-heading h1 {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0.12rem 0 0;
+  color: #20395d;
+  font-size: 1.15rem;
+  font-weight: 780;
+}
+
+.inspector-production-heading h1 svg {
+  color: #383be8;
+  font-size: 0.95rem;
+}
+
+.inspector-production-heading p {
+  margin: 0.25rem 0 0;
+  color: #8290a3;
+  font-size: 0.69rem;
+}
+
+.inspector-production-refresh,
+.inspector-production-tools .btn,
+.inspector-production-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  font-size: 0.67rem;
+  font-weight: 650;
+}
+
+.inspector-production-refresh {
+  border-color: #c9cbff;
+  color: #383be8;
+}
+
+.inspector-production-refresh:hover {
+  border-color: #383be8;
+  background: #383be8;
+  color: #fff;
+}
+
+.inspector-production-alert {
+  padding: 0.58rem 0.8rem;
+  font-size: 0.72rem;
+}
+
+.inspector-production-summary {
+  margin-bottom: 0.9rem;
+}
+
+.inspector-production-stat {
+  height: 100%;
+  border: 1px solid #e4eaf4;
+  border-radius: 0.65rem;
+  background: #fff;
+  box-shadow: 0 3px 10px rgba(28, 58, 105, 0.04);
+}
+
+.inspector-production-stat .card-body {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.7rem 0.85rem;
+}
+
+.inspector-production-stat-icon {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  place-items: center;
+  border-radius: 0.6rem;
+  background: #eef0ff;
+  color: #383be8;
+  font-size: 0.9rem;
+}
+
+.inspector-production-stat-icon.carp {
+  background: #eaf3ff;
+  color: #286fbd;
+}
+
+.inspector-production-stat-icon.trout {
+  background: #edf5fb;
+  color: #287eae;
+}
+
+.inspector-production-stat .card-body > div {
+  min-width: 0;
+}
+
+.inspector-production-stat small {
+  display: block;
+  color: #8492a5;
+  font-size: 0.63rem;
+}
+
+.inspector-production-stat strong {
+  display: block;
+  overflow-wrap: anywhere;
+  margin-top: 0.1rem;
+  color: #20395d;
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.inspector-production-card {
+  overflow: hidden;
+  margin-bottom: 0.9rem;
+  border: 1px solid #e2e9f2;
+  border-radius: 0.7rem;
+  background: #fff;
+  box-shadow: 0 3px 12px rgba(34, 57, 82, 0.045);
+}
+
+.inspector-production-card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  padding: 0.7rem 0.9rem;
+  border-bottom: 1px solid #e8edf4;
+  background: #fff;
+}
+
+.inspector-production-card-heading h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0.12rem 0 0;
+  color: #304b62;
+  font-size: 0.87rem;
+  font-weight: 750;
+}
+
+.inspector-production-card-heading .badge {
+  border: 1px solid #e0e3ff;
+  color: #555bd0 !important;
+  font-size: 0.59rem;
+  font-weight: 650;
+}
+
+.inspector-production-entry .card-body {
+  padding: 0.9rem;
+}
+
+.inspector-production-entry .form-label,
+.inspector-production-modal .form-label {
+  margin-bottom: 0.28rem;
+  color: #50647a;
+  font-size: 0.65rem;
+  font-weight: 700;
+}
+
+.inspector-production-entry .form-label span,
+.inspector-production-modal .form-label span {
+  color: #d14f58;
+}
+
+.inspector-production-entry .form-control,
+.inspector-production-entry .form-select,
+.inspector-production-modal .form-control,
+.inspector-production-tools .form-control,
+.inspector-production-tools .form-select {
+  min-height: 36px;
+  border-color: #d8e1ed;
+  border-radius: 0.4rem;
+  color: #40566d;
+  font-size: 0.68rem;
+}
+
+.inspector-production-entry .form-control:focus,
+.inspector-production-entry .form-select:focus,
+.inspector-production-modal .form-control:focus,
+.inspector-production-tools .form-control:focus,
+.inspector-production-tools .form-select:focus {
+  border-color: #898bfa;
+  box-shadow: 0 0 0 0.14rem rgba(56, 59, 232, 0.12);
+}
+
+.inspector-production-submit {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.9rem;
+}
+
+.inspector-production-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border-color: #383be8;
+  background: #383be8;
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.inspector-production-primary:hover {
+  border-color: #2d30c9;
+  background: #2d30c9;
+  color: #fff;
+}
+
+.inspector-production-hint {
+  margin: 0.7rem 0 0;
+  color: #8795a7;
+  font-size: 0.65rem;
+}
+
+.inspector-production-toolbar {
+  flex-wrap: wrap;
+}
+
+.inspector-production-tools {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.45rem;
+  margin-left: auto;
+}
+
+.inspector-production-tools .form-control {
+  width: min(250px, 26vw);
+}
+
+.inspector-production-tools .form-select {
+  width: 130px;
+}
+
+.inspector-production-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.inspector-production-table {
+  min-width: 1060px;
+  border-collapse: separate;
+  border-spacing: 0;
+  color: #40566d;
+  font-size: 0.67rem;
+  vertical-align: middle;
+}
+
+.inspector-production-table thead th {
+  padding: 0.62rem 0.5rem;
+  border: 0;
+  border-bottom: 1px solid #dfe2ff;
+  background: #f1f2ff;
+  color: #48527f;
+  font-size: 0.61rem;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.inspector-production-table tbody td {
+  padding: 0.62rem 0.5rem;
+  border-bottom: 1px solid #e9eef4;
+  color: #53677e;
+  font-size: 0.65rem;
+  white-space: nowrap;
+}
+
+.inspector-production-table tbody tr:nth-child(even) td {
+  background: #fbfcff;
+}
+
+.inspector-production-table tbody tr:hover td {
+  background: #f5f6ff;
+}
+
+.inspector-production-check {
+  width: 36px;
+  padding-right: 0.2rem !important;
+  padding-left: 0.7rem !important;
+}
+
+.inspector-production-check .form-check {
+  min-height: 0;
+  margin: 0;
+}
+
+.inspector-production-block,
+.inspector-production-period {
+  display: block;
+}
+
+.inspector-production-block {
+  color: #304b70;
+  font-size: 0.66rem;
+}
+
+.inspector-production-period {
+  margin-top: 0.12rem;
+  color: #8b99aa;
+  font-size: 0.59rem;
+}
+
+.inspector-production-status {
+  padding: 0.31rem 0.45rem;
+  border: 1px solid transparent;
+  border-radius: 2rem;
+  font-size: 0.58rem;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.inspector-production-status.status-pending {
+  border-color: #f2e2b7;
+  background: #fff8e8;
+  color: #ffffff;
+}
+
+.inspector-production-status.status-approved {
+  border-color: #cde7d8;
+  background: #eff9f2;
+  color: #ffffff;
+}
+
+.inspector-production-status.status-rejected {
+  border-color: #f0d0d0;
+  background: #fff2f2;
+  color: #ffffff;
+}
+
+.inspector-production-edit {
+  padding: 0.28rem 0.45rem;
+  border-color: #c9cbf4;
+  color: #4d55c8;
+}
+
+.inspector-production-edit:hover {
+  border-color: #383be8;
+  background: #383be8;
+  color: #fff;
+}
+
+.inspector-production-state {
+  padding: 1.8rem !important;
+  color: #8291a4 !important;
+  text-align: center;
+}
+
+.inspector-production-state .spinner-border {
+  margin-right: 0.35rem;
+  vertical-align: -0.15em;
+}
+
+.inspector-production-modal .modal-content {
+  overflow: hidden;
+  border: 1px solid #e2e9f2;
+  border-radius: 0.75rem;
+  box-shadow: 0 15px 45px rgba(27, 49, 69, 0.17);
+}
+
+.inspector-production-modal .modal-header,
+.inspector-production-modal .modal-footer {
+  border-color: #e8edf4;
+  background: #fbfcfe;
+}
+
+.inspector-production-modal .modal-title {
+  margin-top: 0.1rem;
+  color: #304b62;
+  font-size: 0.96rem;
+  font-weight: 750;
+}
+
+.inspector-production-edit-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  margin-bottom: 0.9rem;
+  padding: 0.68rem 0.75rem;
+  border: 1px solid #e0e3ff;
+  border-radius: 0.5rem;
+  background: #f7f7ff;
+}
+
+.inspector-production-edit-summary strong {
+  color: #304b70;
+  font-size: 0.73rem;
+}
+
+.inspector-production-edit-summary span {
+  color: #7f8da0;
+  font-size: 0.64rem;
+}
+
+@media (max-width: 767.98px) {
+  .inspector-production-page {
+    padding: 0.75rem !important;
+  }
+
+  .inspector-production-heading {
+    align-items: flex-start;
+    padding: 0.85rem;
+  }
+
+  .inspector-production-heading h1 {
+    font-size: 1rem;
+  }
+
+  .inspector-production-heading p {
+    max-width: 65vw;
+  }
+
+  .inspector-production-refresh span {
+    display: none;
+  }
+
+  .inspector-production-toolbar {
+    align-items: flex-start;
+  }
+
+  .inspector-production-tools {
+    width: 100%;
+    flex-wrap: wrap;
+    margin-left: 0;
+  }
+
+  .inspector-production-tools .form-control {
+    width: 100%;
+  }
+
+  .inspector-production-tools .form-select {
+    flex: 1 1 130px;
+  }
+
+  .inspector-production-submit .btn {
+    width: 100%;
+  }
+}

@@ -51,6 +51,7 @@ const InspectorLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onN
   
   const navigate = useNavigate();
   const location = useLocation();
+  const isPathActive = (path) => path !== "#" && location.pathname === path;
 
  
   const [openSubmenu, setOpenSubmenu] = useState(null);
@@ -91,8 +92,7 @@ const InspectorLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onN
    {
         icon: <FaFish />,
         label: "Fish Production",
-        path: "#",
-        
+        path: "/InspectorFishProduction",
       },
     {
     icon: <FaBuilding />,
@@ -219,8 +219,8 @@ const InspectorLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onN
       ) : (
          <Link
            to={item.path}
-           className={`nav-item nav-link ${item.active ? "active" : ""}`}
-           onClick={(e) => handleItemClick(e, item.path, item.active)}
+           className={`nav-item nav-link ${isPathActive(item.path) ? "active" : ""}`}
+           onClick={(e) => handleItemClick(e, item.path, isPathActive(item.path))}
          >
            <span className="nav-icon">{item.icon}</span>
            <span className="nav-text">{item.label}</span>
@@ -300,8 +300,8 @@ const InspectorLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onN
           ) : (
              <Link
                to={item.path}
-               className={`nav-item nav-link ${item.active ? "active" : ""}`}
-               onClick={(e) => handleItemClick(e, item.path, item.active)}
+               className={`nav-item nav-link ${isPathActive(item.path) ? "active" : ""}`}
+               onClick={(e) => handleItemClick(e, item.path, isPathActive(item.path))}
              >
                <span className="nav-icon">{item.icon}</span>
                <span className="nav-text br-nav-text-mob">{item.label}</span>
