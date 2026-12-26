@@ -1,0 +1,426 @@
+.inspector-hatchery-area-page {
+  min-height: 100vh;
+  background: #f3f6fc;
+}
+
+.inspector-hatchery-area-main {
+  min-width: 0;
+}
+
+.inspector-hatchery-area-content {
+  width: 100%;
+  max-width: none;
+  padding: 1rem 1.2rem 1.6rem !important;
+  background: #f7f8fc !important;
+  color: #344b61;
+  font-size: 0.8rem;
+}
+
+.inspector-hatchery-area-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.9rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid #e2e8f4;
+  border-top: 3px solid #383be8;
+  border-radius: 0.7rem;
+  background: #fff;
+  box-shadow: 0 3px 11px rgba(34, 57, 82, 0.04);
+}
+
+.inspector-hatchery-area-eyebrow {
+  display: block;
+  color: #383be8;
+  font-size: 0.59rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+}
+
+.inspector-hatchery-area-heading h1 {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0.12rem 0 0;
+  color: #20395d;
+  font-size: 1.14rem;
+  font-weight: 780;
+}
+
+.inspector-hatchery-area-heading h1 svg {
+  color: #383be8;
+  font-size: 0.94rem;
+}
+
+.inspector-hatchery-area-heading p {
+  margin: 0.25rem 0 0;
+  color: #8290a3;
+  font-size: 0.69rem;
+}
+
+.inspector-hatchery-area-refresh {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border-color: #c9cbff;
+  color: #383be8;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.inspector-hatchery-area-refresh:hover {
+  border-color: #383be8;
+  background: #383be8;
+  color: #fff;
+}
+
+.inspector-hatchery-area-alert {
+  padding: 0.55rem 0.8rem;
+  font-size: 0.72rem;
+}
+
+.inspector-hatchery-area-stats {
+  margin-bottom: 0.85rem;
+}
+
+.inspector-hatchery-area-stat {
+  height: 100%;
+  border: 1px solid #e4eaf4;
+  border-radius: 0.65rem;
+  background: #fff;
+  box-shadow: 0 3px 10px rgba(28, 58, 105, 0.04);
+}
+
+.inspector-hatchery-area-stat .card-body {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.68rem 0.8rem;
+}
+
+.inspector-hatchery-area-stat-icon {
+  display: grid;
+  width: 35px;
+  height: 35px;
+  flex: 0 0 35px;
+  place-items: center;
+  border-radius: 0.6rem;
+  background: #eef0ff;
+  color: #383be8;
+  font-size: 0.85rem;
+}
+
+.inspector-hatchery-area-stat-icon.approved {
+  background: #e8f7ef;
+  color: #29976d;
+}
+
+.inspector-hatchery-area-stat-icon.active {
+  background: #eaf3ff;
+  color: #286fbd;
+}
+
+.inspector-hatchery-area-stat-icon.area {
+  background: #f0edff;
+  color: #6f59bf;
+}
+
+.inspector-hatchery-area-stat .card-body > div {
+  min-width: 0;
+}
+
+.inspector-hatchery-area-stat small {
+  display: block;
+  color: #8290a4;
+  font-size: 0.62rem;
+}
+
+.inspector-hatchery-area-stat strong {
+  display: block;
+  overflow-wrap: anywhere;
+  color: #20395d;
+  font-size: 1.13rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.inspector-hatchery-area-stat strong small {
+  display: inline;
+  color: #8391a4;
+  font-size: 0.58rem;
+  font-weight: 650;
+}
+
+.inspector-hatchery-area-filter,
+.inspector-hatchery-area-register {
+  overflow: hidden;
+  margin-bottom: 0.85rem;
+  border: 1px solid #e2e9f2;
+  border-radius: 0.7rem;
+  background: #fff;
+  box-shadow: 0 3px 12px rgba(34, 57, 82, 0.045);
+}
+
+.inspector-hatchery-area-filter .card-body {
+  padding: 0.82rem 0.9rem;
+}
+
+.inspector-hatchery-area-filter-title {
+  display: flex;
+  align-items: center;
+  gap: 0.42rem;
+  margin-bottom: 0.62rem;
+  color: #383be8;
+  font-size: 0.7rem;
+}
+
+.inspector-hatchery-area-filter-title strong {
+  color: #304b62;
+  font-size: 0.72rem;
+}
+
+.inspector-hatchery-area-filter-title span {
+  margin-left: auto;
+  color: #8997a9;
+  font-size: 0.61rem;
+}
+
+.inspector-hatchery-area-filter .form-control,
+.inspector-hatchery-area-filter .form-select {
+  min-height: 35px;
+  border-color: #d8e1ed;
+  border-radius: 0.4rem;
+  color: #40566d;
+  font-size: 0.66rem;
+}
+
+.inspector-hatchery-area-filter .form-control:focus,
+.inspector-hatchery-area-filter .form-select:focus {
+  border-color: #898bfa;
+  box-shadow: 0 0 0 0.14rem rgba(56, 59, 232, 0.12);
+}
+
+.inspector-hatchery-area-filter-actions {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.inspector-hatchery-area-filter-actions .form-select {
+  min-width: 0;
+  flex: 1;
+}
+
+.inspector-hatchery-area-filter-actions .btn {
+  min-height: 35px;
+  padding: 0.3rem 0.55rem;
+  font-size: 0.65rem;
+}
+
+.inspector-hatchery-area-register {
+  margin-bottom: 0;
+}
+
+.inspector-hatchery-area-register-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  padding: 0.7rem 0.9rem;
+  border-bottom: 1px solid #e8edf4;
+  background: #fff;
+}
+
+.inspector-hatchery-area-register-heading h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.42rem;
+  margin: 0.12rem 0 0;
+  color: #304b62;
+  font-size: 0.86rem;
+  font-weight: 750;
+}
+
+.inspector-hatchery-area-register-heading .badge {
+  border: 1px solid #e0e3ff;
+  color: #555bd0 !important;
+  font-size: 0.57rem;
+  font-weight: 650;
+}
+
+.inspector-hatchery-area-block-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  color: #77879c;
+  font-size: 0.62rem;
+}
+
+.inspector-hatchery-area-block-count svg {
+  color: #555bd0;
+}
+
+.inspector-hatchery-area-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.inspector-hatchery-area-table {
+  min-width: 840px;
+  border-collapse: separate;
+  border-spacing: 0;
+  color: #40566d;
+  font-size: 0.68rem;
+  vertical-align: middle;
+}
+
+.inspector-hatchery-area-table thead th {
+  padding: 0.62rem 0.6rem;
+  border: 0;
+  border-bottom: 1px solid #dfe2ff;
+  background: #f1f2ff;
+  color: #48527f;
+  font-size: 0.62rem;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.inspector-hatchery-area-table tbody td {
+  padding: 0.65rem 0.6rem;
+  border-bottom: 1px solid #e9eef4;
+  color: #53677e;
+  font-size: 0.65rem;
+  white-space: nowrap;
+}
+
+.inspector-hatchery-area-table tbody tr:nth-child(even) td {
+  background: #fbfcff;
+}
+
+.inspector-hatchery-area-table tbody tr:hover td {
+  background: #f5f6ff;
+}
+
+.inspector-hatchery-area-table tbody td > strong,
+.inspector-hatchery-area-table tbody td > small {
+  display: block;
+}
+
+.inspector-hatchery-area-table tbody td > strong {
+  color: #304b70;
+  font-size: 0.67rem;
+}
+
+.inspector-hatchery-area-table tbody td > small {
+  margin-top: 0.12rem;
+  color: #8997a9;
+  font-size: 0.59rem;
+}
+
+.inspector-hatchery-area-name {
+  color: #383be8 !important;
+}
+
+.inspector-hatchery-area-type {
+  display: inline-block;
+  padding: 0.3rem 0.48rem;
+  border: 1px solid #dfe2ff;
+  border-radius: 0.35rem;
+  background: #f4f4ff;
+  color: #5057bc;
+  font-size: 0.61rem;
+  font-weight: 700;
+}
+
+.inspector-hatchery-area-activity,
+.inspector-hatchery-area-status {
+  padding: 0.3rem 0.47rem;
+  border: 1px solid transparent;
+  border-radius: 2rem;
+  font-size: 0.58rem;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.inspector-hatchery-area-activity.is-active,
+.inspector-hatchery-area-status.status-approved {
+  border-color: #cde7d8;
+  background: #eff9f2;
+  color: #ffffff;
+}
+
+.inspector-hatchery-area-activity.is-inactive,
+.inspector-hatchery-area-status.status-unapproved,
+.inspector-hatchery-area-status.status-rejected {
+  border-color: #f0d0d0;
+  background: #fff2f2;
+  color: #ffffff;
+}
+
+.inspector-hatchery-area-status.status-pending,
+.inspector-hatchery-area-status.status-unknown {
+  border-color: #f2e2b7;
+  background: #fff8e8;
+  color: #ffffff;
+}
+
+.inspector-hatchery-area-state {
+  padding: 2rem !important;
+  color: #8291a4 !important;
+  text-align: center;
+}
+
+.inspector-hatchery-area-state .spinner-border {
+  margin-right: 0.35rem;
+  color: #383be8;
+  vertical-align: -0.15em;
+}
+
+.inspector-hatchery-area-footnote {
+  margin-top: 0.55rem;
+  color: #909daf;
+  font-size: 0.59rem;
+  text-align: right;
+}
+
+@media (max-width: 767.98px) {
+  .inspector-hatchery-area-content {
+    padding: 0.75rem !important;
+  }
+
+  .inspector-hatchery-area-heading {
+    align-items: flex-start;
+    padding: 0.85rem;
+  }
+
+  .inspector-hatchery-area-heading h1 {
+    font-size: 0.98rem;
+  }
+
+  .inspector-hatchery-area-heading p {
+    max-width: 65vw;
+  }
+
+  .inspector-hatchery-area-refresh span {
+    display: none;
+  }
+
+  .inspector-hatchery-area-filter-title {
+    flex-wrap: wrap;
+  }
+
+  .inspector-hatchery-area-filter-title span {
+    width: 100%;
+    margin-left: 1.1rem;
+  }
+
+  .inspector-hatchery-area-register-heading {
+    align-items: flex-start;
+  }
+
+  .inspector-hatchery-area-block-count {
+    text-align: right;
+  }
+}

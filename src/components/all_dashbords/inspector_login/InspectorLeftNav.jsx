@@ -100,7 +100,7 @@ const InspectorLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onN
     submenu: [
       {
         label: "Add Area & Type",
-        path: "#",
+        path: "/InspectorHatcheryAreaType",
         icon: <FaPlusSquare />,
       },
       {
