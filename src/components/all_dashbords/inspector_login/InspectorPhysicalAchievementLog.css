@@ -1,0 +1,367 @@
+.inspector-physical-log-page {
+  min-height: 100vh;
+  background: #f3f6fc;
+}
+
+.inspector-physical-log-main {
+  min-width: 0;
+}
+
+.inspector-physical-log-content {
+  width: 100%;
+  max-width: none;
+  padding: 1rem 1.2rem 1.6rem !important;
+  background: #f7f8fc !important;
+  color: #344b61;
+  font-size: 0.8rem;
+}
+
+.inspector-physical-log-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.9rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid #e2e8f4;
+  border-top: 3px solid #383be8;
+  border-radius: 0.7rem;
+  background: #fff;
+  box-shadow: 0 3px 11px rgba(34, 57, 82, 0.04);
+}
+
+.inspector-physical-log-eyebrow {
+  display: block;
+  color: #383be8;
+  font-size: 0.59rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+}
+
+.inspector-physical-log-heading h1 {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0.12rem 0 0;
+  color: #20395d;
+  font-size: 1.14rem;
+  font-weight: 780;
+}
+
+.inspector-physical-log-heading h1 svg {
+  color: #383be8;
+  font-size: 0.94rem;
+}
+
+.inspector-physical-log-heading p {
+  margin: 0.25rem 0 0;
+  color: #8290a3;
+  font-size: 0.69rem;
+}
+
+.inspector-physical-log-refresh,
+.inspector-physical-log-filter-btn,
+.inspector-physical-log-clear-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 36px;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.inspector-physical-log-refresh {
+  border-color: #c9cbff;
+  color: #383be8;
+}
+
+.inspector-physical-log-refresh:hover {
+  border-color: #383be8;
+  background: #383be8;
+  color: #fff;
+}
+
+.inspector-physical-log-alert {
+  padding: 0.55rem 0.8rem;
+  font-size: 0.72rem;
+}
+
+.inspector-physical-log-filter,
+.inspector-physical-log-register {
+  overflow: hidden;
+  border: 1px solid #e2e9f2;
+  border-radius: 0.7rem;
+  background: #fff;
+  box-shadow: 0 3px 12px rgba(34, 57, 82, 0.045);
+}
+
+.inspector-physical-log-filter {
+  margin-bottom: 0.85rem;
+}
+
+.inspector-physical-log-filter .card-body {
+  padding: 0.85rem 0.95rem;
+}
+
+.inspector-physical-log-filter .form-label {
+  margin-bottom: 0.28rem;
+  color: #4c6178;
+  font-size: 0.67rem;
+  font-weight: 700;
+}
+
+.inspector-physical-log-filter .form-control,
+.inspector-physical-log-filter .form-select,
+.inspector-physical-log-toolbar .form-control {
+  min-height: 36px;
+  border-color: #d8e1ed;
+  border-radius: 0.4rem;
+  color: #40566d;
+  font-size: 0.68rem;
+}
+
+.inspector-physical-log-filter .form-control:focus,
+.inspector-physical-log-filter .form-select:focus,
+.inspector-physical-log-toolbar .form-control:focus {
+  border-color: #898bfa;
+  box-shadow: 0 0 0 0.14rem rgba(56, 59, 232, 0.12);
+}
+
+.inspector-physical-log-filter-btn {
+  width: 100%;
+  border-color: #383be8;
+  background: #383be8;
+  color: #fff;
+}
+
+.inspector-physical-log-filter-btn:hover {
+  border-color: #2d30c9;
+  background: #2d30c9;
+  color: #fff;
+}
+
+.inspector-physical-log-clear-btn {
+  width: 100%;
+  border-color: #d8e0eb;
+  color: #63748a;
+}
+
+.inspector-physical-log-summary {
+  margin-bottom: 0.85rem;
+}
+
+.inspector-physical-log-stat {
+  height: 100%;
+  border: 1px solid #e4eaf4;
+  border-radius: 0.62rem;
+  background: #fff;
+  box-shadow: 0 2px 9px rgba(28, 58, 105, 0.035);
+}
+
+.inspector-physical-log-stat .card-body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+  padding: 0.62rem 0.8rem;
+}
+
+.inspector-physical-log-stat small {
+  color: #8290a4;
+  font-size: 0.62rem;
+}
+
+.inspector-physical-log-stat strong {
+  color: #383be8;
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.inspector-physical-log-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  padding: 0.72rem 0.9rem;
+  border-bottom: 1px solid #e8edf4;
+  background: #fff;
+}
+
+.inspector-physical-log-toolbar h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.42rem;
+  margin: 0.12rem 0 0;
+  color: #304b62;
+  font-size: 0.85rem;
+  font-weight: 750;
+}
+
+.inspector-physical-log-toolbar .badge {
+  border: 1px solid #e0e3ff;
+  color: #555bd0 !important;
+  font-size: 0.57rem;
+  font-weight: 650;
+}
+
+.inspector-physical-log-toolbar .form-control {
+  width: min(250px, 34vw);
+}
+
+.inspector-physical-log-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.inspector-physical-log-table {
+  min-width: 980px;
+  border-collapse: separate;
+  border-spacing: 0;
+  color: #40566d;
+  font-size: 0.66rem;
+  vertical-align: middle;
+}
+
+.inspector-physical-log-table thead th {
+  padding: 0.62rem 0.55rem;
+  border: 0;
+  border-bottom: 1px solid #dfe2ff;
+  background: #f1f2ff;
+  color: #48527f;
+  font-size: 0.61rem;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.inspector-physical-log-table thead th svg {
+  margin-right: 0.2rem;
+  color: #555bd0;
+}
+
+.inspector-physical-log-table tbody td {
+  max-width: 250px;
+  padding: 0.62rem 0.55rem;
+  border-bottom: 1px solid #e9eef4;
+  color: #53677e;
+  font-size: 0.64rem;
+}
+
+.inspector-physical-log-table tbody tr:nth-child(even) td {
+  background: #fbfcff;
+}
+
+.inspector-physical-log-table tbody tr:hover td {
+  background: #f5f6ff;
+}
+
+.inspector-physical-log-table tbody td > strong,
+.inspector-physical-log-table tbody td > small {
+  display: block;
+}
+
+.inspector-physical-log-table tbody td > strong {
+  color: #304b70;
+  font-size: 0.65rem;
+}
+
+.inspector-physical-log-table tbody td > small {
+  overflow: hidden;
+  margin-top: 0.12rem;
+  color: #8997a9;
+  font-size: 0.58rem;
+  text-overflow: ellipsis;
+}
+
+.inspector-physical-log-table tbody td .inspector-physical-log-component {
+  max-width: 235px;
+  white-space: normal;
+}
+
+.inspector-physical-log-achieved {
+  color: #383be8 !important;
+  font-weight: 750;
+}
+
+.inspector-physical-log-remark {
+  min-width: 100px;
+  color: #748398 !important;
+}
+
+.inspector-physical-log-status {
+  padding: 0.3rem 0.46rem;
+  border: 1px solid #e0e3ff;
+  border-radius: 2rem;
+  background: #f1f2ff;
+  color: #545bd0;
+  font-size: 0.57rem;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.inspector-physical-log-status.status-allotment {
+  border-color: #d6e4fa;
+  background: #edf5ff;
+  color: #286fbd;
+}
+
+.inspector-physical-log-state {
+  padding: 1.8rem !important;
+  color: #8291a4 !important;
+  text-align: center;
+}
+
+.inspector-physical-log-state .spinner-border {
+  margin-right: 0.35rem;
+  color: #383be8;
+  vertical-align: -0.15em;
+}
+
+.inspector-physical-log-footnote {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.55rem;
+  color: #909daf;
+  font-size: 0.59rem;
+}
+
+.inspector-physical-log-footnote svg {
+  color: #555bd0;
+}
+
+@media (max-width: 767.98px) {
+  .inspector-physical-log-content {
+    padding: 0.75rem !important;
+  }
+
+  .inspector-physical-log-heading {
+    align-items: flex-start;
+    padding: 0.85rem;
+  }
+
+  .inspector-physical-log-heading h1 {
+    font-size: 0.98rem;
+  }
+
+  .inspector-physical-log-heading p {
+    max-width: 65vw;
+  }
+
+  .inspector-physical-log-refresh span {
+    display: none;
+  }
+
+  .inspector-physical-log-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .inspector-physical-log-toolbar .form-control {
+    width: 100%;
+  }
+
+  .inspector-physical-log-footnote {
+    align-items: flex-start;
+  }
+}

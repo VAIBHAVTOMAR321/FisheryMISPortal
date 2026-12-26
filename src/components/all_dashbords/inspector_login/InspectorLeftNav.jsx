@@ -161,18 +161,26 @@ const InspectorLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onN
       },
       {
         label: "Physical Log",
-        path: "#",
-        icon: <FaPlusSquare />,
+        path: "/InspectorPhysicalAchievementLog",
+        icon: <FaBullseye />,
       },
        {
         label: "Financial Log",
-        path: "#",
-        icon: <FaPlusSquare />,
+        path: "/InspectorFinancialExpenditureLog",
+        icon: <FaCoins />,
       },
     ],
   },
       
      ];
+
+  const isSubmenuActive = (item) =>
+    item.submenu?.some((subItem) => isPathActive(subItem.path)) || false;
+  const activeSubmenuIndex = menuItems.findIndex(isSubmenuActive);
+
+  useEffect(() => {
+    if (activeSubmenuIndex >= 0) setOpenSubmenu(activeSubmenuIndex);
+  }, [activeSubmenuIndex, location.pathname]);
      
 
   //  Auto-close sidebar when switching to mobile or tablet
@@ -207,7 +215,7 @@ const InspectorLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onN
       {/* If submenu exists */}
       {item.submenu ? (
         <Nav.Link
-          className={`nav-item ${item.active ? "active" : ""}`}
+          className={`nav-item ${item.active || isSubmenuActive(item) ? "active" : ""}`}
           onClick={() => toggleSubmenu(index)}
         >
           <span className="nav-icon">{item.icon}</span>
@@ -235,8 +243,8 @@ const InspectorLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onN
                  <Link
                    key={subIndex}
                    to={subItem.path}
-                   className="submenu-item-user nav-link"
-                   onClick={(e) => handleItemClick(e, subItem.path, false)}
+                   className={`submenu-item-user nav-link ${isPathActive(subItem.path) ? "active" : ""}`}
+                   onClick={(e) => handleItemClick(e, subItem.path, isPathActive(subItem.path))}
                  >
                    <span className="submenu-icon">{subItem.icon}</span>
                    <span className="nav-text br-text-sub">{subItem.label}</span>
@@ -288,7 +296,7 @@ const InspectorLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onN
         <div key={index}>
           {item.submenu ? (
             <Nav.Link
-              className={`nav-item ${item.active ? "active" : ""}`}
+              className={`nav-item ${item.active || isSubmenuActive(item) ? "active" : ""}`}
               onClick={() => toggleSubmenu(index)}
             >
               <span className="nav-icon">{item.icon}</span>
@@ -315,8 +323,8 @@ const InspectorLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onN
                    <Link
                      key={subIndex}
                      to={subItem.path}
-                     className="submenu-item nav-link"
-                     onClick={(e) => handleItemClick(e, subItem.path, false)}
+                     className={`submenu-item nav-link ${isPathActive(subItem.path) ? "active" : ""}`}
+                     onClick={(e) => handleItemClick(e, subItem.path, isPathActive(subItem.path))}
                    >
                      <span className="nav-text">{subItem.label}</span>
                    </Link>
