@@ -52,10 +52,11 @@ import BlockBudgetTarget from "./components/all_dashbords/inspector_login/BlockB
 import BudgetTargetStats from "./components/all_dashbords/inspector_login/BlockBudgetTarget/BudgetTargetStats";
 import InspectorInspection from "./components/all_dashbords/inspector_login/InspectorInspection/InspectorInspection";
 import FarmerInspection from "./components/all_dashbords/farmer_login/FarmerInspection/FarmerInspection";
+import InspectorFishStock from "./components/all_dashbords/inspector_login/InspectorFishStock/InspectorFishStock";
 // A wrapper component to conditionally render the NavBar
 const AppContent = () => {
   const location = useLocation();
-  const isDisRoute = ["/DisDashboard","/AddFarmer","/FarmerInspection","/BudgetTargetStats","/InspectorInspection","/MyFarmers","/BlockBudgetTarget","/FarmerAddFish","/ADFeedRequest","/ADSeedRequest","/FarmerFeedRequest","/FarmerSeedRequest", "/InspectorDashBoard", "/FinanceDashBoard", "/MySchemes", "/HatcheryAdd", "/HistoryFinancialold", "/BudgetScheme", "/DistrictBudget", "/ADDashBoard", "/ComponentBudgetPhy", "/HatcheryList", "/InspectorList", "/BlockwiseList", "/HistoryPhysicalold", "/DistrictSectorBudget", "/BudgetReportFinancial", "/BudgetReportPhysical", "/BudgetDistrictExpenditure", "/BudgetBlockAllotment", "/StatsEntryHistory","/AnglingBeats","/FishStock","/OurHatcheries","/FarmerDashBoard"].some((route) =>
+  const isDisRoute = ["/DisDashboard","/AddFarmer","/FarmerInspection","/InspectorFishStock","/BudgetTargetStats","/InspectorInspection","/MyFarmers","/BlockBudgetTarget","/FarmerAddFish","/ADFeedRequest","/ADSeedRequest","/FarmerFeedRequest","/FarmerSeedRequest", "/InspectorDashBoard", "/FinanceDashBoard", "/MySchemes", "/HatcheryAdd", "/HistoryFinancialold", "/BudgetScheme", "/DistrictBudget", "/ADDashBoard", "/ComponentBudgetPhy", "/HatcheryList", "/InspectorList", "/BlockwiseList", "/HistoryPhysicalold", "/DistrictSectorBudget", "/BudgetReportFinancial", "/BudgetReportPhysical", "/BudgetDistrictExpenditure", "/BudgetBlockAllotment", "/StatsEntryHistory","/AnglingBeats","/FishStock","/OurHatcheries","/FarmerDashBoard"].some((route) =>
     location.pathname.startsWith(route)
   );
 
@@ -108,6 +109,7 @@ const AppContent = () => {
           <Route path="/BudgetTargetStats" element={<BudgetTargetStats />} />
           <Route path="/InspectorInspection" element={<InspectorInspection />} />
           <Route path="/FarmerInspection" element={<FarmerInspection />} />
+          <Route path="/InspectorFishStock" element={<InspectorFishStock />} />
           
          
           

@@ -83,32 +83,11 @@ const InspectorLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onN
         active: true,
       },
        {
-    icon: <FaChartLine />,
-    label: " Our Stats",
-    submenu: [
-      {
-        label: "Block Stats",
-        path: "#",
-        icon: <FaPlusSquare />,
+        icon: <FaTachometerAlt />,
+        label: "Our Fish Stock",
+        path: "/InspectorFishStock",
+        active: true,
       },
-
-      {
-        label: "Angling Beats",
-        path: "#",
-        icon: <FaPlusSquare />,
-      },
-       {
-        label: "Seed Production",
-        path: "#",
-        icon: <FaPlusSquare />,
-      },
-      {
-        label: "Fish Stock",
-        path: "#",
-        icon: <FaPlusSquare />,
-      },
-    ],
-  },
    {
         icon: <FaFish />,
         label: "Fish Production",
