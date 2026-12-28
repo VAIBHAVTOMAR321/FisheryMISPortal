@@ -80,7 +80,129 @@ const SecretaryLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onN
         active: true,
       },
       
+       {
+         icon: <FaUsers />,
+         label: "Administrative",
+         submenu: [
+           {
+             label: "Our Director",
+             path: "/OurDirector",
+             icon: <FaPlusSquare />,
+           },
+           {
+             label: "Our Deputy Director",
+             path: "/DistrictBudget",
+             icon: <FaPlusSquare />,
+           },
+           {
+             label: "Our AD",
+             path: "/ComponentBudgetPhy",
+             icon: <FaPlusSquare />,
+           },
+         ],
+       },
+         {
+         icon: <FaUsers />,
+         label: "Our Inspector",
+         submenu: [
+           {
+             label: "Inspector List",
+             path: "/OurDirector",
+             icon: <FaPlusSquare />,
+           },
+           {
+             label: "Block-wise List",
+             path: "/DistrictBudget",
+             icon: <FaPlusSquare />,
+           },
+            
+         ],
+       },
+        {
+         icon: <FaUsers />,
+         label: "Schemes/Components ",
+         submenu: [
+           {
+             label: "Central Sector Scheme",
+             path: "/OurDirector",
+             icon: <FaPlusSquare />,
+           },
+           {
+             label: "District Sector Scheme",
+             path: "/DistrictBudget",
+             icon: <FaPlusSquare />,
+           },
+            
+         ],
+       },
+
+        {
+         icon: <FaUsers />,
+         label: "Our Reports ",
+         submenu: [
+           {
+             label: "Financial Report",
+             path: "/OurDirector",
+             icon: <FaPlusSquare />,
+           },
+           {
+             label: "Physical Report",
+             path: "/DistrictBudget",
+             icon: <FaPlusSquare />,
+           },
+            {
+             label: "District progress Report",
+             path: "/DistrictBudget",
+             icon: <FaPlusSquare />,
+           },
+            {
+             label: "Fish Production",
+             path: "/DistrictBudget",
+             icon: <FaPlusSquare />,
+           },
+            {
+             label: "Hatchery Report",
+             path: "/DistrictBudget",
+             icon: <FaPlusSquare />,
+           },
+             {
+             label: "Angling Beat",
+             path: "/DistrictBudget",
+             icon: <FaPlusSquare />,
+           },
+            {
+             label: "Seed Distribution",
+             path: "/DistrictBudget",
+             icon: <FaPlusSquare />,
+           },
+            
+         ],
+       },
       
+       {
+        icon: <FaTachometerAlt />,
+        label: "Fish Stock",
+        path: "/AdminDashBoard",
+        active: true,
+      },
+         {
+        icon: <FaTachometerAlt />,
+        label: "Seed Request",
+        path: "/AdminDashBoard",
+        active: true,
+      },
+        {
+        icon: <FaTachometerAlt />,
+        label: "Feed Request",
+        path: "/AdminDashBoard",
+        active: true,
+      },
+        {
+        icon: <FaTachometerAlt />,
+        label: "Feedback",
+        path: "/AdminDashBoard",
+        active: true,
+      },
       
      ];
 

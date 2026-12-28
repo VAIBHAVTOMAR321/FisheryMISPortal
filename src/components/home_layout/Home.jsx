@@ -390,7 +390,7 @@ if (form.role === 'Secretary') {
 }if (form.role === "Director") {
   navigate("/DirectorDashBoard");
 } else if (form.role === "Secretary") {
-  navigate("/SecretoryDashBoard");
+  navigate("/SecretaryDashBoard");
 } else if (form.role === "Deputy Director") {
   navigate("/DDdashBoard");
 } else if (form.role === "Finance") {
