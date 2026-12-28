@@ -1,16 +1,24 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { Alert, Button, Card, Col, Container, Form, Modal, Row, Spinner, Table } from "react-bootstrap";
-import { FaEdit, FaFish, FaRedoAlt, FaSave, FaTimes } from "react-icons/fa";
+import { FaEdit, FaFish, FaPlus, FaRedoAlt, FaSave, FaTimes, FaTrashAlt } from "react-icons/fa";
 import ADLeftNav from "../ADLeftNav";
 import AdHeader from "../AdHeader";
 import { useAuth } from "../../../../context/AuthContext";
 import { apiUrl } from "../../../../api";
 import "./OurHatcheries.css";
 
-const HATCHERY_API = apiUrl("district/hatchery/");
-const EMPTY_FORM = {
-  district: "", block: "", hatchery_name: "", area_in_hect: "",
-  hatc_is_active: true, status: "pending", hatchery_type: "Government"
+const HATCHERY_LIST_API = apiUrl("district/hatchery/");
+const HATCHERY_WRITE_API = apiUrl("hatchery/");
+const DISTRICT_SUMMARY_API = apiUrl("district-dashboard-summary/");
+const EMPTY_FORM = { district: "", hatchery_name: "" };
+
+const getDistrictName = (user) => {
+  const district = user?.district ?? user?.district_name ?? user?.username;
+  if (typeof district === "string") return district.trim();
+  if (district && typeof district === "object") {
+    return String(district.district || district.name || "").trim();
+  }
+  return "";
 };
 
 const getErrorMessage = (data, fallback) =>
@@ -20,6 +28,7 @@ const unwrapHatcheries = (payload) => {
   if (Array.isArray(payload)) return payload;
   if (Array.isArray(payload?.data)) return payload.data;
   if (Array.isArray(payload?.results)) return payload.results;
+  if (Array.isArray(payload?.districts)) return payload.districts;
   if (payload?.data && typeof payload.data === "object") return [payload.data];
   if (payload && typeof payload === "object" && payload.id) return [payload];
   return [];
@@ -27,19 +36,25 @@ const unwrapHatcheries = (payload) => {
 
 const OurHatcheries = () => {
   const { user, authenticatedFetch, loading: authLoading } = useAuth();
+  const userDistrict = getDistrictName(user);
+  const [loggedInDistrict, setLoggedInDistrict] = useState(userDistrict);
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [isMobile, setIsMobile] = useState(false);
   const [isTablet, setIsTablet] = useState(false);
   const [hatcheries, setHatcheries] = useState([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
+  const [districtLoading, setDistrictLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [deleting, setDeleting] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
   const [activeFilter, setActiveFilter] = useState("all");
   const [editingHatchery, setEditingHatchery] = useState(null);
+  const [hatcheryModalOpen, setHatcheryModalOpen] = useState(false);
+  const [deleteTarget, setDeleteTarget] = useState(null);
   const [form, setForm] = useState(EMPTY_FORM);
   const [fieldErrors, setFieldErrors] = useState({});
 
@@ -77,15 +92,38 @@ const OurHatcheries = () => {
     return data;
   }, [authenticatedFetch]);
 
+  const fetchLoggedInDistrict = useCallback(async () => {
+    setDistrictLoading(true);
+    try {
+      const result = await apiRequest(DISTRICT_SUMMARY_API);
+      const districtFromSummary = getDistrictName({
+        district: result?.data?.district ?? result?.district,
+        district_name: result?.data?.district_name ?? result?.district_name,
+      });
+      const district = districtFromSummary || userDistrict;
+      if (!district) throw new Error("The logged-in district could not be determined.");
+      setLoggedInDistrict(district);
+    } catch (err) {
+      if (userDistrict) {
+        setLoggedInDistrict(userDistrict);
+      } else {
+        setLoggedInDistrict("");
+        setError(err.message || "Unable to load the logged-in district.");
+      }
+    } finally {
+      setDistrictLoading(false);
+    }
+  }, [apiRequest, userDistrict]);
+
   const fetchHatcheries = useCallback(async (refresh = false) => {
-    refresh ? setRefreshing(true) : setLoading(true);
+    if (refresh) setRefreshing(true);
+    else setLoading(true);
     setError("");
     try {
-      const separator = HATCHERY_API.includes("?") ? "&" : "?";
-      const payload = await apiRequest(`${HATCHERY_API}${separator}_refresh=${Date.now()}`);
-      setHatcheries(unwrapHatcheries(payload));
+      const separator = HATCHERY_LIST_API.includes("?") ? "&" : "?";
+      const hatcheryResult = await apiRequest(`${HATCHERY_LIST_API}${separator}_refresh=${Date.now()}`);
+      setHatcheries(unwrapHatcheries(hatcheryResult));
     } catch (err) {
-      setHatcheries([]);
       setError(err.message || "Unable to fetch hatchery details.");
     } finally {
       setLoading(false);
@@ -94,38 +132,29 @@ const OurHatcheries = () => {
   }, [apiRequest]);
 
   useEffect(() => {
-    if (!authLoading) fetchHatcheries();
-  }, [authLoading, user?.id, fetchHatcheries]);
+    if (!authLoading) {
+      fetchHatcheries();
+      fetchLoggedInDistrict();
+    }
+  }, [authLoading, user?.id, fetchHatcheries, fetchLoggedInDistrict]);
 
   const validate = (values = form) => {
     const errors = {};
     if (!values.district.trim()) errors.district = "District is required.";
-    if (!values.block.trim()) errors.block = "Block is required.";
     if (!values.hatchery_name.trim()) errors.hatchery_name = "Hatchery name is required.";
     else if (values.hatchery_name.trim().length < 3 || values.hatchery_name.trim().length > 150) {
       errors.hatchery_name = "Hatchery name must be between 3 and 150 characters.";
     }
-    if (values.area_in_hect === "" || values.area_in_hect === null) {
-      errors.area_in_hect = "Area is required.";
-    } else if (!Number.isFinite(Number(values.area_in_hect)) || Number(values.area_in_hect) <= 0 || Number(values.area_in_hect) > 100000) {
-      errors.area_in_hect = "Enter a valid area greater than 0 and not more than 100000 hectares.";
-    }
-    if (!values.hatchery_type.trim()) errors.hatchery_type = "Please select hatchery type.";
-    if (!["pending", "approved", "unapproved"].includes(values.status)) errors.status = "Select a valid approval status.";
     return errors;
   };
 
   const openEdit = (item) => {
     setEditingHatchery(item);
     setForm({
-      district: item.district || "",
-      block: item.block || "",
-      hatchery_name: item.hatchery_name || "",
-      area_in_hect: item.area_in_hect ?? "",
-      hatc_is_active: Boolean(item.hatc_is_active),
-      status: item.status || "pending",
-      hatchery_type: item.hatchery_type || "Government"
+      district: loggedInDistrict || item.district || "",
+      hatchery_name: item.hatchery_name || ""
     });
+    setHatcheryModalOpen(true);
     setFieldErrors({});
     setError("");
     setSuccess("");
@@ -133,9 +162,19 @@ const OurHatcheries = () => {
 
   const closeEdit = () => {
     if (saving) return;
+    setHatcheryModalOpen(false);
     setEditingHatchery(null);
     setForm(EMPTY_FORM);
     setFieldErrors({});
+  };
+
+  const openCreate = () => {
+    setEditingHatchery(null);
+    setForm({ ...EMPTY_FORM, district: loggedInDistrict });
+    setFieldErrors({});
+    setError("");
+    setSuccess("");
+    setHatcheryModalOpen(true);
   };
 
   const changeField = (field, value) => {
@@ -148,36 +187,63 @@ const OurHatcheries = () => {
     const errors = validate();
     setFieldErrors(errors);
     if (Object.keys(errors).length) return;
-    if (!editingHatchery?.id) {
+    if (!loggedInDistrict || districtLoading) {
+      setError("The logged-in district is still loading or unavailable.");
+      return;
+    }
+    if (editingHatchery && !editingHatchery.id) {
       setError("Hatchery ID is missing. This record cannot be updated.");
       return;
     }
-
     const payload = {
-      id: editingHatchery.id,
-      district: form.district.trim(),
-      block: form.block.trim(),
+      district: (editingHatchery ? form.district : loggedInDistrict).trim(),
       hatchery_name: form.hatchery_name.trim(),
-      area_in_hect: String(form.area_in_hect),
-      hatc_is_active: Boolean(form.hatc_is_active),
-      status: form.status,
-      hatchery_type: form.hatchery_type
     };
 
     setSaving(true);
     setError("");
     setSuccess("");
     try {
-      await apiRequest(HATCHERY_API, { method: "PUT", body: JSON.stringify(payload) });
-      setSuccess("Hatchery details updated successfully.");
-      setEditingHatchery(null);
-      setForm(EMPTY_FORM);
-      setFieldErrors({});
+      if (editingHatchery) {
+        await apiRequest(HATCHERY_LIST_API, {
+          method: "PUT",
+          body: JSON.stringify({ id: editingHatchery.id, ...payload }),
+        });
+        setSuccess("Hatchery details updated successfully.");
+      } else {
+        await apiRequest(HATCHERY_WRITE_API, {
+          method: "POST",
+          body: JSON.stringify(payload),
+        });
+        setSuccess("New hatchery added successfully.");
+      }
+      closeEdit();
       await fetchHatcheries(true);
     } catch (err) {
-      setError(err.message || "Unable to update hatchery details.");
+      setError(err.message || "Unable to save hatchery details.");
     } finally {
       setSaving(false);
+    }
+  };
+
+  const removeHatchery = async () => {
+    if (!deleteTarget?.id) return;
+    setDeleting(true);
+    setError("");
+    setSuccess("");
+    try {
+      await apiRequest(HATCHERY_WRITE_API, {
+        method: "DELETE",
+        body: JSON.stringify({ hatchery_ids: [deleteTarget.id] }),
+      });
+      setDeleteTarget(null);
+      if (String(editingHatchery?.id) === String(deleteTarget.id)) closeEdit();
+      setSuccess("Hatchery deleted successfully.");
+      await fetchHatcheries(true);
+    } catch (err) {
+      setError(err.message || "Unable to delete hatchery.");
+    } finally {
+      setDeleting(false);
     }
   };
 
@@ -211,10 +277,15 @@ const OurHatcheries = () => {
               <h1><FaFish /> Our Hatcheries</h1>
               <p>View hatchery information and maintain existing hatchery records.</p>
             </div>
-            <Button variant="outline-primary" size="sm" className="hatchery-refresh-btn"
-              onClick={() => fetchHatcheries(true)} disabled={loading || refreshing || authLoading}>
-              {refreshing ? <Spinner size="sm" animation="border" /> : <FaRedoAlt />} Refresh
-            </Button>
+            <div className="hatchery-heading-actions">
+              <Button variant="primary" size="sm" className="hatchery-add-btn" onClick={openCreate} disabled={districtLoading || !loggedInDistrict || authLoading}>
+                <FaPlus /> Add Hatchery
+              </Button>
+              <Button variant="outline-primary" size="sm" className="hatchery-refresh-btn"
+                onClick={() => fetchHatcheries(true)} disabled={loading || refreshing || authLoading}>
+                {refreshing ? <Spinner size="sm" animation="border" /> : <FaRedoAlt />} Refresh
+              </Button>
+            </div>
           </div>
 
           {error && <Alert variant="danger" dismissible className="hatchery-alert" onClose={() => setError("")}>{error}</Alert>}
@@ -258,7 +329,12 @@ const OurHatcheries = () => {
                       <td>{Number(item.area_in_hect || 0).toFixed(2)}</td>
                       <td><span className={`hatchery-status-badge ${statusClass}`}>{item.status || "Pending"}</span></td>
                       <td><span className={`hatchery-active-badge ${active ? "active" : "inactive"}`}>{active ? "Active" : "Inactive"}</span></td>
-                      <td className="hatchery-action-cell"><Button size="sm" variant="outline-primary" className="hatchery-edit-btn" onClick={() => openEdit(item)}><FaEdit /> Edit</Button></td>
+                      <td className="hatchery-action-cell">
+                        <div className="hatchery-row-actions">
+                          <Button size="sm" variant="outline-primary" className="hatchery-edit-btn" onClick={() => openEdit(item)} aria-label={`Edit ${item.hatchery_name}`}><FaEdit /></Button>
+                          <Button size="sm" variant="outline-danger" className="hatchery-delete-row-btn" onClick={() => setDeleteTarget(item)} aria-label={`Delete ${item.hatchery_name}`}><FaTrashAlt /></Button>
+                        </div>
+                      </td>
                     </tr>;
                   })}
                 </tbody>
@@ -272,25 +348,28 @@ const OurHatcheries = () => {
         </Container>
       </div>
 
-      <Modal show={!!editingHatchery} onHide={closeEdit} centered size="lg" className="hatchery-edit-modal">
-        <Modal.Header closeButton><div><span className="hatchery-section-label">UPDATE RECORD</span><Modal.Title>Edit Hatchery Details</Modal.Title></div></Modal.Header>
+      <Modal show={hatcheryModalOpen} onHide={closeEdit} centered size="md" className="hatchery-edit-modal">
+        <Modal.Header closeButton><div><span className="hatchery-section-label">{editingHatchery ? "UPDATE RECORD" : "NEW RECORD"}</span><Modal.Title>{editingHatchery ? "Edit Hatchery Details" : "Add New Hatchery"}</Modal.Title></div></Modal.Header>
         <Form onSubmit={saveHatchery} noValidate>
           <Modal.Body>
             <Row className="g-3">
-              <Col md={6}><Form.Group><Form.Label>Hatchery Name <b>*</b></Form.Label><Form.Control value={form.hatchery_name} onChange={e => changeField("hatchery_name", e.target.value)} isInvalid={!!fieldErrors.hatchery_name} maxLength={150} /><Form.Control.Feedback type="invalid">{fieldErrors.hatchery_name}</Form.Control.Feedback></Form.Group></Col>
-              <Col md={6}><Form.Group><Form.Label>Hatchery Type <b>*</b></Form.Label><Form.Select value={form.hatchery_type} onChange={e => changeField("hatchery_type", e.target.value)} isInvalid={!!fieldErrors.hatchery_type}><option value="">Select type</option><option value="Government">Government</option><option value="Private">Private</option><option value="Cooperative">Cooperative</option></Form.Select><Form.Control.Feedback type="invalid">{fieldErrors.hatchery_type}</Form.Control.Feedback></Form.Group></Col>
-              <Col md={6}><Form.Group><Form.Label>District <b>*</b></Form.Label><Form.Control value={form.district} onChange={e => changeField("district", e.target.value)} isInvalid={!!fieldErrors.district} maxLength={100} /><Form.Control.Feedback type="invalid">{fieldErrors.district}</Form.Control.Feedback></Form.Group></Col>
-              <Col md={6}><Form.Group><Form.Label>Block <b>*</b></Form.Label><Form.Control value={form.block} onChange={e => changeField("block", e.target.value)} isInvalid={!!fieldErrors.block} maxLength={100} /><Form.Control.Feedback type="invalid">{fieldErrors.block}</Form.Control.Feedback></Form.Group></Col>
-              <Col md={6}><Form.Group><Form.Label>Area (Hectare) <b>*</b></Form.Label><Form.Control type="number" min="0.01" max="100000" step="0.01" value={form.area_in_hect} onChange={e => changeField("area_in_hect", e.target.value)} isInvalid={!!fieldErrors.area_in_hect} /><Form.Control.Feedback type="invalid">{fieldErrors.area_in_hect}</Form.Control.Feedback></Form.Group></Col>
-              <Col md={3}><Form.Group><Form.Label>Approval Status</Form.Label><Form.Select value={form.status} onChange={e => changeField("status", e.target.value)} isInvalid={!!fieldErrors.status}><option value="pending">Pending</option><option value="approved">Approved</option><option value="unapproved">Unapproved</option></Form.Select><Form.Control.Feedback type="invalid">{fieldErrors.status}</Form.Control.Feedback></Form.Group></Col>
-              <Col md={3}><Form.Group><Form.Label>Activity Status</Form.Label><Form.Select value={form.hatc_is_active ? "true" : "false"} onChange={e => changeField("hatc_is_active", e.target.value === "true")}><option value="true">Active</option><option value="false">Inactive</option></Form.Select></Form.Group></Col>
+              <Col md={6}><Form.Group><Form.Label>Hatchery Name <b>*</b></Form.Label><Form.Control value={form.hatchery_name} onChange={e => changeField("hatchery_name", e.target.value)} isInvalid={!!fieldErrors.hatchery_name} maxLength={200} required placeholder="Enter hatchery name" /><Form.Control.Feedback type="invalid">{fieldErrors.hatchery_name}</Form.Control.Feedback></Form.Group></Col>
+              <Col md={6}><Form.Group><Form.Label>District <b>*</b></Form.Label><Form.Control value={districtLoading ? "Loading district..." : form.district || loggedInDistrict} isInvalid={!districtLoading && !loggedInDistrict} disabled readOnly required /><Form.Control.Feedback type="invalid">The logged-in district is unavailable.</Form.Control.Feedback></Form.Group></Col>
             </Row>
           </Modal.Body>
           <Modal.Footer>
             <Button variant="outline-secondary" className="hatchery-cancel-btn" onClick={closeEdit} disabled={saving}><FaTimes /> Cancel</Button>
-            <Button type="submit" className="hatchery-save-btn" disabled={saving}>{saving ? <Spinner size="sm" animation="border" /> : <FaSave />} Save Changes</Button>
+            <Button type="submit" className="hatchery-save-btn" disabled={saving}>{saving ? <Spinner size="sm" animation="border" /> : editingHatchery ? <FaSave /> : <FaPlus />} {editingHatchery ? "Save Changes" : "Add Hatchery"}</Button>
           </Modal.Footer>
         </Form>
+      </Modal>
+      <Modal show={!!deleteTarget} onHide={() => !deleting && setDeleteTarget(null)} centered size="sm" className="hatchery-edit-modal">
+        <Modal.Header closeButton><Modal.Title>Delete Hatchery</Modal.Title></Modal.Header>
+        <Modal.Body>Delete <strong>{deleteTarget?.hatchery_name}</strong>? This action cannot be undone.</Modal.Body>
+        <Modal.Footer>
+          <Button variant="outline-secondary" onClick={() => setDeleteTarget(null)} disabled={deleting}>Cancel</Button>
+          <Button variant="danger" onClick={removeHatchery} disabled={deleting}>{deleting ? <Spinner size="sm" animation="border" /> : <FaTrashAlt />} Delete</Button>
+        </Modal.Footer>
       </Modal>
     </div>
   );

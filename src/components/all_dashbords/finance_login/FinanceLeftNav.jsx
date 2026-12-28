@@ -111,28 +111,28 @@ const FinanceLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNav
       },
     ],
   },
-  {
-    icon: <FaUsers />,
-    label: "Farmer Details",
-    submenu: [
-      {
-        label: "Farmer Enteries",
-        path: "/AddFarmer",
-        icon: <FaPlusSquare />,
-      },
-    ],
-  },
-   {
-    icon: <FaUsers />,
-    label: "Hatchery Details",
-    submenu: [
-      {
-        label: "Add New Hatchery",
-        path: "/HatcheryAdd",
-        icon: <FaPlusSquare />,
-      },
-    ],
-  },
+  // {
+  //   icon: <FaUsers />,
+  //   label: "Farmer Details",
+  //   submenu: [
+  //     {
+  //       label: "Farmer Enteries",
+  //       path: "/AddFarmer",
+  //       icon: <FaPlusSquare />,
+  //     },
+  //   ],
+  // },
+  //  {
+  //   icon: <FaUsers />,
+  //   label: "Hatchery Details",
+  //   submenu: [
+  //     {
+  //       label: "Add New Hatchery",
+  //       path: "/HatcheryAdd",
+  //       icon: <FaPlusSquare />,
+  //     },
+  //   ],
+  // },
    {
     icon: <FaUsers />,
     label: "Budget History old",

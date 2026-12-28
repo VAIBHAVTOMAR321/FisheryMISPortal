@@ -89,6 +89,29 @@
   cursor: not-allowed;
   box-shadow: none;
 }
+.hatchery-heading-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex: none;
+}
+.hatchery-add-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 28px;
+  padding: 0.3rem 0.65rem;
+  border-color: #176b9f;
+  background: #176b9f;
+  font-size: 0.68rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.hatchery-add-btn:hover:not(:disabled) {
+  border-color: #12557f;
+  background: #12557f;
+}
 .hatchery-refresh-btn svg,
 .hatchery-edit-btn svg,
 .hatchery-cancel-btn svg,
@@ -337,8 +360,21 @@
   font-weight: 650;
 }
 .hatchery-table .hatchery-action-cell {
-  min-width: 88px;
+  min-width: 105px;
   text-align: center;
+}
+.hatchery-row-actions {
+  display: flex;
+  justify-content: center;
+  gap: 0.35rem;
+}
+.hatchery-row-actions .btn {
+  display: inline-flex;
+  width: 30px;
+  height: 30px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
 }
 .hatchery-table .hatchery-edit-btn:hover:not(:disabled) {
   background-color: #176b9f;
@@ -508,6 +544,10 @@
   .hatchery-page-heading {
     align-items: flex-start;
     padding: 0.6rem 0.7rem;
+  }
+  .hatchery-heading-actions {
+    flex-direction: column;
+    align-items: stretch;
   }
   .hatchery-page-heading h1 {
     font-size: 0.88rem;

@@ -344,22 +344,26 @@ const DistrictBudget = () => {
     });
 
   const formatLakhs = (amount) => formatNumber(Number(amount || 0) / 100000);
+  const formatRupees = (amount) => `₹ ${formatNumber(amount)}`;
 
   const districtSummaries = useMemo(() => {
     const summaryMap = new Map();
     districts.forEach((district) => {
       const name = districtName(district);
-      if (name) summaryMap.set(name, { name, financial: 0, allocations: 0 });
+      if (name) {
+        summaryMap.set(name, { name, financial: 0, physical: 0, allocations: 0 });
+      }
     });
 
     visibleDistrictAllotments.forEach((item) => {
       const name = districtName(item.district);
       if (!name) return;
       if (!summaryMap.has(name)) {
-        summaryMap.set(name, { name, financial: 0, allocations: 0 });
+        summaryMap.set(name, { name, financial: 0, physical: 0, allocations: 0 });
       }
       const summary = summaryMap.get(name);
       summary.financial += Number(item.allot_financial_target || 0);
+      summary.physical += Number(item.allot_physical_target || 0);
       summary.allocations += 1;
     });
 
@@ -377,6 +381,10 @@ const DistrictBudget = () => {
 
   const totalDistrictFinancial = visibleDistrictAllotments.reduce(
     (total, item) => total + Number(item.allot_financial_target || 0),
+    0
+  );
+  const totalDistrictPhysical = visibleDistrictAllotments.reduce(
+    (total, item) => total + Number(item.allot_physical_target || 0),
     0
   );
   const schemesWithAllotments = new Set(
@@ -637,13 +645,20 @@ const DistrictBudget = () => {
   );
 
   const selectedDistrictAllocations = getDistrictAllocations(selectedDistrict);
-  const selectedSchemeFinancialAvailable = currentScheme
-    ? Math.max(
-        0,
-        getSchemeFinancialTotal(selectedSchemeId) -
-          getSchemeDistrictFinancialTotal(selectedSchemeId)
-      )
+  const selectedSchemeFinancialTotal = currentScheme
+    ? getSchemeFinancialTotal(selectedSchemeId)
     : 0;
+  const selectedSchemeDistrictFinancialTotal = currentScheme
+    ? getSchemeDistrictFinancialTotal(selectedSchemeId)
+    : 0;
+  const selectedSchemeFinancialAvailable = Math.max(
+    0,
+    selectedSchemeFinancialTotal - selectedSchemeDistrictFinancialTotal
+  );
+  const selectedSchemeFinancialOverallocated = Math.max(
+    0,
+    selectedSchemeDistrictFinancialTotal - selectedSchemeFinancialTotal
+  );
 
   return (
     <div className="dashboard-container">
@@ -740,7 +755,7 @@ const DistrictBudget = () => {
                 </div>
 
                 <Row className="g-3 district-summary-row">
-                  <Col sm={6} xl={4}>
+                  <Col sm={6} xl={3}>
                     <Card className="district-summary-card">
                       <div className="district-summary-icon districts-icon">
                         <FaLandmark />
@@ -752,7 +767,7 @@ const DistrictBudget = () => {
                       </div>
                     </Card>
                   </Col>
-                  <Col sm={6} xl={4}>
+                  <Col sm={6} xl={3}>
                     <Card className="district-summary-card">
                       <div className="district-summary-icon finance-icon">
                         <FaFileInvoiceDollar />
@@ -764,7 +779,19 @@ const DistrictBudget = () => {
                       </div>
                     </Card>
                   </Col>
-                  <Col sm={6} xl={4}>
+                  <Col sm={6} xl={3}>
+                    <Card className="district-summary-card">
+                      <div className="district-summary-icon scheme-icon">
+                        <FaBullseye />
+                      </div>
+                      <div>
+                        <span>Allotted Physical Target</span>
+                        <strong>{formatNumber(totalDistrictPhysical)}</strong>
+                        <small>Units · selected session</small>
+                      </div>
+                    </Card>
+                  </Col>
+                  <Col sm={6} xl={3}>
                     <Card className="district-summary-card">
                       <div className="district-summary-icon scheme-icon">
                         <FaBullseye />
@@ -784,7 +811,7 @@ const DistrictBudget = () => {
                       <span className="district-section-kicker">
                         DISTRICT OVERVIEW
                       </span>
-                      <h3>Financial allocations by district</h3>
+                      <h3>Physical and financial allocations by district</h3>
                     </div>
                     <InputGroup className="district-search">
                       <InputGroup.Text><FaSearch /></InputGroup.Text>
@@ -810,6 +837,7 @@ const DistrictBudget = () => {
                             <th className="district-number-col">No.</th>
                             <th>District</th>
                             <th className="text-end">Financial allotted (₹ lakh)</th>
+                            <th className="text-end">Physical allotted (units)</th>
                             <th className="text-center">Entries</th>
                             <th className="text-center">Component-wise report</th>
                           </tr>
@@ -817,7 +845,7 @@ const DistrictBudget = () => {
                         <tbody>
                           {filteredDistrictSummaries.length === 0 ? (
                             <tr>
-                              <td colSpan="5" className="district-empty">
+                              <td colSpan="6" className="district-empty">
                                 No districts match this search.
                               </td>
                             </tr>
@@ -835,6 +863,9 @@ const DistrictBudget = () => {
                                 </td>
                                 <td className="text-end district-money">
                                   {formatLakhs(district.financial)}
+                                </td>
+                                <td className="text-end district-physical">
+                                  {formatNumber(district.physical)}
                                 </td>
                                 <td className="text-center">
                                   <Badge className="district-entry-badge">
@@ -1072,16 +1103,33 @@ const DistrictBudget = () => {
                         <div>
                           <span>Scheme financial allocation</span>
                           <strong>
-                            {formatLakhs(getSchemeFinancialTotal(selectedSchemeId))}{" "}
-                            <small>₹ lakh</small>
+                            {formatRupees(selectedSchemeFinancialTotal)}
                           </strong>
+                          <small>Sum of scheme-financial-allotment amounts</small>
+                        </div>
+                        <div>
+                          <span>Allotted to districts</span>
+                          <strong>
+                            {formatRupees(selectedSchemeDistrictFinancialTotal)}
+                          </strong>
+                          <small>Sum of component-district-allotment amounts</small>
                         </div>
                         <div>
                           <span>Remaining after district allocations</span>
-                          <strong>
-                            {formatLakhs(selectedSchemeFinancialAvailable)}{" "}
-                            <small>₹ lakh</small>
-                          </strong>
+                          <strong>{formatRupees(selectedSchemeFinancialAvailable)}</strong>
+                          <small
+                            className={
+                              selectedSchemeFinancialOverallocated > 0
+                                ? "district-available-overallocated"
+                                : ""
+                            }
+                          >
+                            {selectedSchemeFinancialOverallocated > 0
+                              ? `Over-allocated by ${formatRupees(
+                                  selectedSchemeFinancialOverallocated
+                                )}`
+                              : "Scheme total minus district allotments"}
+                          </small>
                         </div>
                         <div>
                           <span>District</span>
