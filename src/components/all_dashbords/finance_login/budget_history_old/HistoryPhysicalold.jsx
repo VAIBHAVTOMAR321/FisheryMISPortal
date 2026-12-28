@@ -9,7 +9,6 @@ import {
   Form,
   Row,
   Spinner,
-  Table,
 } from "react-bootstrap";
 import {
   FaBullseye,
@@ -23,6 +22,7 @@ import FinanceLeftNav from "../FinanceLeftNav";
 import FinanceHeader from "../FinanceHeader";
 import { useAuth } from "../../../../context/AuthContext";
 import { fetchSchemeAllotmentReport } from "./schemeAllotmentReport";
+import SchemeAllotmentHierarchy from "./SchemeAllotmentHierarchy";
 import "./HistoryPhysicalold.css";
 
 const toArray = (value) => (Array.isArray(value) ? value : []);
@@ -35,19 +35,6 @@ const formatQuantity = (value) => {
         maximumFractionDigits: 2,
       })
     : "—";
-};
-
-const formatDate = (value) => {
-  if (!value) return "—";
-  const datePart = String(value).split("T")[0];
-  const date = new Date(`${datePart}T00:00:00`);
-  return Number.isNaN(date.getTime())
-    ? datePart
-    : date.toLocaleDateString("en-IN", {
-        day: "2-digit",
-        month: "short",
-        year: "numeric",
-      });
 };
 
 const firstValue = (value) => (Array.isArray(value) ? value[0] : value);
@@ -206,16 +193,39 @@ const HistoryPhysicalold = () => {
     });
   }, [appliedFilter, rows]);
 
+  const visibleSchemeIds = useMemo(
+    () => new Set(visibleRows.map((row) => row.schemeId)),
+    [visibleRows]
+  );
+  const visibleSchemes = useMemo(
+    () =>
+      appliedFilter
+        ? schemes.filter((scheme) => visibleSchemeIds.has(scheme.scheme_id))
+        : schemes,
+    [appliedFilter, schemes, visibleSchemeIds]
+  );
+
   const visibleTargetTotal = useMemo(
     () =>
-      visibleRows.reduce(
-        (total, row) =>
-          row.type === "Component allocation"
-            ? total + (Number(row.target) || 0)
-            : total,
+      visibleSchemes.reduce(
+        (total, scheme) =>
+          total +
+          toArray(scheme.components).reduce(
+            (componentTotal, component) =>
+              componentTotal +
+              (component.total_physical_target !== null &&
+              component.total_physical_target !== undefined
+                ? Number(component.total_physical_target) || 0
+                : toArray(component.physical_allotments).reduce(
+                    (allotmentTotal, allotment) =>
+                      allotmentTotal + (Number(allotment.target) || 0),
+                    0
+                  )),
+            0
+          ),
         0
       ),
-    [visibleRows]
+    [visibleSchemes]
   );
 
   const applySchemeFilter = () =>
@@ -333,13 +343,13 @@ const HistoryPhysicalold = () => {
             <Col xs={12} sm={6} lg={4}>
               <Card className="hpo-summary-card">
                 <span className="hpo-summary-icon"><FaCalendarAlt /></span>
-                <div><small>Allocation records shown</small><strong>{visibleRows.length.toLocaleString("en-IN")}</strong></div>
+                <div><small>Schemes shown</small><strong>{visibleSchemes.length.toLocaleString("en-IN")}</strong></div>
               </Card>
             </Col>
             <Col xs={12} sm={6} lg={4}>
               <Card className="hpo-summary-card">
                 <span className="hpo-summary-icon hpo-summary-icon-green"><FaRulerCombined /></span>
-                <div><small>Component-level target sum</small><strong>{formatQuantity(visibleTargetTotal)}</strong></div>
+                <div><small>Scheme physical target (statewide)</small><strong>{formatQuantity(visibleTargetTotal)}</strong></div>
               </Card>
             </Col>
           </Row>
@@ -349,33 +359,10 @@ const HistoryPhysicalold = () => {
           ) : error ? (
             <Alert variant="danger" className="hpo-alert">{error}</Alert>
           ) : (
-            <Card className="hpo-table-card">
-              <div className="hpo-table-wrap">
-                <Table hover className="hpo-table mb-0">
-                  <thead>
-                    <tr><th>No.</th><th>Scheme Name</th><th>Component Name</th><th>Type</th><th>Allotment To</th><th>District</th><th className="text-end">Physical Target</th><th className="text-end">Achieved</th><th>Bill Date</th></tr>
-                  </thead>
-                  <tbody>
-                    {visibleRows.map((row, index) => (
-                      <tr key={row.key}>
-                        <td className="hpo-row-number">{String(index + 1).padStart(2, "0")}</td>
-                        <td className="hpo-primary-cell">{row.schemeName}<small>{row.schemeId}</small></td>
-                        <td>{row.componentName}</td>
-                        <td><Badge className={`hpo-type-badge ${row.type === "Block allocation" ? "hpo-block-badge" : row.type === "District allocation" ? "hpo-district-badge" : "hpo-component-badge"}`}>{row.type}</Badge></td>
-                        <td>{row.allotmentTo}</td>
-                        <td>{row.district}</td>
-                        <td className="text-end hpo-target">{formatQuantity(row.target)}</td>
-                        <td className="text-end">{formatQuantity(row.achieved)}</td>
-                        <td>{formatDate(row.billDate)}</td>
-                      </tr>
-                    ))}
-                    {visibleRows.length === 0 && (
-                      <tr><td colSpan="9" className="hpo-empty">No physical allotment records match these filters.</td></tr>
-                    )}
-                  </tbody>
-                </Table>
-              </div>
-            </Card>
+            <SchemeAllotmentHierarchy
+              schemes={visibleSchemes}
+              mode="physical"
+            />
           )}
         </Container>
       </div>
