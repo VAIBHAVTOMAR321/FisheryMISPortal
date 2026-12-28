@@ -20,7 +20,6 @@ const toNumber = (value) => {
 };
 const formatNumber = (value) =>
   toNumber(value).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-const formatLakhs = (rupees) => formatNumber(toNumber(rupees) / 100000);
 
 // single-district-allotment API returns the remaining balance per component
 // as avail_phy_allo (units) / avail_fin_allo (rupees). Prefer those values
@@ -282,10 +281,10 @@ const DistrictSectorBudget = () => {
               <span className="dsector-summary-label">Physical Target</span><strong>{formatNumber(totals.physicalTarget)}</strong><small>Across listed components</small>
             </Card.Body></Card></Col>
             <Col xs={6} xl={3}><Card className="dsector-summary-card"><Card.Body>
-              <span className="dsector-summary-label">Financial Budget</span><strong>₹ {formatLakhs(totals.financialTarget)} L</strong><small>District budget in lakhs</small>
+              <span className="dsector-summary-label">Financial Budget (₹)</span><strong>₹ {formatNumber(totals.financialTarget)}</strong><small>As returned by the API</small>
             </Card.Body></Card></Col>
             <Col xs={6} xl={3}><Card className="dsector-summary-card dsector-summary-highlight"><Card.Body>
-              <span className="dsector-summary-label">Financial Allotted</span><strong>₹ {formatLakhs(totals.financialAllotted)} L</strong><small>Across listed components</small>
+              <span className="dsector-summary-label">Financial Allotted (₹)</span><strong>₹ {formatNumber(totals.financialAllotted)}</strong><small>Across listed components</small>
             </Card.Body></Card></Col>
           </Row>
 
@@ -303,7 +302,7 @@ const DistrictSectorBudget = () => {
                     <th rowSpan={2} className="dsector-component-col">Component</th>
                     <th rowSpan={2} className="dsector-unit-col">Unit</th>
                     <th colSpan={2} className="dsector-physical-group">Physical Target</th>
-                    <th colSpan={2} className="dsector-financial-group">Financial Budget (₹ Lakh)</th>
+                    <th colSpan={2} className="dsector-financial-group">Financial Budget (₹)</th>
                     <th colSpan={2} className="dsector-action-col">Actions</th>
                   </tr>
                   <tr>
@@ -338,7 +337,7 @@ const DistrictSectorBudget = () => {
                                 disabled={saving || expenditureLocked} aria-label={`Physical allotment for ${record.component_name}`} />
                               <small>Target: {formatNumber(record.allot_physical_target)}</small>
                             </td>
-                            <td className="dsector-available-financial">{formatLakhs(getFinancialAvailable(record))}<small>Lakh</small></td>
+                            <td className="dsector-available-financial">{formatNumber(getFinancialAvailable(record))}<small>API value</small></td>
                             <td className="dsector-input-cell">
                               <Form.Control type="number" min="0" max={toNumber(record.allot_financial_target)} step="0.01"
                                 value={draft.financial} onChange={(event) => updateDraft(id, "financial", event.target.value)}
@@ -477,13 +476,13 @@ const DistrictSectorBudget = () => {
                   <th colSpan={4} className="text-end">TOTAL</th>
                   <th>{formatNumber(totals.physicalAvailable)}</th>
                   <th>{formatNumber(totals.physicalAllotted)}</th>
-                  <th>{formatLakhs(totals.financialAvailable)}</th>
-                  <th>{formatLakhs(totals.financialAllotted)}</th><th colSpan={2}>—</th>
+                  <th>{formatNumber(totals.financialAvailable)}</th>
+                  <th>{formatNumber(totals.financialAllotted)}</th><th colSpan={2}>—</th>
                 </tr></tfoot>}
               </Table>
             </div>
             <Card.Footer className="dsector-table-footer">
-              <span><FaWallet /> Financial allotment is submitted in rupees; financial budget balances display in lakhs.</span>
+              <span><FaWallet /> Financial allotment values are shown directly from the API without lakh conversion.</span>
               <span>Each component is saved independently.</span>
             </Card.Footer>
           </Card>

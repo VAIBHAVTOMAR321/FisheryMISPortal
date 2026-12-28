@@ -440,6 +440,7 @@ const BudgetDistrictExpenditure = () => {
         // single-district-allotment API stores its amount in RUPEES.
         // Keep all internal financial calculations in rupees.
         blockAllottedFinancial: toNumber(item.allot_financial_target) * 100000,
+        blockAllottedFinancialApi: toNumber(item.allot_financial_target),
         achievementList: Array.isArray(item.achievement_list) ? item.achievement_list : [],
         expenditureList: Array.isArray(item.expenditure_list) ? item.expenditure_list : [],
       });
@@ -452,12 +453,6 @@ const BudgetDistrictExpenditure = () => {
       group.availablePhysical = getAvailablePhysicalForComponent(group, group.blockAllottedPhysical);
       group.availableFinancial = getAvailableFinancialForComponent(group, group.blockAllottedFinancial);
       group.achievementTotal = group.blocks.reduce((sum, block) => sum + toNumber(block.achievementList?.[0]), 0);
-      // Expenditure is entered/stored in lakhs; convert to rupees so it uses
-      // the same internal unit as the district budget and display conversion.
-      group.expenditureTotal = group.blocks.reduce(
-        (sum, block) => sum + toNumber(block.expenditureList?.[0]) * 100000,
-        0
-      );
       return group;
     }).sort((a, b) => a.schemeName.localeCompare(b.schemeName) || a.componentName.localeCompare(b.componentName));
 
@@ -495,6 +490,7 @@ const BudgetDistrictExpenditure = () => {
       availablePhysical: 0,
       districtBudgetFinancial: 0,
       blockAllottedFinancial: 0,
+      blockAllottedFinancialApi: 0,
       availableFinancial: 0,
     };
 
@@ -526,6 +522,9 @@ const BudgetDistrictExpenditure = () => {
       const blockAllottedFinancial = selectedRecords.reduce(
         (sum, block) => sum + block.blockAllottedFinancial, 0
       );
+      const blockAllottedFinancialApi = selectedRecords.reduce(
+        (sum, block) => sum + block.blockAllottedFinancialApi, 0
+      );
 
       result.districtTargetPhysical += districtTargetPhysical;
       result.blockAllottedPhysical += blockAllottedPhysical;
@@ -542,6 +541,7 @@ const BudgetDistrictExpenditure = () => {
         : Math.max(districtTargetPhysical - blockAllottedPhysical, 0);
       result.districtBudgetFinancial += districtBudgetFinancial;
       result.blockAllottedFinancial += blockAllottedFinancial;
+      result.blockAllottedFinancialApi += blockAllottedFinancialApi;
       result.availableFinancial += chosenComponents.some((component) => component.hasAvailFinancial)
         ? chosenComponents.reduce((sum, component) => sum + getAvailableFinancialForComponent(
             component,
@@ -860,9 +860,9 @@ const BudgetDistrictExpenditure = () => {
           <td className="bde-action-cell">
             {record.achievementFilled ? <Badge bg="success">Saved</Badge> : <Badge bg="warning" text="dark">Pending</Badge>}
           </td>
-          <td className="text-end bde-target-cell"><strong>{formatCurrency(record.districtBudgetFinancial / 100000)}</strong></td>
+          <td className="text-end bde-target-cell"><strong>{formatCurrency(record.districtBudgetFinancial)}</strong></td>
           <td className="text-end bde-allotted-cell">{formatCurrency(record.blockAllottedFinancial)}</td>
-          <td className="text-end bde-balance-cell">{formatCurrency(record.availableFinancial / 100000)}</td>
+          <td className="text-end bde-balance-cell">{formatCurrency(record.availableFinancial)}</td>
           <td className="bde-entry-value-cell">
             {record.expenditureFilled ? (
               <div className="bde-entry-detail">
@@ -902,13 +902,13 @@ const BudgetDistrictExpenditure = () => {
                     <th rowSpan={2}>S.No.</th><th rowSpan={2}>Block</th><th rowSpan={2}>Scheme</th>
                     <th rowSpan={2}>Component</th><th rowSpan={2}>Unit</th>
                     <th colSpan={5} className="bde-header-group-physical">Physical Target</th>
-                    <th colSpan={5} className="bde-header-group-financial">Financial Budget (₹ Lakh)</th>
+                    <th colSpan={5} className="bde-header-group-financial">Financial Values (API Units)</th>
                   </tr>
                   <tr>
                     <th>District Target</th><th>Block Allotted</th><th>Available</th>
                     <th>Achievement: Value / Date / Remark</th><th>Action</th>
-                    <th>District Budget</th><th>Block Allotted</th><th>Available</th>
-                    <th>Expenditure: Value / Date / Remark</th><th>Action</th>
+                    <th>District Budget (₹)</th><th>Block Allotted (₹ Lakh)</th><th>Available (₹)</th>
+                    <th>Expenditure (₹ Lakh): Value / Date / Remark</th><th>Action</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -1136,9 +1136,9 @@ const BudgetDistrictExpenditure = () => {
                   <FaCoins />
                 </span>
                 <div>
-                  <span className="bde-summary-label">District Financial Budget</span>
-                  <strong>{formatCurrency(displayTotals.districtBudgetFinancial / 100000)} L</strong>
-                  <small>in Lakhs</small>
+                  <span className="bde-summary-label">District Financial Budget (₹)</span>
+                  <strong>{formatCurrency(displayTotals.districtBudgetFinancial)}</strong>
+                  <small>As returned by district allotment API</small>
                 </div>
               </Card.Body>
             </Card>
@@ -1150,9 +1150,9 @@ const BudgetDistrictExpenditure = () => {
                   <FaLandmark />
                 </span>
                 <div>
-                  <span className="bde-summary-label">Block Allotted Budget</span>
-                  <strong>{formatCurrency(displayTotals.blockAllottedFinancial / 100000)} L</strong>
-                  <small>in Lakhs</small>
+                  <span className="bde-summary-label">Block Allotted Budget (₹ Lakh)</span>
+                  <strong>{formatCurrency(displayTotals.blockAllottedFinancialApi)}</strong>
+                  <small>As returned by block allotment API</small>
                 </div>
               </Card.Body>
             </Card>
@@ -1164,11 +1164,11 @@ const BudgetDistrictExpenditure = () => {
                   <FaExclamationTriangle />
                 </span>
                 <div>
-                  <span className="bde-summary-label">Available Financial Balance</span>
+                  <span className="bde-summary-label">Available Financial Balance (₹)</span>
                   <strong className={displayTotals.availableFinancial <= 0 ? "bde-balance-negative" : ""}>
-                    {formatCurrency(displayTotals.availableFinancial / 100000)} L
+                    {formatCurrency(displayTotals.availableFinancial)}
                   </strong>
-                  <small>in Lakhs</small>
+                  <small>As returned by district allotment API</small>
                 </div>
               </Card.Body>
             </Card>
@@ -1200,13 +1200,13 @@ const BudgetDistrictExpenditure = () => {
                   <th rowSpan={2}>Component</th><th rowSpan={2}>Unit</th>
                   <th rowSpan={2}>View</th>
                   <th colSpan={5} className="bde-header-group-physical">Physical Target</th>
-                  <th colSpan={5} className="bde-header-group-financial">Financial Budget (₹ Lakh)</th>
+                  <th colSpan={5} className="bde-header-group-financial">Financial Values (API Units)</th>
                 </tr>
                 <tr>
                   <th>District Target</th><th>Block Allotted</th><th>Available</th>
                   <th>Achievement: Value / Date / Remark</th><th className="bde-action-th">Action</th>
-                  <th>District Budget</th><th>Block Allotted</th><th>Available</th>
-                  <th>Expenditure: Value / Date / Remark</th><th className="bde-action-th">Action</th>
+                  <th>District Budget (₹)</th><th>Block Allotted (₹ Lakh)</th><th>Available (₹)</th>
+                  <th>Expenditure (₹ Lakh): Value / Date / Remark</th><th className="bde-action-th">Action</th>
                 </tr>
               </thead>
               <tbody>
@@ -1255,8 +1255,9 @@ const BudgetDistrictExpenditure = () => {
                     const selectedDistrictFinancial = chosenComponents.reduce((sum, component) => sum + component.districtBudgetFinancial, 0);
                     const selectedAllottedPhysical = selectedRecords.reduce((sum, record) => sum + record.blockAllottedPhysical, 0);
                     const selectedAllottedFinancial = selectedRecords.reduce((sum, record) => sum + record.blockAllottedFinancial, 0);
+                    const selectedAllottedFinancialApi = selectedRecords.reduce((sum, record) => sum + record.blockAllottedFinancialApi, 0);
                     const selectedAchievementTotal = selectedRecords.reduce((sum, record) => sum + toNumber(record.achievementList?.[0]), 0);
-                    const selectedExpenditureTotal = selectedRecords.reduce((sum, record) => sum + toNumber(record.expenditureList?.[0]) * 100000, 0);
+                    const selectedExpenditureTotal = selectedRecords.reduce((sum, record) => sum + toNumber(record.expenditureList?.[0]), 0);
                     const availablePhysical = chosenComponents.some((component) => component.hasAvailPhysical)
                       ? chosenComponents.reduce((sum, component) => sum + getAvailablePhysicalForComponent(
                           component,
@@ -1356,9 +1357,9 @@ const BudgetDistrictExpenditure = () => {
                           {isExactRecord && (achievementFilled ? <Badge bg="success">Saved</Badge> :
                             <Button variant="success" size="sm" onClick={() => saveAchievement(editRow)} disabled={isSavingAchievement || isSavingExpenditure || !achievementInput.value.trim() || !achievementInput.date} className="bde-save-btn bde-achievement-btn">{isSavingAchievement ? <Spinner size="sm" animation="border" /> : <><FaSave className="me-1" /> Save</>}</Button>)}
                         </td>
-                        <td className="text-end bde-target-cell"><strong>{formatCurrency(selectedDistrictFinancial / 100000)}</strong></td>
-                        <td className="text-end bde-allotted-cell">{formatCurrency(selectedAllottedFinancial / 100000)}</td>
-                        <td className="text-end bde-balance-cell"><span className={availableFinancial <= 0 ? "bde-balance-negative" : "bde-balance-positive"}>{formatCurrency(availableFinancial / 100000)}</span></td>
+                        <td className="text-end bde-target-cell"><strong>{formatCurrency(selectedDistrictFinancial)}</strong></td>
+                        <td className="text-end bde-allotted-cell">{formatCurrency(selectedAllottedFinancialApi)}</td>
+                        <td className="text-end bde-balance-cell"><span className={availableFinancial <= 0 ? "bde-balance-negative" : "bde-balance-positive"}>{formatCurrency(availableFinancial)}</span></td>
                         <td className={`bde-input-cell ${!isExactRecord ? "bde-aggregate-cell" : ""}`}>
                           {isExactRecord ? (
                             <div className="bde-inline-inputs">
@@ -1375,7 +1376,7 @@ const BudgetDistrictExpenditure = () => {
                           ) : (
                             <div className="bde-aggregate-summary">
                               <span className="bde-aggregate-label">Total Expenditure</span>
-                              <strong>{formatCurrency(selectedExpenditureTotal / 100000)} L</strong>
+                              <strong>{formatCurrency(selectedExpenditureTotal)} L</strong>
                             </div>
                           )}
                         </td>
@@ -1393,9 +1394,9 @@ const BudgetDistrictExpenditure = () => {
                 <th className="text-end">{formatNumber(displayTotals.districtTargetPhysical)}</th>
                 <th className="text-end">{formatNumber(displayTotals.blockAllottedPhysical)}</th>
                 <th className="text-end">{formatNumber(displayTotals.availablePhysical)}</th><th colSpan={2}></th>
-                <th className="text-end">{formatCurrency(displayTotals.districtBudgetFinancial / 100000)}</th>
-                <th className="text-end">{formatCurrency(displayTotals.blockAllottedFinancial / 100000)}</th>
-                <th className="text-end">{formatCurrency(displayTotals.availableFinancial / 100000)}</th><th colSpan={2}></th>
+                <th className="text-end">{formatCurrency(displayTotals.districtBudgetFinancial)}</th>
+                <th className="text-end">{formatCurrency(displayTotals.blockAllottedFinancialApi)}</th>
+                <th className="text-end">{formatCurrency(displayTotals.availableFinancial)}</th><th colSpan={2}></th>
               </tr></tfoot>
             </Table>
           </div>
