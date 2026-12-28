@@ -9,7 +9,6 @@ import {
   Form,
   Row,
   Spinner,
-  Table,
 } from "react-bootstrap";
 import {
   FaCalendarAlt,
@@ -23,6 +22,7 @@ import FinanceLeftNav from "../FinanceLeftNav";
 import FinanceHeader from "../FinanceHeader";
 import { useAuth } from "../../../../context/AuthContext";
 import { fetchSchemeAllotmentReport } from "./schemeAllotmentReport";
+import SchemeAllotmentHierarchy from "./SchemeAllotmentHierarchy";
 import "./HistoryFinancialold.css";
 
 const toArray = (value) => (Array.isArray(value) ? value : []);
@@ -35,19 +35,6 @@ const formatAmount = (value) => {
         maximumFractionDigits: 2,
       })
     : "—";
-};
-
-const formatDate = (value) => {
-  if (!value) return "—";
-  const datePart = String(value).split("T")[0];
-  const date = new Date(`${datePart}T00:00:00`);
-  return Number.isNaN(date.getTime())
-    ? datePart
-    : date.toLocaleDateString("en-IN", {
-        day: "2-digit",
-        month: "short",
-        year: "numeric",
-      });
 };
 
 const buildFinancialRows = (schemes) => {
@@ -203,14 +190,34 @@ const HistoryFinancialold = () => {
     });
   }, [appliedFilter, rows]);
 
+  const visibleSchemeIds = useMemo(
+    () => new Set(visibleRows.map((row) => row.schemeId)),
+    [visibleRows]
+  );
+  const visibleSchemes = useMemo(
+    () =>
+      appliedFilter
+        ? schemes.filter((scheme) => visibleSchemeIds.has(scheme.scheme_id))
+        : schemes,
+    [appliedFilter, schemes, visibleSchemeIds]
+  );
+
   const visibleSchemeTotal = useMemo(
     () =>
-      visibleRows.reduce(
-        (total, row) =>
-          row.type === "Scheme allocation" ? total + (Number(row.amount) || 0) : total,
+      visibleSchemes.reduce(
+        (total, scheme) =>
+          total +
+          (scheme.total_financial_allotment !== null &&
+          scheme.total_financial_allotment !== undefined
+            ? Number(scheme.total_financial_allotment) || 0
+            : toArray(scheme.financial_allotments).reduce(
+                (allotmentTotal, allotment) =>
+                  allotmentTotal + (Number(allotment.amount) || 0),
+                0
+              )),
         0
       ),
-    [visibleRows]
+    [visibleSchemes]
   );
 
   const applySchemeFilter = () =>
@@ -328,13 +335,13 @@ const HistoryFinancialold = () => {
             <Col xs={12} sm={6} lg={4}>
               <Card className="hfo-summary-card">
                 <span className="hfo-summary-icon"><FaCalendarAlt /></span>
-                <div><small>Allocation records shown</small><strong>{visibleRows.length.toLocaleString("en-IN")}</strong></div>
+                <div><small>Schemes shown</small><strong>{visibleSchemes.length.toLocaleString("en-IN")}</strong></div>
               </Card>
             </Col>
             <Col xs={12} sm={6} lg={4}>
               <Card className="hfo-summary-card">
                 <span className="hfo-summary-icon hfo-summary-icon-green"><FaCoins /></span>
-                <div><small>Scheme-level allotments (₹)</small><strong>{formatAmount(visibleSchemeTotal)}</strong></div>
+                <div><small>Scheme financial allotment (₹)</small><strong>{formatAmount(visibleSchemeTotal)}</strong></div>
               </Card>
             </Col>
           </Row>
@@ -344,33 +351,10 @@ const HistoryFinancialold = () => {
           ) : error ? (
             <Alert variant="danger" className="hfo-alert">{error}</Alert>
           ) : (
-            <Card className="hfo-table-card">
-              <div className="hfo-table-wrap">
-                <Table hover className="hfo-table mb-0">
-                  <thead>
-                    <tr><th>No.</th><th>Scheme Name</th><th>Component Name</th><th>Type</th><th>Allotment To</th><th>District</th><th className="text-end">Budget Amount (₹)</th><th>Bill Date</th><th>Remark</th></tr>
-                  </thead>
-                  <tbody>
-                    {visibleRows.map((row, index) => (
-                      <tr key={row.key}>
-                        <td className="hfo-row-number">{String(index + 1).padStart(2, "0")}</td>
-                        <td className="hfo-primary-cell">{row.schemeName}<small>{row.schemeId}</small></td>
-                        <td>{row.componentName}</td>
-                        <td><Badge className={`hfo-type-badge ${row.type === "Block allocation" ? "hfo-block-badge" : row.type === "District allocation" ? "hfo-district-badge" : "hfo-scheme-badge"}`}>{row.type}</Badge></td>
-                        <td>{row.allotmentTo}</td>
-                        <td>{row.district}</td>
-                        <td className="text-end hfo-amount">{formatAmount(row.amount)}</td>
-                        <td>{formatDate(row.billDate)}</td>
-                        <td>{row.remark}</td>
-                      </tr>
-                    ))}
-                    {visibleRows.length === 0 && (
-                      <tr><td colSpan="9" className="hfo-empty">No financial allotment records match these filters.</td></tr>
-                    )}
-                  </tbody>
-                </Table>
-              </div>
-            </Card>
+            <SchemeAllotmentHierarchy
+              schemes={visibleSchemes}
+              mode="financial"
+            />
           )}
         </Container>
       </div>
