@@ -30,6 +30,7 @@ import {
   FaTasks,
   FaChartLine,
   FaFish,
+  FaSeedling,
   FaCoins,
   FaClock
 } from "react-icons/fa";
@@ -110,13 +111,13 @@ const InspectorLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onN
       },
       {
         label: "Seed Production",
-        path: "#",
-        icon: <FaPlusSquare />,
+        path: "/InspectorSeedProduction",
+        icon: <FaSeedling />,
       },
        {
         label: "Seed Distribution",
-        path: "#",
-        icon: <FaPlusSquare />,
+        path: "/InspectorSeedDistribution",
+        icon: <FaSeedling />,
       },
     ],
   },

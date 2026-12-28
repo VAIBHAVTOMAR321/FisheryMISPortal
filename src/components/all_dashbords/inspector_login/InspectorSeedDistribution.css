@@ -1,0 +1,27 @@
+@import "./InspectorSeedProduction.css";
+
+.inspector-seed-distribution .inspector-seed-eyebrow,
+.inspector-seed-distribution .inspector-seed-heading h1 svg {
+  color: #135f9e;
+}
+
+.inspector-seed-distribution .inspector-seed-stat-icon {
+  background: #e9f2fb;
+  color: #135f9e;
+}
+
+.inspector-seed-distribution .inspector-seed-entry-action .btn {
+  border-color: #135f9e;
+  background: #135f9e;
+}
+
+.inspector-seed-distribution .inspector-seed-entry-action .btn:hover {
+  border-color: #104f83;
+  background: #104f83;
+}
+
+.inspector-seed-distribution .inspector-seed-species {
+  border-color: #d3e2f1;
+  background: #f0f5fb;
+  color: #285d88;
+}

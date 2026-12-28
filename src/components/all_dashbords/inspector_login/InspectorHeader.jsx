@@ -40,7 +40,7 @@ function InspectorHeader({ toggleSidebar }) {
  
 
   const getDisplayName = () => {
-    return userDetails.full_name || "Admin";
+    return userDetails.full_name || "Inspector";
   };
 
   const getUserPhotoUrl = () => {

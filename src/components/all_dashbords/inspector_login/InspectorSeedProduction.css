@@ -1,0 +1,427 @@
+.inspector-seed-page {
+  min-height: 100vh;
+  background: #f3f7fc;
+}
+
+.inspector-seed-main {
+  min-width: 0;
+}
+
+.inspector-seed-content {
+  padding: 22px 24px 34px !important;
+  color: #35506b;
+  background: #f7f8fc !important;
+  font-size: 0.82rem;
+}
+
+.inspector-seed-form-card,
+.inspector-seed-register,
+.inspector-seed-stat {
+  border: 1px solid #e0e9f3;
+  border-radius: 0.8rem;
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(28, 62, 99, 0.045);
+}
+
+.inspector-seed-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.2rem;
+  margin: 3px 0 20px;
+}
+
+.inspector-seed-eyebrow {
+  display: block;
+  margin-bottom: 5px;
+  color: #2675b7;
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+}
+
+.inspector-seed-heading h1 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  color: #183c60;
+  font-size: 1.45rem;
+  font-weight: 780;
+  letter-spacing: -0.025em;
+}
+
+.inspector-seed-heading h1 svg {
+  color: #2377b8;
+}
+
+.inspector-seed-heading p {
+  margin: 0.35rem 0 0;
+  color: #778ba0;
+  font-size: 0.75rem;
+}
+
+.inspector-seed-refresh,
+.inspector-seed-register-heading .btn,
+.inspector-seed-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 650;
+}
+
+.inspector-seed-refresh {
+  border-color: #b7d2e8;
+  color: #1769aa;
+}
+
+.inspector-seed-refresh:hover,
+.inspector-seed-edit:hover {
+  border-color: #1769aa;
+  background: #1769aa;
+  color: #fff;
+}
+
+.inspector-seed-content > .alert {
+  padding: 0.65rem 0.85rem;
+  font-size: 0.75rem;
+}
+
+.inspector-seed-summary {
+  margin-bottom: 0.95rem;
+}
+
+.inspector-seed-stat {
+  height: 100%;
+}
+
+.inspector-seed-stat .card-body {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.8rem 0.95rem;
+}
+
+.inspector-seed-stat-icon {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  place-items: center;
+  border-radius: 0.7rem;
+  background: #eaf3fb;
+  color: #1769aa;
+  font-size: 1rem;
+}
+
+.inspector-seed-stat-icon.species {
+  background: #e9f6f2;
+  color: #268a72;
+}
+
+.inspector-seed-stat-icon.period {
+  background: #edf0fc;
+  color: #5368b5;
+}
+
+.inspector-seed-stat small {
+  display: block;
+  color: #7d8fa2;
+  font-size: 0.68rem;
+}
+
+.inspector-seed-stat strong {
+  display: block;
+  margin-top: 0.1rem;
+  color: #203f5e;
+  font-size: 1.18rem;
+  font-weight: 780;
+}
+
+.inspector-seed-form-card,
+.inspector-seed-register {
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+
+.inspector-seed-card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid #e7edf4;
+  background: #fff;
+}
+
+.inspector-seed-card-heading h2 {
+  margin: 0.16rem 0 0;
+  color: #254763;
+  font-size: 0.96rem;
+  font-weight: 740;
+}
+
+.inspector-seed-card-heading .badge {
+  margin-left: 0.4rem;
+  border: 1px solid #dce8f4;
+  color: #4a6781 !important;
+  font-size: 0.65rem;
+}
+
+.inspector-seed-form-card > .card-body {
+  padding: 1rem;
+}
+
+.inspector-seed-form-card .form-label {
+  margin-bottom: 0.32rem;
+  color: #49627a;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.inspector-seed-form-card .form-label span {
+  color: #c94d5a;
+}
+
+.inspector-seed-form-card .form-control,
+.inspector-seed-form-card .form-select {
+  min-height: 39px;
+  border-color: #d3dfeb;
+  border-radius: 0.48rem;
+  color: #3e5870;
+  font-size: 0.75rem;
+}
+
+.inspector-seed-form-card .form-control:focus,
+.inspector-seed-form-card .form-select:focus {
+  border-color: #72a8d1;
+  box-shadow: 0 0 0 0.17rem rgba(35, 119, 184, 0.13);
+}
+
+.inspector-seed-form-card .form-text {
+  color: #8999a9;
+  font-size: 0.65rem;
+}
+
+.inspector-seed-entry-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #e0e9f3;
+  border-radius: 0.6rem;
+}
+
+.inspector-seed-entry-table {
+  min-width: 1600px;
+  table-layout: auto;
+  color: #405b74;
+  vertical-align: middle;
+}
+
+.inspector-seed-entry-table thead th {
+  min-width: 108px;
+  padding: 0.62rem 0.48rem;
+  border: 0;
+  border-bottom: 1px solid #d7e5f1;
+  background: #eef5fb;
+  color: #3c5974;
+  font-size: 0.67rem;
+  font-weight: 750;
+  line-height: 1.25;
+  white-space: normal;
+}
+
+.inspector-seed-entry-table thead th span {
+  color: #c94d5a;
+}
+
+.inspector-seed-entry-table tbody td {
+  min-width: 108px;
+  padding: 0.55rem 0.42rem;
+  border-bottom: 0;
+  background: #fff;
+}
+
+.inspector-seed-entry-table .inspector-seed-entry-hatchery {
+  min-width: 160px;
+}
+
+.inspector-seed-entry-table .inspector-seed-entry-year {
+  min-width: 118px;
+}
+
+.inspector-seed-entry-table .inspector-seed-entry-month {
+  min-width: 138px;
+}
+
+.inspector-seed-entry-table .inspector-seed-entry-species {
+  min-width: 175px;
+}
+
+.inspector-seed-entry-table .form-control,
+.inspector-seed-entry-table .form-select {
+  min-height: 37px;
+  min-width: 96px;
+  padding: 0.38rem 0.48rem;
+  border-color: #d3dfeb;
+  border-radius: 0.42rem;
+  color: #3e5870;
+  font-size: 0.71rem;
+}
+
+.inspector-seed-entry-table .form-control:focus,
+.inspector-seed-entry-table .form-select:focus {
+  border-color: #72a8d1;
+  box-shadow: 0 0 0 0.15rem rgba(35, 119, 184, 0.13);
+}
+
+.inspector-seed-entry-table .inspector-seed-entry-action {
+  position: sticky;
+  right: 0;
+  z-index: 2;
+  min-width: 120px;
+  width: 120px;
+  background: #f4f8fc;
+  box-shadow: -5px 0 8px rgba(32, 63, 94, 0.06);
+}
+
+.inspector-seed-entry-table tbody .inspector-seed-entry-action {
+  background: #fff;
+}
+
+.inspector-seed-entry-action .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  width: 100%;
+  min-height: 37px;
+  border-color: #1769aa;
+  background: #1769aa;
+  color: #fff;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.inspector-seed-entry-action .btn:hover {
+  border-color: #12598f;
+  background: #12598f;
+}
+
+.inspector-seed-entry-hint {
+  display: block;
+  margin-top: 0.45rem;
+  color: #8999a9;
+  font-size: 0.66rem;
+}
+
+.inspector-seed-register-heading {
+  min-height: 63px;
+}
+
+.inspector-seed-register-heading .btn {
+  white-space: nowrap;
+}
+
+.inspector-seed-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.inspector-seed-table {
+  min-width: 1120px;
+  color: #405b74;
+  font-size: 0.7rem;
+  vertical-align: middle;
+}
+
+.inspector-seed-table thead th {
+  padding: 0.7rem 0.55rem;
+  border: 0;
+  border-bottom: 1px solid #d9e7f2;
+  background: #eef5fb;
+  color: #3d5c77;
+  font-size: 0.67rem;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.inspector-seed-table tbody td {
+  padding: 0.65rem 0.55rem;
+  border-bottom: 1px solid #e9eef3;
+  color: #50677d;
+  white-space: nowrap;
+}
+
+.inspector-seed-table tbody tr:nth-child(even) td {
+  background: #fbfdff;
+}
+
+.inspector-seed-checkbox {
+  width: 38px;
+  padding-right: 0.2rem !important;
+  padding-left: 0.75rem !important;
+}
+
+.inspector-seed-checkbox .form-check {
+  min-height: 0;
+  margin: 0;
+}
+
+.inspector-seed-species {
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid #d5e8f6;
+  border-radius: 2rem;
+  background: #f0f7fc;
+  color: #28648f;
+  font-size: 0.66rem;
+  font-weight: 650;
+}
+
+.inspector-seed-edit {
+  padding: 0.3rem 0.5rem;
+  border-color: #bdd5e8;
+  color: #1769aa;
+}
+
+.inspector-seed-state {
+  padding: 1.8rem !important;
+  color: #8192a3 !important;
+  text-align: center;
+}
+
+.inspector-seed-state .spinner-border {
+  margin-right: 0.4rem;
+  vertical-align: -0.15em;
+}
+
+@media (max-width: 767.98px) {
+  .inspector-seed-content {
+    padding: 16px 12px 24px !important;
+  }
+
+  .inspector-seed-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    margin-bottom: 15px;
+  }
+
+  .inspector-seed-heading h1 {
+    font-size: 1.25rem;
+  }
+
+  .inspector-seed-heading p {
+    max-width: 66vw;
+  }
+
+  .inspector-seed-refresh span {
+    display: none;
+  }
+
+  .inspector-seed-register-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
