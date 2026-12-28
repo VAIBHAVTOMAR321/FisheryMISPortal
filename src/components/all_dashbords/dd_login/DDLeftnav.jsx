@@ -5,7 +5,19 @@ import {
   FaSignOutAlt,
   FaChevronDown,
   FaChevronRight,
-  
+  FaUsers,
+  FaUserTie,
+  FaFish,
+  FaChartBar,
+  FaSeedling,
+  FaWater,
+  FaFileInvoiceDollar,
+  FaClipboardList,
+  FaBuilding,
+  FaLandmark,
+  FaMapMarkedAlt,
+  FaFileAlt,
+  FaTractor,
 } from "react-icons/fa";
 
 import "../../../../src/assets/css/adminleftnav.css";
@@ -17,7 +29,7 @@ import { Link, useNavigate, useLocation } from "react-router-dom";
 
 
 
-const DisLeftnav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNavClick }) => {
+const DDLeftnav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNavClick }) => {
   
   const navigate = useNavigate();
   const location = useLocation();
@@ -49,13 +61,127 @@ const DisLeftnav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNavClic
       {
         icon: <FaTachometerAlt />,
         label: "DashBoard",
-        path: "/AdminDashBoard",
+        path: "/DDdashBoard",
         active: true,
       },
+       {
+      icon: <FaUserTie />,
+      label: "Our AD",
+      submenu: [
+        {
+          icon: <FaUsers />,
+          label: "AD List",
+          path: "https://fisheriesuk.in/fishery_mis/region/ad_page.php",
+        },
+      ],
+    },
+    {
+      icon: <FaUsers />,
+      label: "Our Inspector",
+      submenu: [
+        {
+          icon: <FaUserTie />,
+          label: "Inspector List",
+          path: "https://fisheriesuk.in/fishery_mis/region/ins_page.php",
+        },
+        {
+          icon: <FaBuilding />,
+          label: "Block-wise List",
+          path: "https://fisheriesuk.in/fishery_mis/region/block_ins_page.php",
+        },
+      ],
+    },
+    {
+      icon: <FaSeedling />,
+      label: "योजना/कार्यक्रम",
+      submenu: [
+        {
+          icon: <FaLandmark />,
+          label: "Central Sector Scheme",
+          path: "https://fisheriesuk.in/fishery_mis/region/yojana_center.php",
+        },
+        {
+          icon: <FaBuilding />,
+          label: "State Sector Scheme",
+          path: "https://fisheriesuk.in/fishery_mis/region/yojana_state.php",
+        },
+        {
+          icon: <FaMapMarkedAlt />,
+          label: "District Sector Scheme",
+          path: "https://fisheriesuk.in/fishery_mis/region/yojana_district.php",
+        },
+      ],
+    },
+    {
+      icon: <FaUsers />,
+      label: "Cooperatives",
+      path: "https://fisheriesuk.in/fishery_mis/region/monthly.php",
+    },
+    {
+      icon: <FaChartBar />,
+      label: "Our Reports",
+      submenu: [
+        {
+          icon: <FaFileInvoiceDollar />,
+          label: "Financial Report",
+          path: "https://fisheriesuk.in/fishery_mis/region/report_fin.php",
+        },
+        {
+          icon: <FaClipboardList />,
+          label: "Physical Report",
+          path: "https://fisheriesuk.in/fishery_mis/region/report_phy.php",
+        },
+        {
+          icon: <FaChartBar />,
+          label: "District Progress Report",
+          path: "https://fisheriesuk.in/fishery_mis/region/report_dist.php",
+        },
+        {
+          icon: <FaFish />,
+          label: "Fish Production",
+          path: "https://fisheriesuk.in/fishery_mis/region/report_fish.php",
+        },
+        {
+          icon: <FaWater />,
+          label: "Hatchery Report",
+          path: "https://fisheriesuk.in/fishery_mis/region/report_hatc.php",
+        },
+        {
+          icon: <FaTractor />,
+          label: "Angling Beat",
+          path: "https://fisheriesuk.in/fishery_mis/region/angling.php",
+        },
+        {
+          icon: <FaSeedling />,
+          label: "Seed Production",
+          path: "https://fisheriesuk.in/fishery_mis/region/report_seed_prod.php",
+        },
+        {
+          icon: <FaFileAlt />,
+          label: "Seed Distribution",
+          path: "https://fisheriesuk.in/fishery_mis/region/report_seed_dist.php",
+        },
+      ],
+    },
+    {
+      icon: <FaFish />,
+      label: "Fish Stock",
+      path: "https://fisheriesuk.in/fishery_mis/region/fish_stock.php",
+    },
+    {
+      icon: <FaUsers />,
+      label: "My Farmers",
+      path: "https://fisheriesuk.in/fishery_mis/region/farmer.php",
+    },
+    {
+      icon: <FaWater />,
+      label: "Seed Request",
+      path: "https://fisheriesuk.in/fishery_mis/region/seed_req.php",
+    },
+  ];
       
       
-      
-     ];
+    
 
   //  Auto-close sidebar when switching to mobile or tablet
 
@@ -69,7 +195,7 @@ const DisLeftnav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNavClic
           {sidebarOpen ? (
             <div className="logo-container">
               <div className="logo">
-                  Admin Panel
+                  DD Panel
               </div>
             </div>
           ) : (
@@ -216,4 +342,4 @@ const DisLeftnav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNavClic
   );
 };
 
-export default DisLeftnav;
+export default DDLeftnav;

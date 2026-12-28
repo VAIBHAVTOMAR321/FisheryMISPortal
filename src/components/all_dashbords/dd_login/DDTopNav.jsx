@@ -20,7 +20,7 @@ import { useNavigate } from "react-router-dom";
 
 
 
-function DisTopNav({ toggleSidebar }) {
+function DDTopNav({ toggleSidebar }) {
   const navigate = useNavigate();
 
   // State to track if the API itself failed (404/500)
@@ -128,4 +128,4 @@ function DisTopNav({ toggleSidebar }) {
     );
   }
   
-  export default DisTopNav;
+  export default DDTopNav;
