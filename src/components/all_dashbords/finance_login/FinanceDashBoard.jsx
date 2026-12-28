@@ -29,6 +29,22 @@ const numberFormat = (value) => {
   }).format(number);
 };
 
+const currencyFormat = (value) => {
+  if (value === null || value === undefined || value === "") return "—";
+  const number = Number(value);
+  if (!Number.isFinite(number)) return "—";
+  return `₹ ${new Intl.NumberFormat("en-IN", {
+    maximumFractionDigits: 2,
+    minimumFractionDigits: 2,
+  }).format(number)}`;
+};
+
+const lakhValueToRupees = (value) => {
+  if (value === null || value === undefined || value === "") return value;
+  const number = Number(value);
+  return Number.isFinite(number) ? number * 100000 : value;
+};
+
 const FinanceDashBoard = () => {
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [isMobile, setIsMobile] = useState(false);
@@ -88,36 +104,40 @@ const FinanceDashBoard = () => {
   }, [fetchDashboard]);
 
   const toggleSidebar = () => setSidebarOpen((current) => !current);
+  const availableFinancialValue =
+    dashboard?.available_financial !== null &&
+    dashboard?.available_financial !== undefined
+      ? dashboard.available_financial
+      : lakhValueToRupees(dashboard?.available_financial_lakh);
 
   const budgetCards = [
     {
       title: "Total Financial Allotment",
-      value: numberFormat(dashboard?.total_financial_allot),
+      value: currencyFormat(lakhValueToRupees(dashboard?.total_financial_allot)),
       icon: <FaWallet />,
       tone: "blue",
       caption: "Overall financial allocation",
     },
     {
       title: "District Financial Allotment",
-      value: numberFormat(dashboard?.total_district_financial),
+      value: currencyFormat(lakhValueToRupees(dashboard?.total_district_financial)),
       icon: <FaLandmark />,
       tone: "indigo",
       caption: "Allocation assigned to districts",
     },
     {
       title: "Financial Expenditure",
-      value: numberFormat(dashboard?.financial_expenditure),
+      value: currencyFormat(lakhValueToRupees(dashboard?.financial_expenditure)),
       icon: <FaMoneyBillWave />,
       tone: "cyan",
       caption: "Expenditure recorded to date",
     },
     {
       title: "Available Financial Balance",
-      value: numberFormat(dashboard?.available_financial_lakh),
-      unit: "Lakh",
+      value: currencyFormat(availableFinancialValue),
       icon: <FaChartLine />,
       tone: "green",
-      caption: "Available balance, as reported by API",
+      caption: "Displayed directly from the API",
     },
   ];
 

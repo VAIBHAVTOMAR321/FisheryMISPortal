@@ -896,7 +896,7 @@ const DistrictBudget = () => {
                       <div>
                         <span>Allotted Financial Budget</span>
                         <strong>{formatRupees(totalDistrictFinancial)}</strong>
-                        <small>₹ lakh · selected session</small>
+                        <small>₹ · selected session</small>
                       </div>
                     </Card>
                   </Col>
@@ -957,7 +957,7 @@ const DistrictBudget = () => {
                           <tr>
                             <th className="district-number-col">No.</th>
                             <th>District</th>
-                            <th className="text-end">Financial allotted (₹ lakh)</th>
+                            <th className="text-end">Financial allotted (₹)</th>
                             <th className="text-end">Physical allotted (units)</th>
                             <th className="text-center">Entries</th>
                             <th className="text-center">Component-wise report</th>
@@ -1057,7 +1057,7 @@ const DistrictBudget = () => {
                 <Row className="g-3 district-detail-summary">
                   <Col md={6}>
                     <Card className="district-detail-metric">
-                      <span>Financial allotted to district (₹ lakh)</span>
+                      <span>Financial allotted to district (₹)</span>
                       <strong>{formatRupees(selectedDistrictSummary?.financial)}</strong>
                     </Card>
                   </Col>
@@ -1084,8 +1084,8 @@ const DistrictBudget = () => {
                           <th>No.</th>
                           <th>Scheme</th>
                           <th>Component</th>
-                          <th className="text-end">Allotted Budget (₹ lakh)</th>
-                          <th className="text-end">Expenditure Budget (₹ lakh)</th>
+                          <th className="text-end">Allotted Budget (₹)</th>
+                          <th className="text-end">Expenditure Budget (₹)</th>
                           <th className="text-end">Physical Target</th>
                           <th className="text-end">Achieved Target</th>
                           <th className="text-center">Actions</th>
@@ -1274,7 +1274,7 @@ const DistrictBudget = () => {
                                   <th>Unit</th>
                                   <th className="text-end">Available physical target</th>
                                   <th>Allot physical target</th>
-                                  <th>Allot financial target (₹ lakh)</th>
+                                  <th>Allot financial target (₹)</th>
                                   <th className="text-center">Add row</th>
                                 </tr>
                               </thead>
