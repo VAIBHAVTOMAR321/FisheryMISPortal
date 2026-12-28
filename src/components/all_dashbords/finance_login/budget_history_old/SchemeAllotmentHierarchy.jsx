@@ -242,6 +242,61 @@ const SchemeAllotmentHierarchy = ({ schemes, mode }) => {
                                   const districtOpen = Boolean(
                                     expandedDistricts[district.key]
                                   );
+                                  const blockGroups = new Map();
+                                  district.components.forEach((component) => {
+                                    const blocks = component.blocks.length
+                                      ? component.blocks
+                                      : [null];
+                                    blocks.forEach((block) => {
+                                      const blockName = block?.name || "—";
+                                      const blockKey = blockName.toLowerCase();
+                                      if (!blockGroups.has(blockKey)) {
+                                        blockGroups.set(blockKey, {
+                                          name: blockName,
+                                          components: new Map(),
+                                        });
+                                      }
+                                      const group = blockGroups.get(blockKey);
+                                      if (!group.components.has(component.key)) {
+                                        group.components.set(component.key, {
+                                          component,
+                                          target: 0,
+                                          achieved: 0,
+                                          hasAchieved: false,
+                                          expenditure: 0,
+                                          hasExpenditure: false,
+                                          billDates: new Set(),
+                                        });
+                                      }
+                                      const componentEntry = group.components.get(component.key);
+                                      if (block) {
+                                        componentEntry.target += block.target;
+                                        if (block.achieved !== null &&
+                                            block.achieved !== undefined &&
+                                            block.achieved !== "") {
+                                          componentEntry.achieved += asNumber(block.achieved);
+                                          componentEntry.hasAchieved = true;
+                                        }
+                                        if (block.expenditure !== null &&
+                                            block.expenditure !== undefined &&
+                                            block.expenditure !== "") {
+                                          componentEntry.expenditure += asNumber(block.expenditure);
+                                          componentEntry.hasExpenditure = true;
+                                        }
+                                        if (block.billDate) {
+                                          componentEntry.billDates.add(block.billDate);
+                                        }
+                                      }
+                                    });
+                                  });
+                                  const orderedBlockGroups = [...blockGroups.values()].sort(
+                                    (first, second) => {
+                                      if (first.name === "—") return 1;
+                                      if (second.name === "—") return -1;
+                                      return first.name.localeCompare(second.name);
+                                    }
+                                  );
+                                  const shownComponentTotals = new Set();
                                   return (
                                     <React.Fragment key={district.key}>
                                       <tr>
@@ -287,8 +342,8 @@ const SchemeAllotmentHierarchy = ({ schemes, mode }) => {
                                               <Table className="sah-component-table mb-0">
                                                 <thead>
                                                   <tr>
-                                                    <th>Component</th>
                                                     <th>Block</th>
+                                                    <th>Component</th>
                                                     <th className="text-end">District target</th>
                                                     <th className="text-end">Distributed</th>
                                                     <th className="text-end">
@@ -302,62 +357,81 @@ const SchemeAllotmentHierarchy = ({ schemes, mode }) => {
                                                   </tr>
                                                 </thead>
                                                 <tbody>
-                                                  {district.components.map((component) => (
-                                                    <React.Fragment key={component.key}>
-                                                      <tr className="sah-component-row">
-                                                        <td className="sah-component-name">
-                                                          <strong>{component.name}</strong>
-                                                        </td>
-                                                        <td>—</td>
-                                                        <td className="text-end sah-value">
-                                                          {displayValue(component.target, isFinancial)}
-                                                        </td>
-                                                        <td className="text-end sah-value">
-                                                          {displayValue(component.distributed, isFinancial)}
-                                                        </td>
-                                                        <td className="text-end sah-value">
-                                                          {displayValue(
-                                                            isFinancial
-                                                              ? component.expenditure
-                                                              : component.achieved,
-                                                            isFinancial
+                                                  {orderedBlockGroups.map((group) => {
+                                                    const componentRows = [
+                                                      ...group.components.values(),
+                                                    ];
+                                                    return componentRows.map((entry, rowIndex) => {
+                                                      const { component } = entry;
+                                                      const showComponentSummary =
+                                                        !shownComponentTotals.has(component.key);
+                                                      shownComponentTotals.add(component.key);
+                                                      return (
+                                                        <tr
+                                                          className="sah-block-row"
+                                                          key={`${group.name}-${component.key}`}
+                                                        >
+                                                          {rowIndex === 0 && (
+                                                            <td
+                                                              className="sah-block-name"
+                                                              rowSpan={componentRows.length}
+                                                            >
+                                                              {group.name}
+                                                            </td>
                                                           )}
-                                                        </td>
-                                                        <td className="text-end">—</td>
-                                                        <td className="text-end">—</td>
-                                                        <td>—</td>
-                                                      </tr>
-                                                      {component.blocks.length === 0 ? (
-                                                        <tr className="sah-block-row">
-                                                          <td colSpan={8}>No block allotments recorded.</td>
-                                                        </tr>
-                                                      ) : component.blocks.map((block) => (
-                                                        <tr className="sah-block-row" key={block.key}>
                                                           <td className="sah-component-name">
-                                                            {component.name}
+                                                            <strong>{component.name}</strong>
                                                           </td>
-                                                          <td className="sah-block-name">
-                                                            {block.name}
-                                                          </td>
-                                                          <td className="text-end">—</td>
-                                                          <td className="text-end">—</td>
-                                                          <td className="text-end">—</td>
                                                           <td className="text-end sah-value">
-                                                            {displayValue(block.target, isFinancial)}
+                                                            {showComponentSummary
+                                                              ? displayValue(
+                                                                  component.target,
+                                                                  isFinancial
+                                                                )
+                                                              : "—"}
+                                                          </td>
+                                                          <td className="text-end sah-value">
+                                                            {showComponentSummary
+                                                              ? displayValue(
+                                                                  component.distributed,
+                                                                  isFinancial
+                                                                )
+                                                              : "—"}
+                                                          </td>
+                                                          <td className="text-end sah-value">
+                                                            {showComponentSummary
+                                                              ? displayValue(
+                                                                  isFinancial
+                                                                    ? component.expenditure
+                                                                    : component.achieved,
+                                                                  isFinancial
+                                                                )
+                                                              : "—"}
+                                                          </td>
+                                                          <td className="text-end sah-value">
+                                                            {group.name === "—"
+                                                              ? "—"
+                                                              : displayValue(entry.target, isFinancial)}
                                                           </td>
                                                           <td className="text-end sah-value">
                                                             {displayValue(
                                                               isFinancial
-                                                                ? block.expenditure
-                                                                : block.achieved,
+                                                                ? entry.hasExpenditure
+                                                                  ? entry.expenditure
+                                                                  : null
+                                                                : entry.hasAchieved
+                                                                  ? entry.achieved
+                                                                  : null,
                                                               isFinancial
                                                             )}
                                                           </td>
-                                                          <td>{block.billDate || "—"}</td>
+                                                          <td>
+                                                            {[...entry.billDates].join(", ") || "—"}
+                                                          </td>
                                                         </tr>
-                                                      ))}
-                                                    </React.Fragment>
-                                                  ))}
+                                                      );
+                                                    });
+                                                  })}
                                                 </tbody>
                                               </Table>
                                             </div>
