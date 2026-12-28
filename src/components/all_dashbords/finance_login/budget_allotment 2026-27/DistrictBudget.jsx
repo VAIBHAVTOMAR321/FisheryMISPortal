@@ -479,9 +479,44 @@ const DistrictBudget = () => {
 
   const updateEntry = (rowId, field, value) => {
     setEntries((previous) =>
-      previous.map((entry) =>
-        entry.rowId === rowId ? { ...entry, [field]: value } : entry
-      )
+      previous.map((entry) => {
+        if (entry.rowId !== rowId) return entry;
+        if (field !== "financial") return { ...entry, [field]: value };
+        if (value === "") return { ...entry, financial: value };
+
+        const numeric = Number(value);
+        if (!Number.isFinite(numeric) || numeric < 0) {
+          return { ...entry, financial: value };
+        }
+
+        if (!hasSchemeFinancialData) return { ...entry, financial: value };
+
+        const currentEntry = previous.find((item) => item.rowId === rowId);
+        const initialFinancial = Math.max(
+          0,
+          Number(currentEntry?.initialFinancial) || 0
+        );
+        const otherDeltas = previous
+          .filter((item) => item.rowId !== rowId)
+          .reduce(
+            (total, item) =>
+              total +
+              Math.max(0, Number(item.financial) || 0) -
+              Math.max(0, Number(item.initialFinancial) || 0),
+            0
+          );
+        const othersFinancialTotal =
+          districtSchemeFinancialTotal - initialFinancial + otherDeltas;
+        const limit = Math.max(
+          0,
+          maxDistrictFinancialTotal - othersFinancialTotal
+        );
+
+        return {
+          ...entry,
+          financial: String(Math.min(numeric, limit)),
+        };
+      })
     );
   };
 
@@ -542,6 +577,27 @@ const DistrictBudget = () => {
 
     if (invalidEntry) {
       setError("Physical and financial values must be valid non-negative numbers.");
+      return;
+    }
+
+    if (
+      hasSchemeFinancialData &&
+      projectedDistrictFinancialTotal + otherDistrictsFinancialTotal >
+        selectedSchemeFinancialTotal + 0.005
+    ) {
+      const remaining = Math.max(
+        0,
+        selectedSchemeFinancialTotal -
+          otherDistrictsFinancialTotal -
+          projectedDistrictFinancialTotal
+      );
+      setError(
+        `The total financial allocation for ${selectedDistrict} and this scheme (${formatRupees(
+          projectedDistrictFinancialTotal + otherDistrictsFinancialTotal
+        )}) exceeds the scheme financial allocation (${formatRupees(
+          selectedSchemeFinancialTotal
+        )}). Remaining available: ${formatRupees(remaining)}.`
+      );
       return;
     }
 
@@ -648,14 +704,82 @@ const DistrictBudget = () => {
   const selectedSchemeDistrictFinancialTotal = currentScheme
     ? getSchemeDistrictFinancialTotal(selectedSchemeId)
     : 0;
-  const selectedSchemeFinancialAvailable = Math.max(
-    0,
-    selectedSchemeFinancialTotal - selectedSchemeDistrictFinancialTotal
+
+  const schemeFinancialRecords = useMemo(
+    () =>
+      selectedSchemeId
+        ? schemeFinancialAllotments.filter(
+            (item) => referenceId(item.scheme ?? item.scheme_id) === selectedSchemeId
+          )
+        : [],
+    [schemeFinancialAllotments, selectedSchemeId]
   );
-  const selectedSchemeFinancialOverallocated = Math.max(
+
+  const hasSchemeFinancialData = schemeFinancialRecords.length > 0;
+
+  const districtSchemeFinancialTotal =
+    selectedDistrict && selectedSchemeId
+      ? visibleDistrictAllotments.reduce(
+          (total, item) =>
+            districtName(item.district) === selectedDistrict &&
+            referenceId(item.scheme_id) === selectedSchemeId
+              ? total + Number(item.allot_financial_target || 0)
+              : total,
+          0
+        )
+      : 0;
+
+  const otherDistrictsFinancialTotal =
+    selectedSchemeDistrictFinancialTotal - districtSchemeFinancialTotal;
+
+  const maxDistrictFinancialTotal = Math.max(
     0,
-    selectedSchemeDistrictFinancialTotal - selectedSchemeFinancialTotal
+    selectedSchemeFinancialTotal - otherDistrictsFinancialTotal
   );
+
+  const entriesFinancialDelta = entries.reduce(
+    (total, entry) =>
+      total +
+      Math.max(0, Number(entry.financial) || 0) -
+      Math.max(0, Number(entry.initialFinancial) || 0),
+    0
+  );
+
+  const projectedDistrictFinancialTotal =
+    districtSchemeFinancialTotal + entriesFinancialDelta;
+
+  const projectedSchemeDistrictFinancialTotal =
+    selectedSchemeDistrictFinancialTotal + entriesFinancialDelta;
+
+  const projectedSchemeFinancialAvailable = Math.max(
+    0,
+    selectedSchemeFinancialTotal - projectedSchemeDistrictFinancialTotal
+  );
+
+  const projectedSchemeFinancialOverallocated = Math.max(
+    0,
+    projectedSchemeDistrictFinancialTotal - selectedSchemeFinancialTotal
+  );
+
+  const getFinancialLimit = (entry) => {
+    if (!hasSchemeFinancialData) return Infinity;
+
+    const initialFinancial = Math.max(0, Number(entry.initialFinancial) || 0);
+    const otherDeltas = entries
+      .filter((item) => item.rowId !== entry.rowId)
+      .reduce(
+        (total, item) =>
+          total +
+          Math.max(0, Number(item.financial) || 0) -
+          Math.max(0, Number(item.initialFinancial) || 0),
+        0
+      );
+
+    const othersFinancialTotal =
+      districtSchemeFinancialTotal - initialFinancial + otherDeltas;
+
+    return Math.max(0, maxDistrictFinancialTotal - othersFinancialTotal);
+  };
 
   return (
     <div className="dashboard-container">
@@ -1108,25 +1232,25 @@ const DistrictBudget = () => {
                         <div>
                           <span>Allotted to districts</span>
                           <strong>
-                            {formatRupees(selectedSchemeDistrictFinancialTotal)}
+                            {formatRupees(projectedSchemeDistrictFinancialTotal)}
                           </strong>
-                          <small>Sum of component-district-allotment amounts</small>
+                          <small>Includes current edits</small>
                         </div>
                         <div>
                           <span>Remaining after district allocations</span>
-                          <strong>{formatRupees(selectedSchemeFinancialAvailable)}</strong>
+                          <strong>{formatRupees(projectedSchemeFinancialAvailable)}</strong>
                           <small
                             className={
-                              selectedSchemeFinancialOverallocated > 0
+                              projectedSchemeFinancialOverallocated > 0
                                 ? "district-available-overallocated"
                                 : ""
                             }
                           >
-                            {selectedSchemeFinancialOverallocated > 0
+                            {projectedSchemeFinancialOverallocated > 0
                               ? `Over-allocated by ${formatRupees(
-                                  selectedSchemeFinancialOverallocated
+                                  projectedSchemeFinancialOverallocated
                                 )}`
-                              : "Scheme total minus district allotments"}
+                              : "Scheme total minus allotments incl. current edits"}
                           </small>
                         </div>
                         <div>
@@ -1169,6 +1293,8 @@ const DistrictBudget = () => {
                                       )
                                   );
 
+                                  const financialLimit = getFinancialLimit(entry);
+
                                   return (
                                     <tr key={entry.rowId}>
                                       <td className="district-number-col">
@@ -1206,9 +1332,21 @@ const DistrictBudget = () => {
                                         <Form.Control
                                           type="number"
                                           min="0"
+                                          max={
+                                            Number.isFinite(financialLimit)
+                                              ? financialLimit
+                                              : undefined
+                                          }
                                           step="any"
                                           placeholder="0.00"
                                           value={entry.financial}
+                                          title={
+                                            Number.isFinite(financialLimit)
+                                              ? `Maximum ${formatRupees(
+                                                  financialLimit
+                                                )} before this scheme is over-allocated`
+                                              : undefined
+                                          }
                                           onChange={(event) =>
                                             updateEntry(
                                               entry.rowId,
@@ -1259,7 +1397,8 @@ const DistrictBudget = () => {
                           <div className="district-form-footer">
                             <span>
                               Each changed row is submitted as a separate
-                              allocation request.
+                              allocation request. Financial targets are limited so the scheme is not
+                              over-allocated.
                             </span>
                             <Button
                               type="submit"
