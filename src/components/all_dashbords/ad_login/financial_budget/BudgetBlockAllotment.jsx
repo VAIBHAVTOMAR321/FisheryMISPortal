@@ -456,17 +456,14 @@ const BudgetBlockAllotment = () => {
         // Balance (available) comes from avail_phy_allo/avail_fin_allo on
         // the district API when present, for every block row of this
         // scheme/component; otherwise annual target - block allotted.
-        // Keep the API balance in rupees for display. Derive lakh units only
-        // for validation against block allotment inputs, which use lakhs.
+        // Keep district budgets, available balances and existing block
+        // allotments in the same API currency unit for display and validation.
         balancePhysical: target.hasAvailPhysical
           ? toNumber(target.availPhysical)
           : Math.max(annualPhysical - committedPhysical, 0),
         balanceFinancial: target.hasAvailFinancial
           ? toNumber(target.availFinancial)
-          : Math.max(annualFinancial - committedFinancial * 100000, 0),
-        balanceFinancialLakhs: target.hasAvailFinancial
-          ? toNumber(target.availFinancial) / 100000
-          : Math.max(annualFinancial / 100000 - committedFinancial, 0),
+          : Math.max(annualFinancial - committedFinancial, 0),
         monthlyAllotments,
       };
 
@@ -614,7 +611,7 @@ const BudgetBlockAllotment = () => {
     const entry = getEntry(row);
     const existing = getExistingAllotment(row, entry.block);
     const physical = Number(entry.physical);
-    const financialLakhs = Number(entry.financial);
+    const financial = Number(entry.financial);
 
     if (!entry.block || !entry.billDate) {
       setError("Select a block and bill date before saving.");
@@ -624,9 +621,9 @@ const BudgetBlockAllotment = () => {
       entry.physical === "" ||
       entry.financial === "" ||
       !Number.isFinite(physical) ||
-      !Number.isFinite(financialLakhs) ||
+      !Number.isFinite(financial) ||
       physical <= 0 ||
-      financialLakhs <= 0
+      financial <= 0
     ) {
       setError("Enter valid positive physical and financial allotment values.");
       return;
@@ -635,16 +632,16 @@ const BudgetBlockAllotment = () => {
     const physicalLimit =
       row.balancePhysical + toNumber(existing?.allot_physical_target);
     const financialLimit =
-      row.balanceFinancialLakhs + toNumber(existing?.allot_financial_target);
+      row.balanceFinancial + toNumber(existing?.allot_financial_target);
     if (physical > physicalLimit + 0.000001) {
       setError(
         `${row.componentName}: physical allotment exceeds the remaining target (${formatNumber(physicalLimit)} ${row.unit}).`
       );
       return;
     }
-    if (financialLakhs > financialLimit + 0.000001) {
+    if (financial > financialLimit + 0.000001) {
       setError(
-        `${row.componentName}: financial allotment exceeds the remaining budget (${formatNumber(financialLimit)} lakh).`
+        `${row.componentName}: financial allotment exceeds the remaining budget (₹ ${formatNumber(financialLimit)}).`
       );
       return;
     }
@@ -656,7 +653,7 @@ const BudgetBlockAllotment = () => {
       financial_year: row.financialYear,
       month,
       allot_physical_target: physical.toFixed(5),
-      allot_financial_target: financialLakhs.toFixed(5),
+      allot_financial_target: financial.toFixed(5),
       bill_date: entry.billDate,
     };
 
@@ -834,8 +831,8 @@ const BudgetBlockAllotment = () => {
               <Card.Body>
                 <span className="bba-summary-icon"><FaCoins /></span>
                 <div>
-                  <span className="bba-summary-label">Allotted Budget (₹ Lakh)</span>
-                  <strong>₹ {formatNumber(totals.allotted)} L</strong>
+                  <span className="bba-summary-label">Allotted Budget (₹)</span>
+                  <strong>₹ {formatNumber(totals.allotted)}</strong>
                   <small>{month} block allotments</small>
                 </div>
               </Card.Body>
@@ -865,7 +862,7 @@ const BudgetBlockAllotment = () => {
                   <th rowSpan={2}>Component</th>
                   <th colSpan={3}>Physical Target (Unit)</th>
                   <th colSpan={2}>District Financial Budget (₹)</th>
-                  <th>Block Allotment (₹ Lakh)</th>
+                  <th>Block Allotment (₹)</th>
                   <th rowSpan={2}>Block</th>
                   <th rowSpan={2}>Bill Date</th>
                   <th rowSpan={2}>Action</th>
@@ -936,7 +933,7 @@ const BudgetBlockAllotment = () => {
                             type="number"
                             min="0"
                             step="0.00001"
-                            aria-label={`${row.componentName} financial allotment in lakh`}
+                            aria-label={`${row.componentName} financial allotment in rupees`}
                             value={entry.financial}
                             onChange={(event) => updateEntry(row, "financial", event.target.value)}
                             disabled={allotmentsLoading || !canEditRow || rowSaving || isReadOnlyFilter}
