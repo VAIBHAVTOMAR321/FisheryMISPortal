@@ -91,12 +91,12 @@ const SecretaryLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onN
            },
            {
              label: "Our Deputy Director",
-             path: "/DistrictBudget",
+             path: "/OurDeputyDirector",
              icon: <FaPlusSquare />,
            },
            {
              label: "Our AD",
-             path: "/ComponentBudgetPhy",
+             path: "/OurAD",
              icon: <FaPlusSquare />,
            },
          ],
@@ -218,7 +218,7 @@ const SecretaryLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onN
           {sidebarOpen ? (
             <div className="logo-container">
               <div className="logo">
-                  Admin Panel
+                  Secretary Panel
               </div>
             </div>
           ) : (
