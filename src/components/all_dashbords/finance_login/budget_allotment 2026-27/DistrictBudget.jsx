@@ -86,11 +86,11 @@ const newEntry = (componentId, item = null) => ({
   allocation_id: item?.id || null,
   physical: String(item?.allot_physical_target ?? ""),
   financial: item
-    ? (Number(item.allot_financial_target || 0) / 100000).toFixed(5)
+    ? String(item?.allot_financial_target ?? "")
     : "",
   initialPhysical: String(item?.allot_physical_target ?? ""),
   initialFinancial: item
-    ? (Number(item.allot_financial_target || 0) / 100000).toFixed(5)
+    ? String(item?.allot_financial_target ?? "")
     : "",
 });
 
@@ -343,7 +343,6 @@ const DistrictBudget = () => {
       maximumFractionDigits: fractionDigits,
     });
 
-  const formatLakhs = (amount) => formatNumber(Number(amount || 0) / 100000);
   const formatRupees = (amount) => `₹ ${formatNumber(amount)}`;
 
   const districtSummaries = useMemo(() => {
@@ -556,9 +555,7 @@ const DistrictBudget = () => {
         component_id: entry.component_id,
         district: selectedDistrict,
         allot_physical_target: String(Number(entry.physical || 0)),
-        allot_financial_target: (
-          Number(entry.financial || 0) * 100000
-        ).toFixed(2),
+        allot_financial_target: Number(entry.financial || 0).toFixed(2),
       };
 
       try {
@@ -774,7 +771,7 @@ const DistrictBudget = () => {
                       </div>
                       <div>
                         <span>Allotted Financial Budget</span>
-                        <strong>{formatLakhs(totalDistrictFinancial)}</strong>
+                        <strong>{formatRupees(totalDistrictFinancial)}</strong>
                         <small>₹ lakh · selected session</small>
                       </div>
                     </Card>
@@ -862,7 +859,7 @@ const DistrictBudget = () => {
                                   </span>
                                 </td>
                                 <td className="text-end district-money">
-                                  {formatLakhs(district.financial)}
+                                  {formatRupees(district.financial)}
                                 </td>
                                 <td className="text-end district-physical">
                                   {formatNumber(district.physical)}
@@ -936,11 +933,8 @@ const DistrictBudget = () => {
                 <Row className="g-3 district-detail-summary">
                   <Col md={6}>
                     <Card className="district-detail-metric">
-                      <span>Financial allotted to district</span>
-                      <strong>
-                        {formatLakhs(selectedDistrictSummary?.financial)}{" "}
-                        <small>₹ lakh</small>
-                      </strong>
+                      <span>Financial allotted to district (₹ lakh)</span>
+                      <strong>{formatRupees(selectedDistrictSummary?.financial)}</strong>
                     </Card>
                   </Col>
                   <Col md={6}>
@@ -966,8 +960,8 @@ const DistrictBudget = () => {
                           <th>No.</th>
                           <th>Scheme</th>
                           <th>Component</th>
-                          <th className="text-end">Allotted Budget</th>
-                          <th className="text-end">Expenditure Budget</th>
+                          <th className="text-end">Allotted Budget (₹ lakh)</th>
+                          <th className="text-end">Expenditure Budget (₹ lakh)</th>
                           <th className="text-end">Physical Target</th>
                           <th className="text-end">Achieved Target</th>
                           <th className="text-center">Actions</th>
@@ -988,10 +982,14 @@ const DistrictBudget = () => {
                               <td>{getSchemeName(referenceId(item.scheme_id))}</td>
                               <td>{getComponentName(referenceId(item.component_id))}</td>
                               <td className="text-end district-money">
-                                {formatLakhs(item.allot_financial_target)}
+                                {item.allot_financial_target == null
+                                  ? "—"
+                                  : `₹ ${item.allot_financial_target}`}
                               </td>
                               <td className="text-end district-money">
-                                {formatLakhs(item.expenditure_budget)}
+                                {item.expenditure_budget == null
+                                  ? "—"
+                                  : `₹ ${item.expenditure_budget}`}
                               </td>
                               <td className="text-end district-physical">
                                 {formatNumber(item.allot_physical_target, 2)}
