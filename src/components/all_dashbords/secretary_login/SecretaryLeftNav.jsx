@@ -91,12 +91,12 @@ const SecretaryLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onN
            },
            {
              label: "Our Deputy Director",
-             path: "/DistrictBudget",
+             path: "/OurDeputyDirector",
              icon: <FaPlusSquare />,
            },
            {
              label: "Our AD",
-             path: "/ComponentBudgetPhy",
+             path: "/OurAD",
              icon: <FaPlusSquare />,
            },
          ],
@@ -107,12 +107,12 @@ const SecretaryLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onN
          submenu: [
            {
              label: "Inspector List",
-             path: "/OurDirector",
+             path: "/InspList",
              icon: <FaPlusSquare />,
            },
            {
              label: "Block-wise List",
-             path: "/DistrictBudget",
+             path: "/BlockWiseList",
              icon: <FaPlusSquare />,
            },
             
@@ -124,12 +124,17 @@ const SecretaryLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onN
          submenu: [
            {
              label: "Central Sector Scheme",
-             path: "/OurDirector",
+             path: "/CentralSectorScheme",
+             icon: <FaPlusSquare />,
+           },
+           {
+             label: "State Sector Scheme",
+             path: "/StateSectorScheme",
              icon: <FaPlusSquare />,
            },
            {
              label: "District Sector Scheme",
-             path: "/DistrictBudget",
+             path: "/DistrictSectorScheme",
              icon: <FaPlusSquare />,
            },
             
@@ -218,7 +223,7 @@ const SecretaryLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onN
           {sidebarOpen ? (
             <div className="logo-container">
               <div className="logo">
-                  Admin Panel
+                  Secretary Panel
               </div>
             </div>
           ) : (

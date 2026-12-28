@@ -61,10 +61,19 @@ import InspectorSeedProduction from "./components/all_dashbords/inspector_login/
 import InspectorSeedDistribution from "./components/all_dashbords/inspector_login/InspectorSeedDistribution";
 import DDdashBoard from "./components/all_dashbords/dd_login/DDdashBoard";
 import DirectorDashBoard from "./components/all_dashbords/director_login/DirectorDashBoard";
+import OurDirector from "./components/all_dashbords/secretary_login/administrative/OurDirector";
+import SecretaryDashBoard from "./components/all_dashbords/secretary_login/SecretaryDashBoard";
+import OurAD from "./components/all_dashbords/secretary_login/administrative/OurAD";
+import OurDeputyDirector from "./components/all_dashbords/secretary_login/administrative/OurDeputyDirector";
+import BlockWiseList from "./components/all_dashbords/secretary_login/our_inspector/BlockWiseList";
+import InspList from "./components/all_dashbords/secretary_login/our_inspector/InspList";
+import DistrictSectorScheme from "./components/all_dashbords/secretary_login/schemes_components/DistrictSectorScheme";
+import StateSectorScheme from "./components/all_dashbords/secretary_login/schemes_components/StateSectorScheme";
+import CentralSectorScheme from "./components/all_dashbords/secretary_login/schemes_components/CentralSectorScheme";
 // A wrapper component to conditionally render the NavBar
 const AppContent = () => {
   const location = useLocation();
-  const isDisRoute = ["/DDdashBoard","/FeedRequest","/SeedRequest","/AddFarmer","/FarmerInspection","/InspectorFishStock","/InspectorFishProduction","/InspectorSeedProduction","/InspectorSeedDistribution","/InspectorPhysicalAchievementLog","/InspectorFinancialExpenditureLog","/InspectorHatcheryAreaType","/BudgetTargetStats","/InspectorInspection","/MyFarmers","/BlockBudgetTarget","/FarmerAddFish","/ADFeedRequest","/ADSeedRequest","/FarmerFeedRequest","/FarmerSeedRequest", "/InspectorDashBoard", "/FinanceDashBoard", "/MySchemes", "/HatcheryAdd", "/HistoryFinancialold", "/BudgetScheme", "/DistrictBudget", "/ADDashBoard", "/ComponentBudgetPhy", "/HatcheryList", "/InspectorList", "/BlockwiseList", "/HistoryPhysicalold", "/DistrictSectorBudget", "/BudgetReportFinancial", "/BudgetReportPhysical", "/BudgetDistrictExpenditure", "/BudgetBlockAllotment", "/StatsEntryHistory","/AnglingBeats","/FishStock","/OurHatcheries","/FarmerDashBoard"].some((route) =>
+  const isDisRoute = ["/DDdashBoard","/FeedRequest","/SeedRequest","/AddFarmer","/FarmerInspection","/InspectorFishStock","/InspectorFishProduction","/InspectorSeedProduction","/InspectorSeedDistribution","/InspectorPhysicalAchievementLog","/InspectorFinancialExpenditureLog","/InspectorHatcheryAreaType","/BudgetTargetStats","/InspectorInspection","/MyFarmers","/BlockBudgetTarget","/FarmerAddFish","/ADFeedRequest","/ADSeedRequest","/FarmerFeedRequest","/FarmerSeedRequest", "/InspectorDashBoard", "/FinanceDashBoard", "/MySchemes", "/HatcheryAdd", "/HistoryFinancialold", "/BudgetScheme", "/DistrictBudget", "/ADDashBoard", "/ComponentBudgetPhy", "/HatcheryList", "/InspectorList", "/BlockwiseList", "/HistoryPhysicalold", "/DistrictSectorBudget", "/BudgetReportFinancial", "/BudgetReportPhysical", "/BudgetDistrictExpenditure", "/BudgetBlockAllotment", "/StatsEntryHistory","/AnglingBeats","/FishStock","/OurHatcheries","/FarmerDashBoard", "/OurDirector","/SecretaryDashBoard","/OurAD","/OurDeputyDirector","/BlockWiseList", "/InspList", "/DistrictSectorScheme", "/StateSectorScheme"].some((route) =>
     location.pathname.startsWith(route)
   );
 
@@ -78,7 +87,16 @@ const AppContent = () => {
          
 
           {/* Dis Routes */}
-         DirectorDashBoard
+        
+<Route path="/CentralSectorScheme" element={<CentralSectorScheme />} />
+<Route path="/StateSectorScheme" element={<StateSectorScheme />} />
+<Route path="/DistrictSectorScheme" element={<DistrictSectorScheme />} />
+<Route path="/InspList" element={<InspList />} />
+<Route path="/BlockWiseList" element={<BlockWiseList />} />
+<Route path="/OurDeputyDirector" element={<OurDeputyDirector />} />
+<Route path="/OurAD" element={<OurAD />} />
+<Route path="/SecretaryDashBoard" element={<SecretaryDashBoard />} />
+<Route path="/OurDirector" element={<OurDirector />} />
 <Route path="/DDdashBoard" element={<DDdashBoard />} />
 <Route path="/DirectorDashBoard" element={<DirectorDashBoard />} />
 <Route path="/InspectorDashBoard" element={<InspectorDashBoard />} />
