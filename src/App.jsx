@@ -60,6 +60,7 @@ import AddAreaType from "./components/all_dashbords/inspector_login/OurHacheries
 import InspectorSeedProduction from "./components/all_dashbords/inspector_login/InspectorSeedProduction";
 import InspectorSeedDistribution from "./components/all_dashbords/inspector_login/InspectorSeedDistribution";
 import DDdashBoard from "./components/all_dashbords/dd_login/DDdashBoard";
+import DirectorDashBoard from "./components/all_dashbords/director_login/DirectorDashBoard";
 // A wrapper component to conditionally render the NavBar
 const AppContent = () => {
   const location = useLocation();
@@ -77,8 +78,9 @@ const AppContent = () => {
          
 
           {/* Dis Routes */}
-         
+         DirectorDashBoard
 <Route path="/DDdashBoard" element={<DDdashBoard />} />
+<Route path="/DirectorDashBoard" element={<DirectorDashBoard />} />
 <Route path="/InspectorDashBoard" element={<InspectorDashBoard />} />
           <Route path="/ADDashBoard" element={<ADDashBoard />} />
           <Route path="/FinanceDashboard" element={<FinanceDashBoard />} />

@@ -64,17 +64,13 @@ const DDLeftnav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNavClick
         path: "/DDdashBoard",
         active: true,
       },
-       {
-      icon: <FaUserTie />,
-      label: "Our AD",
-      submenu: [
-        {
-          icon: <FaUsers />,
-          label: "AD List",
-          path: "https://fisheriesuk.in/fishery_mis/region/ad_page.php",
-        },
-      ],
-    },
+      {
+        icon: <FaTachometerAlt />,
+        label: "Our AD",
+        path: "/ADList",
+        active: true,
+      },
+      
     {
       icon: <FaUsers />,
       label: "Our Inspector",
@@ -82,7 +78,7 @@ const DDLeftnav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNavClick
         {
           icon: <FaUserTie />,
           label: "Inspector List",
-          path: "https://fisheriesuk.in/fishery_mis/region/ins_page.php",
+          path: "/OurInsPector",
         },
         {
           icon: <FaBuilding />,

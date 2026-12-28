@@ -387,20 +387,22 @@ function Home() {
     // Redirect to role-specific dashboards.
 if (form.role === 'Secretary') {
   navigate('/SecretaryDashBoard');
-} else if (form.role === 'Director') {
-  navigate('/DirectorDashBoard');
-} else if (form.role === 'Deputy Director') {
-  navigate('/DDdashBoard');
-} else if (form.role === 'Finance') {
-  navigate('/FinanceDashBoard');
-} else if (form.role === 'AD') {
-  navigate('/ADDashBoard');
-} else if (form.role === 'Inspector') {
-  navigate('/InspectorDashBoard');
-} else if (form.role === 'Farmer') {
-  navigate('/FarmerDashBoard');
+}if (form.role === "Director") {
+  navigate("/DirectorDashBoard");
+} else if (form.role === "Secretary") {
+  navigate("/SecretoryDashBoard");
+} else if (form.role === "Deputy Director") {
+  navigate("/DDdashBoard");
+} else if (form.role === "Finance") {
+  navigate("/FinanceDashBoard");
+} else if (form.role === "AD") {
+  navigate("/ADDashBoard");
+} else if (form.role === "Inspector") {
+  navigate("/InspectorDashBoard");
+} else if (form.role === "Farmer") {
+  navigate("/FarmerDashBoard");
 } else {
-  navigate('/DisDashboard');
+  navigate("/DisDashboard");
 }
     } catch {
       setError('Network error. Please check your connection and try again.');
