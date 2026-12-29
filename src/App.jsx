@@ -76,10 +76,11 @@ import OurInsPector from "./components/all_dashbords/dd_login/our_inspector/OurI
 import DDMyfarmer from "./components/all_dashbords/dd_login/DDMyfarmer";
 import DDseedRequest from "./components/all_dashbords/dd_login/DDseedRequest";
 import DDfeedRequest from "./components/all_dashbords/dd_login/DDfeedRequest";
+import DDFishStock from "./components/all_dashbords/dd_login/DDFishStock";
 // A wrapper component to conditionally render the NavBar
 const AppContent = () => {
   const location = useLocation();
-  const isDisRoute = ["/DDdashBoard", "/OurInsPector","/DDfeedRequest", "/DDseedRequest", "/DDMyfarmer", "/FeedRequest", "/DDBlockwiseList","/SeedRequest","/AddFarmer", "/FarmerInspection","/InspectorFishStock","/InspectorFishProduction","/InspectorSeedProduction","/InspectorSeedDistribution","/InspectorPhysicalAchievementLog","/InspectorFinancialExpenditureLog","/InspectorHatcheryAreaType","/BudgetTargetStats","/InspectorInspection","/MyFarmers","/BlockBudgetTarget","/FarmerAddFish","/ADFeedRequest","/ADSeedRequest","/FarmerFeedRequest","/FarmerSeedRequest", "/InspectorDashBoard", "/FinanceDashBoard", "/MySchemes", "/HatcheryAdd", "/HistoryFinancialold", "/BudgetScheme", "/DistrictBudget", "/ADDashBoard", "/ComponentBudgetPhy", "/HatcheryList", "/InspectorList", "/BlockwiseList", "/HistoryPhysicalold", "/DistrictSectorBudget", "/BudgetReportFinancial", "/BudgetReportPhysical", "/BudgetDistrictExpenditure", "/BudgetBlockAllotment", "/StatsEntryHistory","/AnglingBeats","/FishStock","/OurHatcheries","/FarmerDashBoard", "/OurDirector","/SecretaryDashBoard","/OurAD","/OurDeputyDirector","/BlockWiseList", "/InspList", "/DistrictSectorScheme", "/StateSectorScheme"].some((route) =>
+  const isDisRoute = ["/DDdashBoard", "/OurInsPector", "/DDFishStock", "/DDfeedRequest", "/DDseedRequest", "/DDMyfarmer", "/FeedRequest", "/DDBlockwiseList","/SeedRequest","/AddFarmer", "/FarmerInspection","/InspectorFishStock","/InspectorFishProduction","/InspectorSeedProduction","/InspectorSeedDistribution","/InspectorPhysicalAchievementLog","/InspectorFinancialExpenditureLog","/InspectorHatcheryAreaType","/BudgetTargetStats","/InspectorInspection","/MyFarmers","/BlockBudgetTarget","/FarmerAddFish","/ADFeedRequest","/ADSeedRequest","/FarmerFeedRequest","/FarmerSeedRequest", "/InspectorDashBoard", "/FinanceDashBoard", "/MySchemes", "/HatcheryAdd", "/HistoryFinancialold", "/BudgetScheme", "/DistrictBudget", "/ADDashBoard", "/ComponentBudgetPhy", "/HatcheryList", "/InspectorList", "/BlockwiseList", "/HistoryPhysicalold", "/DistrictSectorBudget", "/BudgetReportFinancial", "/BudgetReportPhysical", "/BudgetDistrictExpenditure", "/BudgetBlockAllotment", "/StatsEntryHistory","/AnglingBeats","/FishStock","/OurHatcheries","/FarmerDashBoard", "/OurDirector","/SecretaryDashBoard","/OurAD","/OurDeputyDirector","/BlockWiseList", "/InspList", "/DistrictSectorScheme", "/StateSectorScheme"].some((route) =>
     location.pathname.startsWith(route)
   );
 
@@ -95,6 +96,7 @@ const AppContent = () => {
           {/* Dis Routes */}
         
         
+<Route path="/DDFishStock" element={<DDFishStock />} />
 <Route path="/DDfeedRequest" element={<DDfeedRequest />} />
 <Route path="/DDseedRequest" element={<DDseedRequest />} />
 <Route path="/DDMyfarmer" element={<DDMyfarmer />} />

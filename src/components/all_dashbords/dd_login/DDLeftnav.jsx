@@ -162,7 +162,7 @@ const DDLeftnav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNavClick
     {
       icon: <FaFish />,
       label: "Fish Stock",
-      path: "https://fisheriesuk.in/fishery_mis/region/fish_stock.php",
+      path: "/DDFishStock",
     },
     {
       icon: <FaUsers />,
