@@ -98,6 +98,7 @@ const AppContent = () => {
     location.pathname.startsWith(route)
   );
 
+  
   return (
     <>
       {!isDisRoute && <NavBar />}
