@@ -179,6 +179,11 @@ const DDLeftnav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNavClick
       label: "Feed Request",
       path: "/DDfeedRequest",
     },
+     {
+      icon: <FaWater />,
+      label: "FeedBack",
+      path: "/DDFeedBack",
+    },
   ];
       
       
