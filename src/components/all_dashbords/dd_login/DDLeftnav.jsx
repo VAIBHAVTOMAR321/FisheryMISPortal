@@ -120,42 +120,42 @@ const DDLeftnav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNavClick
         {
           icon: <FaFileInvoiceDollar />,
           label: "Financial Report",
-          path: "https://fisheriesuk.in/fishery_mis/region/report_fin.php",
+          path: "/DDFinancialReport",
         },
         {
           icon: <FaClipboardList />,
           label: "Physical Report",
-          path: "https://fisheriesuk.in/fishery_mis/region/report_phy.php",
+          path: "/DDPhysicalReport",
         },
         {
           icon: <FaChartBar />,
           label: "District Progress Report",
-          path: "https://fisheriesuk.in/fishery_mis/region/report_dist.php",
+          path: "/DDDistrictprogressReport",
         },
         {
           icon: <FaFish />,
           label: "Fish Production",
-          path: "https://fisheriesuk.in/fishery_mis/region/report_fish.php",
+          path: "/DDFishProduction",
         },
         {
           icon: <FaWater />,
           label: "Hatchery Report",
-          path: "https://fisheriesuk.in/fishery_mis/region/report_hatc.php",
+          path: "/DDHatcheryReport",
         },
         {
           icon: <FaTractor />,
           label: "Angling Beat",
-          path: "https://fisheriesuk.in/fishery_mis/region/angling.php",
+          path: "/DDAnglingBeat",
         },
         {
           icon: <FaSeedling />,
           label: "Seed Production",
-          path: "https://fisheriesuk.in/fishery_mis/region/report_seed_prod.php",
+          path: "/DDSeedProduction",
         },
         {
           icon: <FaFileAlt />,
           label: "Seed Distribution",
-          path: "https://fisheriesuk.in/fishery_mis/region/report_seed_dist.php",
+          path: "/DDSeedDistribution",
         },
       ],
     },
@@ -176,7 +176,7 @@ const DDLeftnav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNavClick
     },
     {
       icon: <FaWater />,
-      label: "Seed Request",
+      label: "Feed Request",
       path: "/DDfeedRequest",
     },
   ];
