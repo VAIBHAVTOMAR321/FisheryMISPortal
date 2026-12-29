@@ -5,8 +5,9 @@ import { Container, Row, Col, Card, Spinner, Alert } from "react-bootstrap";
 
 import { FaCogs, FaProjectDiagram, FaBoxOpen, FaServer, FaCube } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
-import DisTopNav from "./DDTopNav";
-import DisLeftnav from "./DDLeftnav";
+import DDTopNav from "../DDTopNav";
+import DDLeftnav from "../DDLeftnav";
+
 
 
 
@@ -41,14 +42,14 @@ const OurInsPector = () => {
 
    return (
      <div className="dashboard-container">
-       <DisLeftnav
+       <DDLeftnav
          sidebarOpen={sidebarOpen}
          setSidebarOpen={setSidebarOpen}
          isMobile={isMobile}
          isTablet={isTablet}
        />
        <div className="main-content-dash">
-         <DisTopNav toggleSidebar={toggleSidebar} />
+         <DDTopNav toggleSidebar={toggleSidebar} />
 
          <Container fluid className="dashboard-box mt-3">
           DashBoard Content

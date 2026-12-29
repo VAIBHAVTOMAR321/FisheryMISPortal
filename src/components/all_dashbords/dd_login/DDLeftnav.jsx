@@ -83,7 +83,7 @@ const DDLeftnav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNavClick
         {
           icon: <FaBuilding />,
           label: "Block-wise List",
-          path: "https://fisheriesuk.in/fishery_mis/region/block_ins_page.php",
+          path: "/DDBlockwiseList",
         },
       ],
     },
