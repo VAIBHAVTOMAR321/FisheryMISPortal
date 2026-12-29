@@ -167,7 +167,7 @@ const DDLeftnav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNavClick
     {
       icon: <FaUsers />,
       label: "My Farmers",
-      path: "https://fisheriesuk.in/fishery_mis/region/farmer.php",
+      path: "/DDMyfarmer",
     },
     {
       icon: <FaWater />,

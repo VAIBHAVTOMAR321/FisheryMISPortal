@@ -7,6 +7,8 @@ import { FaCogs, FaProjectDiagram, FaBoxOpen, FaServer, FaCube } from "react-ico
 import { useNavigate } from "react-router-dom";
 import DirectorTopnav from "../director_login/DirectorTopnav";
 import DirectorLeftNav from "../director_login/DirectorLeftNav";
+import DDTopNav from "./DDTopNav";
+import DDLeftnav from "./DDLeftnav";
 
 
 
@@ -42,14 +44,14 @@ const DDdashBoard = () => {
 
    return (
      <div className="dashboard-container">
-       <DirectorLeftNav
+       <DDLeftnav
          sidebarOpen={sidebarOpen}
          setSidebarOpen={setSidebarOpen}
          isMobile={isMobile}
          isTablet={isTablet}
        />
        <div className="main-content-dash">
-         <DirectorTopnav toggleSidebar={toggleSidebar} />
+         <DDTopNav toggleSidebar={toggleSidebar} />
 
          <Container fluid className="dashboard-box mt-3">
           DashBoard Content

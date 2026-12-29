@@ -5,14 +5,15 @@ import { Container, Row, Col, Card, Spinner, Alert } from "react-bootstrap";
 
 import { FaCogs, FaProjectDiagram, FaBoxOpen, FaServer, FaCube } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
-import DDLeftnav from "../DDLeftnav";
-import DDTopNav from "../DDTopNav";
+import DirectorTopnav from "../director_login/DirectorTopnav";
+import DirectorLeftNav from "../director_login/DirectorLeftNav";
+import DDTopNav from "./DDTopNav";
+import DDLeftnav from "./DDLeftnav";
 
 
 
 
-
-const OurRegionalHead = () => {
+const DDMyfarmer = () => {
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [isMobile, setIsMobile] = useState(false);
   const [isTablet, setIsTablet] = useState(false);
@@ -60,4 +61,4 @@ const OurRegionalHead = () => {
    );
 };
 
-export default OurRegionalHead;
+export default DDMyfarmer;
