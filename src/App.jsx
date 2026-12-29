@@ -86,10 +86,11 @@ import DDPhysicalReport from "./components/all_dashbords/dd_login/our_reports/DD
 import DDSeedDistribution from "./components/all_dashbords/dd_login/our_reports/DDSeedDistribution";
 import DDSeedProduction from "./components/all_dashbords/dd_login/our_reports/DDSeedProduction";
 import DDFeedBack from "./components/all_dashbords/dd_login/DDFeedBack";
+import DDCooperatives from "./components/all_dashbords/dd_login/DDCooperatives";
 // A wrapper component to conditionally render the NavBar
 const AppContent = () => {
   const location = useLocation();
-  const isDisRoute = ["/DDdashBoard", "/DDFeedBack", "/DDSeedProduction", "/DDSeedDistribution", "/DDPhysicalReport", "/DDHatcheryReport", "/DDFishProduction", "/DDDistrictprogressReport", "/DDFinancialReport", "/OurInsPector", "/DDAnglingBeat", "/DDFishStock", "/DDfeedRequest", "/DDseedRequest", "/DDMyfarmer", "/FeedRequest", "/DDBlockwiseList","/SeedRequest","/AddFarmer", "/FarmerInspection","/InspectorFishStock","/InspectorFishProduction","/InspectorSeedProduction","/InspectorSeedDistribution","/InspectorPhysicalAchievementLog","/InspectorFinancialExpenditureLog","/InspectorHatcheryAreaType","/BudgetTargetStats","/InspectorInspection","/MyFarmers","/BlockBudgetTarget","/FarmerAddFish","/ADFeedRequest","/ADSeedRequest","/FarmerFeedRequest","/FarmerSeedRequest", "/InspectorDashBoard", "/FinanceDashBoard", "/MySchemes", "/HatcheryAdd", "/HistoryFinancialold", "/BudgetScheme", "/DistrictBudget", "/ADDashBoard", "/ComponentBudgetPhy", "/HatcheryList", "/InspectorList", "/BlockwiseList", "/HistoryPhysicalold", "/DistrictSectorBudget", "/BudgetReportFinancial", "/BudgetReportPhysical", "/BudgetDistrictExpenditure", "/BudgetBlockAllotment", "/StatsEntryHistory","/AnglingBeats","/FishStock","/OurHatcheries","/FarmerDashBoard", "/OurDirector","/SecretaryDashBoard","/OurAD","/OurDeputyDirector","/BlockWiseList", "/InspList", "/DistrictSectorScheme", "/StateSectorScheme"].some((route) =>
+  const isDisRoute = ["/DDdashBoard", "/DDCooperatives", "/DDFeedBack", "/DDSeedProduction", "/DDSeedDistribution", "/DDPhysicalReport", "/DDHatcheryReport", "/DDFishProduction", "/DDDistrictprogressReport", "/DDFinancialReport", "/OurInsPector", "/DDAnglingBeat", "/DDFishStock", "/DDfeedRequest", "/DDseedRequest", "/DDMyfarmer", "/FeedRequest", "/DDBlockwiseList","/SeedRequest","/AddFarmer", "/FarmerInspection","/InspectorFishStock","/InspectorFishProduction","/InspectorSeedProduction","/InspectorSeedDistribution","/InspectorPhysicalAchievementLog","/InspectorFinancialExpenditureLog","/InspectorHatcheryAreaType","/BudgetTargetStats","/InspectorInspection","/MyFarmers","/BlockBudgetTarget","/FarmerAddFish","/ADFeedRequest","/ADSeedRequest","/FarmerFeedRequest","/FarmerSeedRequest", "/InspectorDashBoard", "/FinanceDashBoard", "/MySchemes", "/HatcheryAdd", "/HistoryFinancialold", "/BudgetScheme", "/DistrictBudget", "/ADDashBoard", "/ComponentBudgetPhy", "/HatcheryList", "/InspectorList", "/BlockwiseList", "/HistoryPhysicalold", "/DistrictSectorBudget", "/BudgetReportFinancial", "/BudgetReportPhysical", "/BudgetDistrictExpenditure", "/BudgetBlockAllotment", "/StatsEntryHistory","/AnglingBeats","/FishStock","/OurHatcheries","/FarmerDashBoard", "/OurDirector","/SecretaryDashBoard","/OurAD","/OurDeputyDirector","/BlockWiseList", "/InspList", "/DistrictSectorScheme", "/StateSectorScheme"].some((route) =>
     location.pathname.startsWith(route)
   );
 
@@ -104,7 +105,8 @@ const AppContent = () => {
 
           {/* Dis Routes */}
         
-        
+      
+<Route path="/DDCooperatives" element={<DDCooperatives />} />
 <Route path="/DDFeedBack" element={<DDFeedBack />} />
 <Route path="/DDSeedProduction" element={<DDSeedProduction />} />
 <Route path="/DDSeedDistribution" element={<DDSeedDistribution />} />
