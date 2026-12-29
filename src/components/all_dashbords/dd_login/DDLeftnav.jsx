@@ -172,7 +172,12 @@ const DDLeftnav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNavClick
     {
       icon: <FaWater />,
       label: "Seed Request",
-      path: "https://fisheriesuk.in/fishery_mis/region/seed_req.php",
+      path: "/DDseedRequest",
+    },
+    {
+      icon: <FaWater />,
+      label: "Seed Request",
+      path: "/DDfeedRequest",
     },
   ];
       
