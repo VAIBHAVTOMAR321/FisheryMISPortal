@@ -111,7 +111,7 @@ const DDLeftnav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNavClick
     {
       icon: <FaUsers />,
       label: "Cooperatives",
-      path: "https://fisheriesuk.in/fishery_mis/region/monthly.php",
+      path: "/DDCooperatives",
     },
     {
       icon: <FaChartBar />,
