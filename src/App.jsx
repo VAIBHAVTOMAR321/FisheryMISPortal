@@ -110,6 +110,7 @@ const AppContent = () => {
         
       DDCentralSectorScheme
 <Route path="/DDCentralSectorScheme" element={<DDCentralSectorScheme />} />
+<Route path="/DDCooperatives" element={<DDCooperatives />} />
 <Route path="/DDStateSectorScheme" element={<DDStateSectorScheme />} />
 <Route path="/DDStateSectorScheme" element={<DDStateSectorScheme />} />
 <Route path="/DDDistrictSectorScheme" element={<DDDistrictSectorScheme />} />
