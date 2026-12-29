@@ -94,17 +94,17 @@ const DDLeftnav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNavClick
         {
           icon: <FaLandmark />,
           label: "Central Sector Scheme",
-          path: "https://fisheriesuk.in/fishery_mis/region/yojana_center.php",
+          path: "/DDCentralSectorScheme",
         },
         {
           icon: <FaBuilding />,
           label: "State Sector Scheme",
-          path: "https://fisheriesuk.in/fishery_mis/region/yojana_state.php",
+          path: "/DDStateSectorScheme",
         },
         {
           icon: <FaMapMarkedAlt />,
           label: "District Sector Scheme",
-          path: "https://fisheriesuk.in/fishery_mis/region/yojana_district.php",
+          path: "/DDDistrictSectorScheme",
         },
       ],
     },
