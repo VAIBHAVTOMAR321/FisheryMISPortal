@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Form, Button } from 'react-bootstrap';
@@ -101,6 +102,7 @@ const toUserOptions = (users) =>
       return { value: username, label: username };
     })
     .filter((option) => option.value);
+
 const API_ROLE_NAMES = {
   Secretary: 'Secretary',
   Director: 'Director',
@@ -238,7 +240,9 @@ function Home() {
     password: '',
     captcha: '',
   });
-  const [captcha, setCaptcha] = useState(Math.random().toString(36).substring(2, 8).toUpperCase());
+  const [captcha, setCaptcha] = useState(
+    Math.random().toString(36).substring(2, 8).toUpperCase()
+  );
   const [loading, setLoading] = useState(false);
   const [response, setResponse] = useState(null);
   const [error, setError] = useState(null);
@@ -274,12 +278,14 @@ function Home() {
     ? toUserOptions(activeRoleUsers.Director)
     : DIRECTOR_OPTIONS;
   const deputyDirectorOptions = activeRoleUsers
-    ? toUserOptions(activeRoleUsers['Deputy Director'] || activeRoleUsers.DeputyDirector)
+    ? toUserOptions(
+        activeRoleUsers['Deputy Director'] || activeRoleUsers.DeputyDirector
+      )
     : REGION_OPTIONS;
   const apiDistrictOptions = activeRoleUsers
-    ? toUserOptions(activeRoleUsers.district || activeRoleUsers.districts).map(
-        (option) => option.value
-      )
+    ? toUserOptions(
+        activeRoleUsers.district || activeRoleUsers.districts
+      ).map((option) => option.value)
     : [];
   const districtOptions =
     apiDistrictOptions.length > 0 ? apiDistrictOptions : INSPECTOR_DISTRICTS;
@@ -310,9 +316,14 @@ function Home() {
         },
         credentials: 'include',
         body: JSON.stringify({
-          ...(['AD', 'Deputy Director', 'Secretary'].includes(form.role)
+          ...(['AD', 'Deputy Director', 'Secretary', 'Director'].includes(
+            form.role
+          )
             ? { username: form.username }
-            : { email_or_phone: form.role === 'Inspector' ? form.mobile : form.username }),
+            : {
+                email_or_phone:
+                  form.role === 'Inspector' ? form.mobile : form.username,
+              }),
           password: form.password,
           role: API_ROLE_NAMES[form.role] || form.role,
         }),
@@ -330,23 +341,26 @@ function Home() {
           rawBody = '';
         }
       }
-      const responseUser = data.user || data.data?.user || data.data || data;
-      const parsedResponseUser = responseUser && typeof responseUser === 'object'
-        ? {
-            username: responseUser.username,
-            email_or_phone: responseUser.email_or_phone,
-            role: responseUser.role,
-            unique_id: responseUser.unique_id,
-            full_name: responseUser.full_name,
-            district:
-              responseUser.district ??
-              responseUser.district_name ??
-              data.district ??
-              data.data?.district ??
-              "",
-            message: responseUser.message,
-          }
-        : {};
+
+      const responseUserData =
+        data.user || data.data?.user || data.data || data;
+      const parsedResponseUser =
+        responseUserData && typeof responseUserData === 'object'
+          ? {
+              username: responseUserData.username,
+              email_or_phone: responseUserData.email_or_phone,
+              role: responseUserData.role,
+              unique_id: responseUserData.unique_id,
+              full_name: responseUserData.full_name,
+              district:
+                responseUserData.district ??
+                responseUserData.district_name ??
+                data.district ??
+                data.data?.district ??
+                '',
+              message: responseUserData.message,
+            }
+          : {};
 
       const isSuccess =
         res.ok &&
@@ -383,27 +397,29 @@ function Home() {
         data.data?.token;
       await login(parsedResponseUser, accessToken);
 
-      // Redirect to role-specific dashboards.
-    // Redirect to role-specific dashboards.
-if (form.role === 'Secretary') {
-  navigate('/SecretaryDashBoard');
-}if (form.role === "Director") {
-  navigate("/DirectorDashBoard");
-} else if (form.role === "Secretary") {
-  navigate("/SecretaryDashBoard");
-} else if (form.role === "Deputy Director") {
-  navigate("/DDdashBoard");
-} else if (form.role === "Finance") {
-  navigate("/FinanceDashBoard");
-} else if (form.role === "AD") {
-  navigate("/ADDashBoard");
-} else if (form.role === "Inspector") {
-  navigate("/InspectorDashBoard");
-} else if (form.role === "Farmer") {
-  navigate("/FarmerDashBoard");
-} else {
-  navigate("/DisDashboard");
-}
+      const userRole = String(
+        parsedResponseUser.role || data.role || form.role || ''
+      )
+        .trim()
+        .toLowerCase();
+
+      if (userRole === 'secretary') {
+        navigate('/SecretaryDashBoard');
+      } else if (userRole === 'director') {
+        navigate('/DirectorDashBoard');
+      } else if (userRole === 'deputy director') {
+        navigate('/DDdashBoard');
+      } else if (userRole === 'finance') {
+        navigate('/FinanceDashBoard');
+      } else if (userRole === 'ad' || userRole === 'district') {
+        navigate('/ADDashBoard');
+      } else if (userRole === 'inspector') {
+        navigate('/InspectorDashBoard');
+      } else if (userRole === 'farmer') {
+        navigate('/FarmerDashBoard');
+      } else {
+        navigate('/DisDashboard');
+      }
     } catch {
       setError('Network error. Please check your connection and try again.');
     } finally {
@@ -499,27 +515,24 @@ if (form.role === 'Secretary') {
         );
       case 'AD':
         return (
-          <>
-          
-            <select
-              name="username"
-              className="form-control"
-              value={form.username}
-              onChange={handleChange}
-              required
-            >
-              <option value="" disabled>
-                {activeRoleUsers && districtOptions.length === 0
-                  ? 'No active district available'
-                  : 'Choose District'}
+          <select
+            name="username"
+            className="form-control"
+            value={form.username}
+            onChange={handleChange}
+            required
+          >
+            <option value="" disabled>
+              {activeRoleUsers && districtOptions.length === 0
+                ? 'No active district available'
+                : 'Choose District'}
+            </option>
+            {districtOptions.map((d) => (
+              <option key={d} value={d}>
+                {d}
               </option>
-              {districtOptions.map((d) => (
-                <option key={d} value={d}>
-                  {d}
-                </option>
-              ))}
-            </select>
-          </>
+            ))}
+          </select>
         );
       default:
         return (
@@ -538,197 +551,212 @@ if (form.role === 'Secretary') {
   return (
     <section className="drc-login">
       <div className="hero-section">
-      <div className="login-container">
-        <div className="login-side login-left">
-          <div className="login-brand">
-            <FaUserShield className="brand-icon" />
-            <span className="brand-text">MIS Portal</span>
-          </div>
-          <h1 className="login-title">
-            <span>Fisheries</span> <strong>MIS Portal</strong>
-          </h1>
-          <p className="login-desc">
-            Management <span>|</span> Information <span>|</span> System for Fisheries Department, Uttarakhand
-          </p>
-          <p className="login-desc login-desc-sm">
-            Empowering fisheries administration with digital solutions for a sustainable and prosperous Uttarakhand.
-          </p>
-          <div className="hero-feature-grid" aria-label="Portal highlights">
-            {KEY_FEATURES.slice(0, 4).map((feature) => {
-              const FeatureIcon = feature.icon;
-              return (
-                <div className="hero-feature-card" key={feature.id}>
-                  <span className="hero-feature-icon" aria-hidden="true">
-                    <FeatureIcon />
-                  </span>
-                  <span>
-                    <strong>{feature.title}</strong>
-                    <small>{feature.description}</small>
-                  </span>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-
-        <div className="login-side login-right">
-          <div className="login-card">
-            <div className="login-card-heading">
-              <span className="login-card-icon" aria-hidden="true">
-                <FaLock />
-              </span>
-              <div>
-                <h2 className="card-title">{form.role} Login</h2>
-                <p className="card-subtitle">Select Role</p>
-              </div>
+        <div className="login-container">
+          <div className="login-side login-left">
+            <div className="login-brand">
+              <FaUserShield className="brand-icon" />
+              <span className="brand-text">MIS Portal</span>
             </div>
+            <h1 className="login-title">
+              <span>Fisheries</span> <strong>MIS Portal</strong>
+            </h1>
+            <p className="login-desc">
+              Management <span>|</span> Information <span>|</span> System for Fisheries Department, Uttarakhand
+            </p>
+            <p className="login-desc login-desc-sm">
+              Empowering fisheries administration with digital solutions for a sustainable and prosperous Uttarakhand.
+            </p>
+            <div className="hero-feature-grid" aria-label="Portal highlights">
+              {KEY_FEATURES.slice(0, 4).map((feature) => {
+                const FeatureIcon = feature.icon;
+                return (
+                  <div className="hero-feature-card" key={feature.id}>
+                    <span className="hero-feature-icon" aria-hidden="true">
+                      <FeatureIcon />
+                    </span>
+                    <span>
+                      <strong>{feature.title}</strong>
+                      <small>{feature.description}</small>
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
 
-            <form onSubmit={handleSubmit} className="login-form">
-              <div className="role-group">
-                <div className="role-options">
-                  {ROLES.map((role) => (
-                    <label key={role.value} className="role-option">
-                      <input
-                        type="radio"
-                        name="role"
-                        value={role.value}
-                        checked={form.role === role.value}
-                        onChange={(e) => handleRoleChange(e.target.value)}
-                      />
-                      <span>{role.label}</span>
-                    </label>
-                  ))}
+          <div className="login-side login-right">
+            <div className="login-card">
+              <div className="login-card-heading">
+                <span className="login-card-icon" aria-hidden="true">
+                  <FaLock />
+                </span>
+                <div>
+                  <h2 className="card-title">{form.role} Login</h2>
+                  <p className="card-subtitle">Select Role</p>
                 </div>
               </div>
 
-              <div className="login-fields-grid">
-                {form.role !== 'Inspector' && (
-                <div className="field-group">
-                  <label className="form-label">
-                    {form.role === 'Deputy Director'
-                      ? 'Select Region User'
-                      : ['Farmer', 'Finance', 'AD'].includes(form.role)
-                        ? 'Email or Phone'
-                        : form.role === 'Inspector'
-                          ? ''
-                          : 'Select User'}
-                  </label>
-                  <div className="input-with-icon">
-                    {['Farmer', 'Finance'].includes(form.role) && (
-                      <FaEnvelope aria-hidden="true" />
-                    )}
-                    {renderRoleSelector()}
-                  </div>
-                </div>
-              )}
-
-                {form.role === 'Inspector' && (
-                  <div className="field-group">
-                    <label className="form-label">Enter Mobile Number</label>
-                    <Form.Control
-                      type="tel"
-                      name="mobile"
-                      placeholder="Enter your mobile number"
-                      value={form.mobile || ''}
-                      onChange={(e) =>
-                        setForm((prev) => ({ ...prev, mobile: e.target.value }))
-                      }
-                      required
-                    />
-                  </div>
-                )}
-
-                <div className="field-group">
-                  <label className="form-label">
-                    <FaLock className="field-icon" /> Password
-                  </label>
-                  <div className="input-with-icon">
-                    <FaLock aria-hidden="true" />
-                    <Form.Control
-                      type="password"
-                      name="password"
-                      placeholder="Enter your password"
-                      value={form.password}
-                      onChange={handleChange}
-                      required
-                    />
+              <form onSubmit={handleSubmit} className="login-form">
+                <div className="role-group">
+                  <div className="role-options">
+                    {ROLES.map((role) => (
+                      <label key={role.value} className="role-option">
+                        <input
+                          type="radio"
+                          name="role"
+                          value={role.value}
+                          checked={form.role === role.value}
+                          onChange={(e) => handleRoleChange(e.target.value)}
+                        />
+                        <span>{role.label}</span>
+                      </label>
+                    ))}
                   </div>
                 </div>
 
-                <div className={`field-group ${form.role !== 'Inspector' ? 'full' : ''}`}>
-                  <label className="form-label">Enter Captcha</label>
-                  <div className="captcha-inline">
-                    <div className="captcha-box">
-                      <span className="captcha-text">{captcha}</span>
-                      <button
-                        type="button"
-                        className="captcha-refresh"
-                        onClick={() =>
-                          setCaptcha(
-                            Math.random()
-                              .toString(36)
-                              .substring(2, 8)
-                              .toUpperCase()
-                          )
-                        }
-                        aria-label="Refresh captcha"
-                      >
-                        ↻
-                      </button>
+                <div className="login-fields-grid">
+                  {form.role !== 'Inspector' && (
+                    <div className="field-group">
+                      <label className="form-label">
+                        {form.role === 'Deputy Director'
+                          ? 'Select Region User'
+                          : ['Farmer', 'Finance', 'AD'].includes(form.role)
+                            ? 'Email or Phone'
+                            : 'Select User'}
+                      </label>
+                      <div className="input-with-icon">
+                        {['Farmer', 'Finance'].includes(form.role) && (
+                          <FaEnvelope aria-hidden="true" />
+                        )}
+                        {renderRoleSelector()}
+                      </div>
                     </div>
-                    <Form.Control
-                      type="text"
-                      name="captcha"
-                      placeholder="Type the code above"
-                      value={form.captcha}
-                      onChange={handleChange}
-                      required
-                    />
+                  )}
+
+                  {form.role === 'Inspector' && (
+                    <div className="field-group">
+                      <label className="form-label">Enter Mobile Number</label>
+                      <Form.Control
+                        type="tel"
+                        name="mobile"
+                        placeholder="Enter your mobile number"
+                        value={form.mobile || ''}
+                        onChange={(e) =>
+                          setForm((prev) => ({ ...prev, mobile: e.target.value }))
+                        }
+                        required
+                      />
+                    </div>
+                  )}
+
+                  <div className="field-group">
+                    <label className="form-label">
+                      <FaLock className="field-icon" /> Password
+                    </label>
+                    <div className="input-with-icon">
+                      <FaLock aria-hidden="true" />
+                      <Form.Control
+                        type="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        value={form.password}
+                        onChange={handleChange}
+                        required
+                      />
+                    </div>
+                  </div>
+
+                  <div
+                    className={`field-group ${
+                      form.role !== 'Inspector' ? 'full' : ''
+                    }`}
+                  >
+                    <label className="form-label">Enter Captcha</label>
+                    <div className="captcha-inline">
+                      <div className="captcha-box">
+                        <span className="captcha-text">{captcha}</span>
+                        <button
+                          type="button"
+                          className="captcha-refresh"
+                          onClick={() =>
+                            setCaptcha(
+                              Math.random()
+                                .toString(36)
+                                .substring(2, 8)
+                                .toUpperCase()
+                            )
+                          }
+                          aria-label="Refresh captcha"
+                        >
+                          ↻
+                        </button>
+                      </div>
+                      <Form.Control
+                        type="text"
+                        name="captcha"
+                        placeholder="Type the code above"
+                        value={form.captcha}
+                        onChange={handleChange}
+                        required
+                      />
+                    </div>
                   </div>
                 </div>
-              </div>
 
-              {error && (
-                <div className="alert-error">{error}</div>
+                {error && <div className="alert-error">{error}</div>}
+
+                <Button
+                  type="submit"
+                  variant="primary"
+                  className="login-btn w-100"
+                  disabled={
+                    loading ||
+                    (form.role !== 'Inspector' && !form.username) ||
+                    !form.password ||
+                    !form.captcha ||
+                    (form.role === 'Inspector' && !form.mobile)
+                  }
+                >
+                  {loading ? 'Logging in...' : 'Login'}
+                </Button>
+              </form>
+
+              {response && (
+                <div className="login-success">
+                  <h3>Login Successful</h3>
+                  <p>
+                    <strong>Username:</strong>{' '}
+                    {responseUser.username ||
+                      responseUser.email_or_phone ||
+                      (form.role === 'Inspector' ? form.mobile : form.username)}
+                  </p>
+                  <p>
+                    <strong>Role:</strong>{' '}
+                    {responseUser.role || response.role || form.role}
+                  </p>
+                  {(responseUser.unique_id || response.unique_id) && (
+                    <p>
+                      <strong>Unique ID:</strong>{' '}
+                      {responseUser.unique_id || response.unique_id}
+                    </p>
+                  )}
+                  {(response.message || responseUser.message) && (
+                    <p>
+                      <strong>Message:</strong>{' '}
+                      {response.message || responseUser.message}
+                    </p>
+                  )}
+                </div>
               )}
-
-              <Button
-                type="submit"
-                variant="primary"
-                className="login-btn w-100"
-disabled={
-                   loading ||
-                   (form.role !== 'Inspector' && !form.username) ||
-                   !form.password ||
-                   !form.captcha ||
-                   (form.role === 'Inspector' && !form.mobile)
-                 }
-              >
-                {loading ? 'Logging in...' : 'Login'}
-              </Button>
-            </form>
-
-            {response && (
-              <div className="login-success">
-                <h3>Login Successful</h3>
-                <p><strong>Username:</strong> {responseUser.username || responseUser.email_or_phone || (form.role === 'Inspector' ? form.mobile : form.username)}</p>
-                <p><strong>Role:</strong> {responseUser.role || response.role || form.role}</p>
-                {(responseUser.unique_id || response.unique_id) && (
-                  <p><strong>Unique ID:</strong> {responseUser.unique_id || response.unique_id}</p>
-                )}
-                {(response.message || responseUser.message) && (
-                  <p><strong>Message:</strong> {response.message || responseUser.message}</p>
-                )}
-              </div>
-            )}
-
-            
+            </div>
           </div>
         </div>
       </div>
-      </div>
 
-      <section className="key-features-section" aria-labelledby="key-features-title">
+      <section
+        className="key-features-section"
+        aria-labelledby="key-features-title"
+      >
         <div className="key-features-heading">
           <div>
             <p className="key-features-eyebrow">Fisheries MIS Portal</p>
@@ -762,7 +790,9 @@ disabled={
                   </span>
                 </span>
                 <span className="key-feature-title">{feature.title}</span>
-                <span className="key-feature-description">{feature.description}</span>
+                <span className="key-feature-description">
+                  {feature.description}
+                </span>
                 <span
                   className="key-feature-detail"
                   id={`feature-detail-${feature.id}`}
@@ -777,7 +807,10 @@ disabled={
       </section>
 
       <div className="portal-sections-grid">
-        <section className="portal-info-section" aria-labelledby="quick-access-title">
+        <section
+          className="portal-info-section"
+          aria-labelledby="quick-access-title"
+        >
           <div className="portal-section-heading">
             <div>
               <p className="key-features-eyebrow">Useful links</p>
@@ -796,10 +829,14 @@ disabled={
                   className={`portal-action-card${isActive ? ' is-active' : ''}`}
                   aria-expanded={isActive}
                   aria-controls={`portal-detail-${item.id}`}
-                  onClick={() => setActivePortalItem(isActive ? null : item.id)}
+                  onClick={() =>
+                    setActivePortalItem(isActive ? null : item.id)
+                  }
                 >
                   <span className="portal-action-card-top">
-                    <span className="portal-action-number">{String(index + 1).padStart(2, '0')}</span>
+                    <span className="portal-action-number">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
                     <span className="portal-action-toggle" aria-hidden="true">
                       {isActive ? '−' : '+'}
                     </span>
@@ -818,7 +855,10 @@ disabled={
           </div>
         </section>
 
-        <section className="portal-info-section" aria-labelledby="key-statistics-title">
+        <section
+          className="portal-info-section"
+          aria-labelledby="key-statistics-title"
+        >
           <div className="portal-section-heading">
             <div>
               <p className="key-features-eyebrow">Portal overview</p>
@@ -837,7 +877,9 @@ disabled={
                   className={`portal-stat-card${isActive ? ' is-active' : ''}`}
                   aria-expanded={isActive}
                   aria-controls={`portal-detail-${stat.id}`}
-                  onClick={() => setActivePortalItem(isActive ? null : stat.id)}
+                  onClick={() =>
+                    setActivePortalItem(isActive ? null : stat.id)
+                  }
                 >
                   <span className="portal-stat-value">{stat.value}</span>
                   <span className="portal-stat-label">{stat.label}</span>
@@ -854,7 +896,10 @@ disabled={
           </div>
         </section>
 
-        <section className="portal-info-section" aria-labelledby="resources-title">
+        <section
+          className="portal-info-section"
+          aria-labelledby="resources-title"
+        >
           <div className="portal-section-heading">
             <div>
               <p className="key-features-eyebrow">Guides &amp; support</p>
@@ -878,9 +923,6 @@ disabled={
                   }
                 >
                   <span className="portal-resource-title">{resource.title}</span>
-                  <span className="portal-resource-arrow" aria-hidden="true">
-                    {isActive ? '−' : '↗'}
-                  </span>
                   <span
                     className="portal-card-detail"
                     id={`portal-detail-${resource.id}`}
@@ -899,3 +941,4 @@ disabled={
 }
 
 export default Home;
+

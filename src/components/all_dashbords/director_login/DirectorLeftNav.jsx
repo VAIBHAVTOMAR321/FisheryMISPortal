@@ -61,7 +61,7 @@ const DirectorLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNa
       {
         icon: <FaTachometerAlt />,
         label: "DashBoard",
-        path: "/DDdashBoard",
+        path: "/DirectorDashBoard",
         active: true,
       },
       {
@@ -73,7 +73,7 @@ const DirectorLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNa
       {
         icon: <FaTachometerAlt />,
         label: "Our AD",
-        path: "/OurRegionalHead",
+        path: "/DirectorOurAD",
      
       },
       
