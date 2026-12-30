@@ -138,7 +138,15 @@ const BudgetReportFinancial = () => {
     setLoading(true);
     setError("");
     try {
-      const report = await fetchSchemeAllotmentReport(authenticatedFetch);
+      const report = await fetchSchemeAllotmentReport((url, options) =>
+        authenticatedFetch(
+          url.replace(
+            "scheme-allotment-report/",
+            "district-scheme-allotment-report/"
+          ),
+          options
+        )
+      );
       setSchemes(report);
     } catch (loadError) {
       setError(loadError.message || "Unable to load the financial report.");
