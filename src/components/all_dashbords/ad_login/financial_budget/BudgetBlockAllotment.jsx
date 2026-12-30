@@ -1043,6 +1043,6 @@ const BudgetBlockAllotment = () => {
       </div>
     </div>
   );
-};
+}; 
 
 export default BudgetBlockAllotment;
