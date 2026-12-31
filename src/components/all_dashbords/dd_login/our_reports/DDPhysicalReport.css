@@ -1,7 +1,7 @@
 .hpo-page {
   --hpo-ink: #243449;
   --hpo-muted: #718096;
-  --hpo-teal: #087f8c;
+  --hpo-teal: #383be8;
   --hpo-green: #25b980;
   color: var(--hpo-ink);
   font-size: 12px;
@@ -22,7 +22,7 @@
   margin-bottom: 15px;
   color: #fff;
   border-radius: 10px;
-  background: linear-gradient(115deg, #138b83, #08666f);
+  background: #383be8;
   box-shadow: 0 7px 20px rgba(19, 139, 131, 0.14);
 }
 
@@ -111,12 +111,12 @@
   place-items: center;
   color: var(--hpo-teal);
   border-radius: 7px;
-  background: #e9f7f8;
+  background: #e8eafd;
   font-size: 13px;
 }
 
 .hpo-component-filter .hpo-filter-icon {
-  color: #1da975;
+  color: #383be8;
   background: #eaf8f1;
 }
 
@@ -128,7 +128,7 @@
 }
 
 .hpo-component-filter .hpo-filter-heading h2 {
-  color: #1da975;
+  color: #383be8;
 }
 
 .hpo-filter-heading p {
@@ -181,7 +181,7 @@
 }
 
 .hpo-page .hpo-component-filter .hpo-filter-button {
-  background: #2fbe89;
+  background: #383be8;
 }
 
 .hpo-page .hpo-filter-button:hover,
@@ -192,7 +192,7 @@
 
 .hpo-page .hpo-component-filter .hpo-filter-button:hover,
 .hpo-page .hpo-component-filter .hpo-filter-button:focus {
-  background: #209b6c;
+  background: #2a2dc7;
 }
 
 .hpo-report-toolbar {
@@ -362,8 +362,8 @@
 
 .hpo-page .badge.hpo-component-badge {
   --bs-badge-color: #fff;
-  --bs-badge-bg: #087f8c;
-  background-color: #087f8c;
+  --bs-badge-bg: #383be8;
+  background-color: #383be8;
   color: #fff;
 }
 

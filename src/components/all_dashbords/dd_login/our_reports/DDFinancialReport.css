@@ -1,7 +1,7 @@
 .hfo-page {
   --hfo-ink: #243449;
   --hfo-muted: #718096;
-  --hfo-teal: #087f8c;
+  --hfo-primary: #383be8;
   --hfo-green: #25b980;
   color: var(--hfo-ink);
   font-size: 12px;
@@ -22,7 +22,7 @@
   margin-bottom: 15px;
   color: #fff;
   border-radius: 10px;
-  background: linear-gradient(115deg, #087f8c, #096578);
+  background: linear-gradient(115deg, #383be8, #2a2dc7);
   box-shadow: 0 7px 20px rgba(8, 127, 140, 0.14);
 }
 
@@ -109,26 +109,26 @@
   width: 29px;
   height: 29px;
   place-items: center;
-  color: var(--hfo-teal);
+  color: var(--hfo-primary);
   border-radius: 7px;
-  background: #e9f7f8;
+  background: #e8eafd;
   font-size: 13px;
 }
 
 .hfo-component-filter .hfo-filter-icon {
-  color: #1da975;
+  color: #383be8;
   background: #eaf8f1;
 }
 
 .hfo-filter-heading h2 {
   margin: 0;
-  color: var(--hfo-teal);
+  color: var(--hfo-primary);
   font-size: 14px;
   font-weight: 700;
 }
 
 .hfo-component-filter .hfo-filter-heading h2 {
-  color: #1da975;
+  color: #383be8;
 }
 
 .hfo-filter-heading p {
@@ -181,7 +181,7 @@
 }
 
 .hfo-page .hfo-component-filter .hfo-filter-button {
-  background: #2fbe89;
+  background: #383be8;
 }
 
 .hfo-page .hfo-filter-button:hover,
@@ -192,7 +192,7 @@
 
 .hfo-page .hfo-component-filter .hfo-filter-button:hover,
 .hfo-page .hfo-component-filter .hfo-filter-button:focus {
-  background: #209b6c;
+  background: #2a2dc7;
 }
 
 .hfo-report-toolbar {
@@ -211,7 +211,7 @@
 
 .hfo-report-toolbar h2 {
   margin: 0;
-  color: var(--hfo-teal);
+  color: var(--hfo-primary);
   font-size: 16px;
   font-weight: 700;
 }
@@ -234,7 +234,7 @@
 
 .hfo-clear-button {
   padding: 4px 7px;
-  color: var(--hfo-teal);
+  color: var(--hfo-primary);
   font-size: 10px;
   font-weight: 600;
   text-decoration: none;
@@ -362,8 +362,8 @@
 
 .hfo-page .badge.hfo-scheme-badge {
   --bs-badge-color: #fff;
-  --bs-badge-bg: #087f8c;
-  background-color: #087f8c;
+  --bs-badge-bg: #383be8;
+  background-color: #383be8;
   color: #fff;
 }
 
@@ -406,7 +406,7 @@
 .hfo-state .spinner-border {
   width: 22px;
   height: 22px;
-  color: var(--hfo-teal);
+  color: var(--hfo-primary);
 }
 
 .hfo-alert {
