@@ -22,6 +22,7 @@ import DDTopNav from "../DDTopNav";
 import "./OurInspector.css";
 
 const API_BASE_URL = apiUrl("administrative-inspector/");
+const DISTRICT_LIST_URL = apiUrl("district-list/");
 
 const readApiResponse = async (response) => {
   const data = await response.json().catch(() => ({}));
@@ -39,8 +40,7 @@ const readApiResponse = async (response) => {
 };
 
 const OurInspector = () => {
-  const { user, authenticatedFetch, loading: authLoading } = useAuth();
-  const userDistrict = user?.district || user?.district_name || "";
+  const { authenticatedFetch, loading: authLoading } = useAuth();
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [isMobile, setIsMobile] = useState(false);
   const [isTablet, setIsTablet] = useState(false);
@@ -56,8 +56,8 @@ const OurInspector = () => {
     full_name: "",
     phone: "",
     designation: "Inspector",
-    district: userDistrict,
-    allotted_blocks: [],
+      district: "",
+      allotted_blocks: [],
     password: "",
     inspec_is_active: true,
   });
@@ -65,6 +65,7 @@ const OurInspector = () => {
   const [submitting, setSubmitting] = useState(false);
   const [deleteIds, setDeleteIds] = useState([]);
   const [deleteName, setDeleteName] = useState("");
+  const [districtOptions, setDistrictOptions] = useState([]);
   const [blockOptions, setBlockOptions] = useState([]);
   const [blockLoading, setBlockLoading] = useState(false);
   const [blockError, setBlockError] = useState("");
@@ -80,6 +81,29 @@ const OurInspector = () => {
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
   }, []);
+
+  const fetchDistricts = useCallback(async () => {
+    try {
+      const response = await authenticatedFetch(DISTRICT_LIST_URL, {
+        method: "GET",
+        credentials: "include",
+        headers: { Accept: "application/json" },
+      });
+      const data = await readApiResponse(response);
+      const records = Array.isArray(data)
+        ? data
+        : Array.isArray(data?.results)
+          ? data.results
+          : Array.isArray(data?.data)
+            ? data.data
+            : Array.isArray(data?.districts)
+              ? data.districts
+              : [];
+      setDistrictOptions(records.map((d) => ({ value: d.district || d.id, label: d.district })));
+    } catch (err) {
+      console.error("Error fetching districts:", err);
+    }
+  }, [authenticatedFetch]);
 
   const fetchInspectors = useCallback(async () => {
     try {
@@ -112,8 +136,9 @@ const OurInspector = () => {
 
   useEffect(() => {
     if (authLoading) return;
+    fetchDistricts();
     fetchInspectors();
-  }, [authLoading, fetchInspectors]);
+  }, [authLoading, fetchDistricts, fetchInspectors]);
 
   useEffect(() => {
     const district = formData.district.trim();
@@ -221,7 +246,7 @@ const OurInspector = () => {
       full_name: "",
       phone: "",
       designation: "Inspector",
-      district: userDistrict,
+      district: "",
       allotted_blocks: [],
       password: "",
       inspec_is_active: true,
@@ -236,7 +261,7 @@ const OurInspector = () => {
       full_name: inspector.full_name || "",
       phone: inspector.phone || "",
       designation: inspector.designation || "Inspector",
-      district: userDistrict || inspector.district || "",
+      district: inspector.district || "",
       allotted_blocks: Array.isArray(inspector.allotted_blocks) ? inspector.allotted_blocks : [],
       password: "",
       inspec_is_active: inspector.inspec_is_active !== false,
@@ -708,14 +733,19 @@ const OurInspector = () => {
                       <Form.Label className="fw-semibold">
                         District <span className="text-danger">*</span>
                       </Form.Label>
-                      <Form.Control
-                        type="text"
+                      <Form.Select
                         name="district"
                         value={formData.district}
-                        placeholder={userDistrict ? "" : "District not available for this account"}
-                        disabled
+                        onChange={handleInputChange}
                         className={formErrors.district ? "is-invalid" : ""}
-                      />
+                      >
+                        <option value="">Select District</option>
+                        {districtOptions.map((opt) => (
+                          <option key={opt.value} value={opt.value}>
+                            {opt.label}
+                          </option>
+                        ))}
+                      </Form.Select>
                       <Form.Control.Feedback type="invalid">{formErrors.district}</Form.Control.Feedback>
                     </Form.Group>
                   </Col>
