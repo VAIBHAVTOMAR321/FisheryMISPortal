@@ -221,7 +221,9 @@ const InspectionDetails = () => {
 
   useEffect(() => {
     if (authLoading) return;
-    fetchInspections(false);
+    (async () => {
+      await fetchInspections(false);
+    })();
   }, [authLoading, user?.id, fetchInspections]);
 
   const filteredInspections = useMemo(() => {
