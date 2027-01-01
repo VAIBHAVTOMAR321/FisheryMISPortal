@@ -109,7 +109,7 @@ const buildPhysicalRows = (schemes) => {
   return rows;
 };
 
-const DDPhysicalReport = () => {
+const DDPhysicalReport = ({ LeftNav = DDLeftNav, TopNav = DDTopNav }) => {
   const { authenticatedFetch } = useAuth();
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [isMobile, setIsMobile] = useState(false);
@@ -240,14 +240,14 @@ const DDPhysicalReport = () => {
 
   return (
     <div className="dashboard-container">
-      <DDLeftNav
+      <LeftNav
         sidebarOpen={sidebarOpen}
         setSidebarOpen={setSidebarOpen}
         isMobile={isMobile}
         isTablet={isTablet}
       />
       <div className="main-content-dash">
-        <DDTopNav toggleSidebar={toggleSidebar} />
+        <TopNav toggleSidebar={toggleSidebar} />
         <Container fluid className="dashboard-box mt-3 hpo-page">
           <header className="hpo-header">
             <div className="hpo-header-icon"><FaBullseye /></div>

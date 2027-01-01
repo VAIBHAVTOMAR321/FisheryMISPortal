@@ -61,6 +61,7 @@ import InspectorSeedProduction from "./components/all_dashbords/inspector_login/
 import InspectorSeedDistribution from "./components/all_dashbords/inspector_login/InspectorSeedDistribution";
 import DDdashBoard from "./components/all_dashbords/dd_login/DDdashBoard";
 import DirectorDashBoard from "./components/all_dashbords/director_login/DirectorDashBoard";
+import OurRegionalHead from "./components/all_dashbords/director_login/OurRegionalHead";
 import OurDirector from "./components/all_dashbords/secretary_login/administrative/OurDirector";
 import SecretaryDashBoard from "./components/all_dashbords/secretary_login/SecretaryDashBoard";
 import OurAD from "./components/all_dashbords/secretary_login/administrative/OurAD";
@@ -96,10 +97,27 @@ import DirectorInspectorList from "./components/all_dashbords/director_login/dir
 import DirectorBlockwiseList from "./components/all_dashbords/director_login/dir_our_inspector/DirectorBlockwiseList";
 import DirCentralSectorScheme from "./components/all_dashbords/director_login/schemes/DirCentralSectorScheme";
 import DirStateSectorScheme from "./components/all_dashbords/director_login/schemes/DirStateSectorScheme";
+import DirDistrictSectorScheme from "./components/all_dashbords/director_login/schemes/DirDistrictSectorScheme";
+import DirHatcheryReport from "./components/all_dashbords/director_login/reports/DirHatcheryReport";
+import {
+  DirAnglingBeat,
+  DirCooperatives,
+  DirDistrictProgressReport,
+  DirFeedBack,
+  DirFeedRequest,
+  DirFinancialReport,
+  DirFishProduction,
+  DirFishStock,
+  DirMyfarmer,
+  DirPhysicalReport,
+  DirSeedDistribution,
+  DirSeedProduction,
+  DirSeedRequest,
+} from "./components/all_dashbords/director_login/DirectorDDPages";
 // A wrapper component to conditionally render the NavBar
 const AppContent = () => {
   const location = useLocation();
-  const isDisRoute = ["/DDdashBoard","/DirStateSectorScheme","/DirectorInspectorList","/DirCentralSectorScheme","/DirectorBlockwiseList","/DirectorOurAD", "/ADList","/FarmerList","/InspectionDetails", "/DirectorDashBoard", "/DDCentralSectorScheme", "/DDDistrictSectorScheme", "/DDStateSectorScheme", "/DDCooperatives", "/DDFeedBack", "/DDSeedProduction", "/DDSeedDistribution", "/DDPhysicalReport", "/DDHatcheryReport", "/DDFishProduction", "/DDDistrictprogressReport", "/DDFinancialReport", "/OurInsPector", "/DDAnglingBeat", "/DDFishStock", "/DDfeedRequest", "/DDseedRequest", "/DDMyfarmer", "/FeedRequest", "/DDBlockwiseList","/SeedRequest","/AddFarmer", "/FarmerInspection","/InspectorFishStock","/InspectorFishProduction","/InspectorSeedProduction","/InspectorSeedDistribution","/InspectorPhysicalAchievementLog","/InspectorFinancialExpenditureLog","/InspectorHatcheryAreaType","/BudgetTargetStats", "/InspectorInspection","/MyFarmers","/BlockBudgetTarget","/FarmerAddFish","/ADFeedRequest","/ADSeedRequest","/FarmerFeedRequest","/FarmerSeedRequest", "/InspectorDashBoard", "/FinanceDashBoard", "/MySchemes", "/HatcheryAdd", "/HistoryFinancialold", "/BudgetScheme", "/DistrictBudget", "/ADDashBoard", "/ComponentBudgetPhy", "/HatcheryList", "/InspectorList", "/BlockwiseList", "/HistoryPhysicalold", "/DistrictSectorBudget", "/BudgetReportFinancial",  "/BudgetReportPhysical", "/BudgetDistrictExpenditure", "/BudgetBlockAllotment", "/StatsEntryHistory","/AnglingBeats","/FishStock","/OurHatcheries","/FarmerDashBoard", "/OurDirector","/SecretaryDashBoard","/OurAD","/OurDeputyDirector","/BlockWiseList", "/InspList", "/DistrictSectorScheme", "/StateSectorScheme"].some((route) =>
+  const isDisRoute = ["/DDdashBoard","/DirStateSectorScheme","/DirHatcheryReport","/DirDistrictSectorScheme","/DirectorInspectorList","/DirCentralSectorScheme","/DirectorBlockwiseList","/DirectorOurAD","/OurRegionalHead","/DirCooperatives","/DirFinancialReport","/DirPhysicalReport","/DirDistrictProgressReport","/DirFishProduction","/DirAnglingBeat","/DirSeedProduction","/DirSeedDistribution","/DirFishStock","/DirMyfarmer","/DirSeedRequest","/DirFeedRequest","/DirFeedBack", "/ADList","/FarmerList","/InspectionDetails", "/DirectorDashBoard", "/DDCentralSectorScheme", "/DDDistrictSectorScheme", "/DDStateSectorScheme", "/DDCooperatives", "/DDFeedBack", "/DDSeedProduction", "/DDSeedDistribution", "/DDPhysicalReport", "/DDHatcheryReport", "/DDFishProduction", "/DDDistrictprogressReport", "/DDFinancialReport", "/OurInsPector", "/DDAnglingBeat", "/DDFishStock", "/DDfeedRequest", "/DDseedRequest", "/DDMyfarmer", "/FeedRequest", "/DDBlockwiseList","/SeedRequest","/AddFarmer", "/FarmerInspection","/InspectorFishStock","/InspectorFishProduction","/InspectorSeedProduction","/InspectorSeedDistribution","/InspectorPhysicalAchievementLog","/InspectorFinancialExpenditureLog","/InspectorHatcheryAreaType","/BudgetTargetStats", "/InspectorInspection","/MyFarmers","/BlockBudgetTarget","/FarmerAddFish","/ADFeedRequest","/ADSeedRequest","/FarmerFeedRequest","/FarmerSeedRequest", "/InspectorDashBoard", "/FinanceDashBoard", "/MySchemes", "/HatcheryAdd", "/HistoryFinancialold", "/BudgetScheme", "/DistrictBudget", "/ADDashBoard", "/ComponentBudgetPhy", "/HatcheryList", "/InspectorList", "/BlockwiseList", "/HistoryPhysicalold", "/DistrictSectorBudget", "/BudgetReportFinancial",  "/BudgetReportPhysical", "/BudgetDistrictExpenditure", "/BudgetBlockAllotment", "/StatsEntryHistory","/AnglingBeats","/FishStock","/OurHatcheries","/FarmerDashBoard", "/OurDirector","/SecretaryDashBoard","/OurAD","/OurDeputyDirector","/BlockWiseList", "/InspList", "/DistrictSectorScheme", "/StateSectorScheme"].some((route) =>
     location.pathname.startsWith(route)
   );
 
@@ -150,6 +168,7 @@ const AppContent = () => {
 <Route path="/OurDirector" element={<OurDirector />} />
 <Route path="/DDdashBoard" element={<DDdashBoard />} />
 <Route path="/DirectorDashBoard" element={<DirectorDashBoard />} />
+<Route path="/OurRegionalHead" element={<OurRegionalHead />} />
 <Route path="/InspectorDashBoard" element={<InspectorDashBoard />} />
           <Route path="/ADDashBoard" element={<ADDashBoard />} />
           <Route path="/FinanceDashboard" element={<FinanceDashBoard />} />
@@ -200,6 +219,21 @@ const AppContent = () => {
           <Route path="/DirectorBlockwiseList" element={<DirectorBlockwiseList />} />
           <Route path="/DirCentralSectorScheme" element={<DirCentralSectorScheme />} />
           <Route path="/DirStateSectorScheme" element={<DirStateSectorScheme />} />
+          <Route path="/DirDistrictSectorScheme" element={<DirDistrictSectorScheme />} />
+          <Route path="/DirHatcheryReport" element={<DirHatcheryReport />} />
+          <Route path="/DirCooperatives" element={<DirCooperatives />} />
+          <Route path="/DirFinancialReport" element={<DirFinancialReport />} />
+          <Route path="/DirPhysicalReport" element={<DirPhysicalReport />} />
+          <Route path="/DirDistrictProgressReport" element={<DirDistrictProgressReport />} />
+          <Route path="/DirFishProduction" element={<DirFishProduction />} />
+          <Route path="/DirAnglingBeat" element={<DirAnglingBeat />} />
+          <Route path="/DirSeedProduction" element={<DirSeedProduction />} />
+          <Route path="/DirSeedDistribution" element={<DirSeedDistribution />} />
+          <Route path="/DirFishStock" element={<DirFishStock />} />
+          <Route path="/DirMyfarmer" element={<DirMyfarmer />} />
+          <Route path="/DirSeedRequest" element={<DirSeedRequest />} />
+          <Route path="/DirFeedRequest" element={<DirFeedRequest />} />
+          <Route path="/DirFeedBack" element={<DirFeedBack />} />
           {/* Add other Dis routes from DisLeftNav here as needed */}
         </Routes>
       </div>

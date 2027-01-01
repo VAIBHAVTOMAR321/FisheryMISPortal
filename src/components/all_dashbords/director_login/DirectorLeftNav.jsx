@@ -16,8 +16,15 @@ import {
   FaBuilding,
   FaLandmark,
   FaMapMarkedAlt,
-  FaFileAlt,
-  FaTractor,
+  FaListUl,
+  FaIdBadge,
+  FaBook,
+  FaHandshake,
+  FaChartLine,
+  FaTruck,
+  FaCloudDownloadAlt,
+  FaDrumstickBite,
+  FaComments,
 } from "react-icons/fa";
 
 import "../../../../src/assets/css/adminleftnav.css";
@@ -25,9 +32,19 @@ import "../../../../src/assets/css/adminleftnav.css";
 
 import { Link, useNavigate, useLocation } from "react-router-dom";
 
+const normalizePath = (path) => (path && path !== "/" ? path.replace(/\/+$/, "") : "/");
 
+const isPathActive = (path, currentPath) => {
+  if (!path) return false;
+  const current = normalizePath(currentPath);
+  const target = normalizePath(path);
+  return current === target || current.startsWith(`${target}/`);
+};
 
-
+const isItemActive = (item, currentPath) =>
+  item.path
+    ? isPathActive(item.path, currentPath)
+    : Boolean(item.submenu?.some((subItem) => isPathActive(subItem.path, currentPath)));
 
 const DirectorLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNavClick }) => {
   
@@ -37,7 +54,7 @@ const DirectorLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNa
  
   const [openSubmenu, setOpenSubmenu] = useState(null);
   const toggleSubmenu = (index) => {
-    setOpenSubmenu(openSubmenu === index ? null : index);
+    setOpenSubmenu((previous) => (previous === index ? null : index));
   };
 
   // Automatically close sidebar when navigating on mobile or tablet views
@@ -62,43 +79,39 @@ const DirectorLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNa
         icon: <FaTachometerAlt />,
         label: "DashBoard",
         path: "/DirectorDashBoard",
-        active: true,
       },
       {
-        icon: <FaTachometerAlt />,
+        icon: <FaMapMarkedAlt />,
         label: "Our Regional Head",
         path: "/OurRegionalHead",
-     
       },
       {
-        icon: <FaTachometerAlt />,
+        icon: <FaIdBadge />,
         label: "Our AD",
         path: "/DirectorOurAD",
-     
       },
-      
     {
-      icon: <FaUsers />,
+      icon: <FaUserTie />,
       label: "Our Inspector",
       submenu: [
         {
-          icon: <FaUserTie />,
+          icon: <FaIdBadge />,
           label: "Inspector List",
           path: "/DirectorInspectorList",
         },
         {
-          icon: <FaBuilding />,
+          icon: <FaListUl />,
           label: "Block-wise List",
           path: "/DirectorBlockwiseList",
         },
       ],
     },
   {
-      icon: <FaUsers />,
-      label: "योजना/कार्यक्रम ",
+      icon: <FaBook />,
+      label: "योजना/कार्यक्रम",
       submenu: [
         {
-          icon: <FaUserTie />,
+          icon: <FaLandmark />,
           label: "Central Sector Scheme",
           path: "/DirCentralSectorScheme",
         },
@@ -110,82 +123,96 @@ const DirectorLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNa
          {
           icon: <FaBuilding />,
           label: "District Sector Scheme",
-          path: "https://fisheriesuk.in/fishery_mis/region/block_ins_page.php",
+          path: "/DirDistrictSectorScheme",
         },
       ],
     },
-
     {
-      icon: <FaUsers />,
+      icon: <FaHandshake />,
+      label: "Cooperatives",
+      path: "/DirCooperatives",
+    },
+    {
+      icon: <FaChartBar />,
       label: "Our Reports",
       submenu: [
         {
-          icon: <FaUserTie />,
-          label: "Hatchery Data",
-          path: "/OurInsPector",
+          icon: <FaFileInvoiceDollar />,
+          label: "Financial Report",
+          path: "/DirFinancialReport",
         },
         {
-          icon: <FaBuilding />,
+          icon: <FaClipboardList />,
           label: "Physical Report",
-          path: "https://fisheriesuk.in/fishery_mis/region/block_ins_page.php",
-        },
-         {
-          icon: <FaBuilding />,
-          label: "District progress Report",
-          path: "https://fisheriesuk.in/fishery_mis/region/block_ins_page.php",
-        },
-         {
-          icon: <FaBuilding />,
-          label: "Fish Production",
-          path: "https://fisheriesuk.in/fishery_mis/region/block_ins_page.php",
+          path: "/DirPhysicalReport",
         },
         {
-          icon: <FaBuilding />,
+          icon: <FaChartLine />,
+          label: "District Progress Report",
+          path: "/DirDistrictProgressReport",
+        },
+        {
+          icon: <FaFish />,
+          label: "Fish Production",
+          path: "/DirFishProduction",
+        },
+        {
+          icon: <FaWater />,
           label: "Hatchery Report",
-          path: "https://fisheriesuk.in/fishery_mis/region/block_ins_page.php",
+          path: "/DirHatcheryReport",
         },
-          {
-          icon: <FaBuilding />,
+        {
+          icon: <FaMapMarkedAlt />,
           label: "Angling Beat",
-          path: "https://fisheriesuk.in/fishery_mis/region/block_ins_page.php",
+          path: "/DirAnglingBeat",
         },
-          {
-          icon: <FaBuilding />,
+        {
+          icon: <FaSeedling />,
           label: "Seed Production",
-          path: "https://fisheriesuk.in/fishery_mis/region/block_ins_page.php",
+          path: "/DirSeedProduction",
         },
-         {
-          icon: <FaBuilding />,
+        {
+          icon: <FaTruck />,
           label: "Seed Distribution",
-          path: "https://fisheriesuk.in/fishery_mis/region/block_ins_page.php",
+          path: "/DirSeedDistribution",
         },
       ],
     },
-  
     {
-      icon: <FaWater />,
+      icon: <FaFish />,
       label: "Fish Stock",
-      path: "https://fisheriesuk.in/fishery_mis/region/seed_req.php",
+      path: "/DirFishStock",
     },
-     {
-      icon: <FaWater />,
+    {
+      icon: <FaUsers />,
       label: "My Farmers",
-      path: "https://fisheriesuk.in/fishery_mis/region/seed_req.php",
+      path: "/DirMyfarmer",
     },
-     {
-      icon: <FaWater />,
+    {
+      icon: <FaCloudDownloadAlt />,
       label: "Seed Request",
-      path: "https://fisheriesuk.in/fishery_mis/region/seed_req.php",
+      path: "/DirSeedRequest",
     },
-     {
-      icon: <FaWater />,
-      label: "Feedback",
-      path: "https://fisheriesuk.in/fishery_mis/region/seed_req.php",
+    {
+      icon: <FaDrumstickBite />,
+      label: "Feed Request",
+      path: "/DirFeedRequest",
     },
-  ];
-      
-      
-    
+    {
+      icon: <FaComments />,
+      label: "FeedBack",
+      path: "/DirFeedBack",
+    },
+  ].map((item) => ({
+    ...item,
+    isActive: isItemActive(item, location.pathname),
+  }));
+
+  const activeMenuIndex = menuItems.findIndex((item) => item.isActive);
+
+  useEffect(() => {
+    setOpenSubmenu(activeMenuIndex >= 0 ? activeMenuIndex : null);
+  }, [location.pathname, activeMenuIndex]);
 
   //  Auto-close sidebar when switching to mobile or tablet
 
@@ -210,16 +237,12 @@ const DirectorLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNa
 
         <Nav className="sidebar-nav flex-column">
           
-         {menuItems
-  .filter(item =>
-    item.allowedRoles ? item.allowedRoles.includes(userRole) : true
-  )
-  .map((item, index) => (
+         {menuItems.map((item, index) => (
     <div key={index}>
       {/* If submenu exists */}
       {item.submenu ? (
         <Nav.Link
-          className={`nav-item ${item.active ? "active" : ""}`}
+          className={`nav-item ${item.isActive ? "active" : ""}`}
           onClick={() => toggleSubmenu(index)}
         >
           <span className="nav-icon">{item.icon}</span>
@@ -231,8 +254,8 @@ const DirectorLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNa
       ) : (
          <Link
            to={item.path}
-           className={`nav-item nav-link ${item.active ? "active" : ""}`}
-           onClick={(e) => handleItemClick(e, item.path, item.active)}
+           className={`nav-item nav-link ${item.isActive ? "active" : ""}`}
+           onClick={(e) => handleItemClick(e, item.path, item.isActive)}
          >
            <span className="nav-icon">{item.icon}</span>
            <span className="nav-text">{item.label}</span>
@@ -247,8 +270,8 @@ const DirectorLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNa
                  <Link
                    key={subIndex}
                    to={subItem.path}
-                   className="submenu-item-user nav-link"
-                   onClick={(e) => handleItemClick(e, subItem.path, false)}
+                   className={`submenu-item-user nav-link ${isPathActive(subItem.path, location.pathname) ? "active" : ""}`}
+                   onClick={(e) => handleItemClick(e, subItem.path, isPathActive(subItem.path, location.pathname))}
                  >
                    <span className="submenu-icon">{subItem.icon}</span>
                    <span className="nav-text br-text-sub">{subItem.label}</span>
@@ -266,10 +289,7 @@ const DirectorLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNa
           <Nav.Link
             className="nav-item logout-btn"
             onClick={() => {
-              if (typeof logout === "function") {
-                logout();
-                navigate("/login");
-              }
+              navigate("/");
             }}
           >
             <span className="nav-icon">
@@ -300,7 +320,7 @@ const DirectorLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNa
         <div key={index}>
           {item.submenu ? (
             <Nav.Link
-              className={`nav-item ${item.active ? "active" : ""}`}
+              className={`nav-item ${item.isActive ? "active" : ""}`}
               onClick={() => toggleSubmenu(index)}
             >
               <span className="nav-icon">{item.icon}</span>
@@ -312,8 +332,8 @@ const DirectorLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNa
           ) : (
              <Link
                to={item.path}
-               className={`nav-item nav-link ${item.active ? "active" : ""}`}
-               onClick={(e) => handleItemClick(e, item.path, item.active)}
+               className={`nav-item nav-link ${item.isActive ? "active" : ""}`}
+               onClick={(e) => handleItemClick(e, item.path, item.isActive)}
              >
                <span className="nav-icon">{item.icon}</span>
                <span className="nav-text br-nav-text-mob">{item.label}</span>
@@ -327,7 +347,7 @@ const DirectorLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNa
                    <Link
                      key={subIndex}
                      to={subItem.path}
-                     className="submenu-item nav-link"
+                     className={`submenu-item-user nav-link ${isPathActive(subItem.path, location.pathname) ? "active" : ""}`}
                      onClick={(e) => handleItemClick(e, subItem.path, false)}
                    >
                      <span className="nav-text">{subItem.label}</span>

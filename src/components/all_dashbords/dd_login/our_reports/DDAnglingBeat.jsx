@@ -12,7 +12,7 @@ import DDLeftnav from "../DDLeftnav";
 
 
 
-const DDAnglingBeat = () => {
+const DDAnglingBeat = ({ LeftNav = DDLeftnav, TopNav = DDTopNav }) => {
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [isMobile, setIsMobile] = useState(false);
   const [isTablet, setIsTablet] = useState(false);
@@ -43,14 +43,14 @@ const DDAnglingBeat = () => {
 
    return (
      <div className="dashboard-container">
-       <DDLeftnav
+       <LeftNav
          sidebarOpen={sidebarOpen}
          setSidebarOpen={setSidebarOpen}
          isMobile={isMobile}
          isTablet={isTablet}
        />
        <div className="main-content-dash">
-         <DDTopNav toggleSidebar={toggleSidebar} />
+         <TopNav toggleSidebar={toggleSidebar} />
 
          <Container fluid className="dashboard-box mt-3">
           DashBoard Content

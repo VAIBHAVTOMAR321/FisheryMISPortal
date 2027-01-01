@@ -106,7 +106,7 @@ const buildFinancialRows = (schemes) => {
   return rows;
 };
 
-const DDFinancialReport = () => {
+const DDFinancialReport = ({ LeftNav = DDLeftNav, TopNav = DDTopNav }) => {
   const { authenticatedFetch } = useAuth();
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [isMobile, setIsMobile] = useState(false);
@@ -238,14 +238,14 @@ const DDFinancialReport = () => {
 
   return (
     <div className="dashboard-container">
-      <DDLeftNav
+      <LeftNav
         sidebarOpen={sidebarOpen}
         setSidebarOpen={setSidebarOpen}
         isMobile={isMobile}
         isTablet={isTablet}
       />
       <div className="main-content-dash">
-        <DDTopNav toggleSidebar={toggleSidebar} />
+        <TopNav toggleSidebar={toggleSidebar} />
         <Container fluid className="dashboard-box mt-3 hfo-page">
           <header className="hfo-header">
             <div className="hfo-header-icon">

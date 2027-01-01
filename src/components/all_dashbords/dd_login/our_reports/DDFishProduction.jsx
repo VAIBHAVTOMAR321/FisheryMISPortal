@@ -14,7 +14,7 @@ const unwrapItems = (payload) => {
   return [];
 };
 
-const DDFishProduction = () => {
+const DDFishProduction = ({ LeftNav = DDLeftnav, TopNav = DDTopNav }) => {
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [isMobile, setIsMobile] = useState(false);
   const [isTablet, setIsTablet] = useState(false);
@@ -79,9 +79,9 @@ const DDFishProduction = () => {
 
   return (
     <div className="dashboard-container ddfishproduction-dashboard">
-      <DDLeftnav sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen} isMobile={isMobile} isTablet={isTablet} />
+      <LeftNav sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen} isMobile={isMobile} isTablet={isTablet} />
       <div className="main-content-dash">
-        <DDTopNav toggleSidebar={toggleSidebar} />
+        <TopNav toggleSidebar={toggleSidebar} />
         <Container fluid className="dashboard-box mt-3 ddfishproduction-page">
           <div className="ddfishproduction-heading">
             <div>

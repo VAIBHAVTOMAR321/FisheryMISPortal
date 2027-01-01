@@ -471,7 +471,7 @@ const DistrictFocus = ({ row }) => {
   );
 };
 
-const DDDistrictprogressReport = () => {
+const DDDistrictprogressReport = ({ LeftNav = DDLeftnav, TopNav = DDTopNav }) => {
   const { authenticatedFetch } = useAuth();
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [isMobile, setIsMobile] = useState(false);
@@ -604,14 +604,14 @@ const DDDistrictprogressReport = () => {
 
   return (
     <div className="dashboard-container dpr-page">
-      <DDLeftnav
+      <LeftNav
         sidebarOpen={sidebarOpen}
         setSidebarOpen={setSidebarOpen}
         isMobile={isMobile}
         isTablet={isTablet}
       />
       <div className="main-content-dash">
-        <DDTopNav toggleSidebar={toggleSidebar} />
+        <TopNav toggleSidebar={toggleSidebar} />
         <Container fluid className="dashboard-box dpr-shell">
           <header className="dpr-header">
             <div className="dpr-header-copy">

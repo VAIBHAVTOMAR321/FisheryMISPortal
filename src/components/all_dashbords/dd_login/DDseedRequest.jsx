@@ -14,7 +14,7 @@ const unwrapItems = (payload) => {
   return [];
 };
 
-const DDseedRequest = () => {
+const DDseedRequest = ({ LeftNav = DDLeftnav, TopNav = DDTopNav }) => {
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [isMobile, setIsMobile] = useState(false);
   const [isTablet, setIsTablet] = useState(false);
@@ -75,9 +75,9 @@ const DDseedRequest = () => {
 
   return (
     <div className="dashboard-container ddseedrequest-dashboard">
-      <DDLeftnav sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen} isMobile={isMobile} isTablet={isTablet} />
+      <LeftNav sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen} isMobile={isMobile} isTablet={isTablet} />
       <div className="main-content-dash">
-        <DDTopNav toggleSidebar={toggleSidebar} />
+        <TopNav toggleSidebar={toggleSidebar} />
         <Container fluid className="dashboard-box mt-3 ddseedrequest-page">
           <div className="ddseedrequest-heading">
             <div>

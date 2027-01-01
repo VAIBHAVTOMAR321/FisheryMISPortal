@@ -213,7 +213,7 @@ const DirectorOurAD = () => {
         isTablet={isTablet}
       />
       <div className="main-content-dash">
-        <DDTopNav toggleSidebar={toggleSidebar} />
+        <DirectorTopnav toggleSidebar={toggleSidebar} />
 
         <Container fluid className="dashboard-box mt-3">
           <div className="page-header">

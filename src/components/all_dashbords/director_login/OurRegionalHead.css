@@ -1,0 +1,246 @@
+.regional-heads-dashboard {
+  background: #f3f6fa;
+}
+
+.regional-heads-page {
+  width: 100%;
+  max-width: none;
+  padding: 1rem 1.2rem 1.6rem;
+  color: #2d4054;
+  font-size: 0.8rem;
+}
+
+.regional-heads-heading,
+.regional-heads-list {
+  background: #fff;
+  border: 1px solid #e3ebf2;
+  border-radius: 0.65rem;
+  box-shadow: 0 2px 9px rgba(34, 57, 82, 0.045);
+}
+
+.regional-heads-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.85rem;
+  padding: 0.9rem 1.1rem;
+}
+
+.regional-heads-eyebrow,
+.regional-heads-section-label {
+  display: block;
+  color: #2877ad;
+  font-size: 0.61rem;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+}
+
+.regional-heads-heading h1 {
+  margin: 0.08rem 0 0;
+  color: #263c52;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.regional-heads-heading p {
+  margin: 0.2rem 0 0;
+  color: #77889a;
+  font-size: 0.74rem;
+}
+
+.regional-heads-refresh {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.75rem;
+  color: #fff;
+  background: #2877ad;
+  border: 0;
+  border-radius: 0.4rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.regional-heads-refresh:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.regional-heads-alert {
+  padding: 0.55rem 0.8rem;
+  font-size: 0.75rem;
+}
+
+.regional-heads-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.7rem;
+  margin-bottom: 0.85rem;
+}
+
+.regional-heads-stat {
+  border: 1px solid #e3ebf2;
+  border-radius: 0.6rem;
+  box-shadow: 0 2px 8px rgba(34, 57, 82, 0.035);
+}
+
+.regional-heads-stat .card-body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.7rem 0.9rem;
+}
+
+.regional-heads-stat span {
+  color: #718398;
+  font-size: 0.7rem;
+  font-weight: 650;
+}
+
+.regional-heads-stat strong {
+  color: #294a66;
+  font-size: 1.15rem;
+  font-weight: 750;
+}
+
+.regional-heads-list {
+  overflow: hidden;
+}
+
+.regional-heads-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  padding: 0.7rem 0.9rem;
+  background: #fff;
+  border-bottom: 1px solid #e8eef4;
+}
+
+.regional-heads-toolbar h2 {
+  margin: 0.1rem 0 0;
+  color: #2c435a;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.regional-heads-toolbar small {
+  color: #8998a8;
+  font-size: 0.62rem;
+}
+
+.regional-heads-search {
+  width: min(280px, 100%);
+  min-height: 34px;
+  padding: 0.3rem 0.55rem;
+  border: 1px solid #d6e0e9;
+  border-radius: 0.35rem;
+  font-size: 0.7rem;
+}
+
+.regional-heads-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.regional-heads-table {
+  min-width: 520px;
+  color: #40546a;
+  font-size: 0.72rem;
+  vertical-align: middle;
+}
+
+.regional-heads-table thead th {
+  padding: 0.6rem 0.65rem;
+  color: #263e50;
+  background: #bce5e9;
+  border-bottom: 1px solid #d6e7eb;
+  font-size: 0.67rem;
+  font-weight: 700;
+}
+
+.regional-heads-table tbody td {
+  padding: 0.65rem;
+  border-bottom: 1px solid #e8edf1;
+}
+
+.regional-heads-table tbody tr:nth-child(even) td {
+  background: #fbfdff;
+}
+
+.regional-heads-name,
+.regional-heads-phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.regional-heads-name {
+  color: #294761;
+  font-weight: 700;
+}
+
+.regional-heads-name svg,
+.regional-heads-phone svg {
+  color: #2877ad;
+}
+
+.regional-heads-phone {
+  color: #2877ad;
+  text-decoration: none;
+}
+
+.regional-heads-phone:hover {
+  text-decoration: underline;
+}
+
+.regional-heads-state {
+  padding: 1.8rem !important;
+  color: #8291a0 !important;
+  text-align: center;
+}
+
+.regional-heads-state .spinner-border {
+  margin-right: 0.4rem;
+}
+
+.regional-heads-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.1rem;
+  padding: 0.55rem 0.85rem;
+  color: #8291a0;
+  background: #fafcfe;
+  font-size: 0.63rem;
+}
+
+.regional-heads-footer strong {
+  color: #49647d;
+  font-weight: 700;
+}
+
+@media (max-width: 767.98px) {
+  .regional-heads-page {
+    padding: 0.65rem;
+  }
+
+  .regional-heads-heading {
+    align-items: flex-start;
+    padding: 0.75rem;
+  }
+
+  .regional-heads-heading h1 {
+    font-size: 1rem;
+  }
+
+  .regional-heads-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .regional-heads-search {
+    width: 100%;
+  }
+}

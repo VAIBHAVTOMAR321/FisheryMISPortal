@@ -3,6 +3,7 @@ import { Alert, Card, Container, Spinner, Table } from "react-bootstrap";
 import DirectorLeftNav from "../DirectorLeftNav";
 import DirectorTopnav from "../DirectorTopnav";
 import { apiUrl } from "../../../../api";
+import { useAuth } from "../../../../context/AuthContext";
 
 const SCHEME_SUMMARY_API = "admin-scheme-summary/";
 
@@ -14,6 +15,7 @@ const unwrapItems = (payload) => {
 };
 
 const DirSectorScheme = ({ schemeType, title, eyebrow, description }) => {
+  const { authenticatedFetch } = useAuth();
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [isMobile, setIsMobile] = useState(false);
   const [isTablet, setIsTablet] = useState(false);
@@ -37,7 +39,7 @@ const DirSectorScheme = ({ schemeType, title, eyebrow, description }) => {
     setLoading(true);
     setError(null);
     try {
-      const res = await fetch(apiUrl(SCHEME_SUMMARY_API));
+      const res = await authenticatedFetch(apiUrl(SCHEME_SUMMARY_API));
       const data = await res.json();
       if (!res.ok || !data?.status) throw new Error(data?.message || "Failed to fetch scheme summary.");
       const all = unwrapItems(data);
@@ -51,7 +53,7 @@ const DirSectorScheme = ({ schemeType, title, eyebrow, description }) => {
     } finally {
       setLoading(false);
     }
-  }, [schemeType]);
+  }, [authenticatedFetch, schemeType]);
 
   useEffect(() => {
     fetchSchemes();

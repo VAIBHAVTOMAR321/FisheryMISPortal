@@ -38,7 +38,7 @@ function DirectorTopnav({ toggleSidebar }) {
  
 
   const getDisplayName = () => {
-    return userDetails.full_name || "Admin";
+    return userDetails.full_name || "Director";
   };
 
   const getUserPhotoUrl = () => {
