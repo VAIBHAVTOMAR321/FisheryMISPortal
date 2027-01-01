@@ -1,6 +1,5 @@
 
 import React, {
-  useCallback,
   useEffect,
   useMemo,
   useState,
@@ -15,73 +14,30 @@ import {
 
 import DDLeftnav from "./DDLeftnav";
 import DDTopNav from "./DDTopNav";
-import { apiUrl } from "../../../api";
+import useAdministrativeDashboardData, {
+  formatAdministrativeAmount as formatAmount,
+  formatAdministrativeNumber as formatNumber,
+} from "../shared/useAdministrativeDashboardData";
 import "./DDdashBoard.css";
-
-const COUNT_API = "administrative-dashboard-count/";
-const EXPENDITURE_API =
-  "administrative-scheme-expenditure-summary/";
-const DISTRICT_API = "district-list/";
-
-const unwrapItems = (payload) => {
-  if (Array.isArray(payload)) return payload;
-  if (Array.isArray(payload?.data)) return payload.data;
-  if (Array.isArray(payload?.results)) return payload.results;
-  return [];
-};
-
-const normalizeDistrictName = (name) => {
-  const normalized = String(name || "")
-    .trim()
-    .toLowerCase()
-    .replace(/\s+/g, " ");
-
-  if (normalized === "nanital" || normalized === "nainital") {
-    return "nainital";
-  }
-
-  return normalized;
-};
-
-// Display API values as received. No unit conversion.
-const formatAmount = (value) =>
-  `₹${Number(value || 0).toLocaleString("en-IN", {
-    maximumFractionDigits: 2,
-  })}`;
-
-const formatNumber = (value) =>
-  Number(value || 0).toLocaleString("en-IN", {
-    maximumFractionDigits: 2,
-  });
 
 const DDDashBoard = () => {
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [isMobile, setIsMobile] = useState(false);
   const [isTablet, setIsTablet] = useState(false);
 
-  const [dashboardCounts, setDashboardCounts] = useState({
-    total_active_inspectors: 0,
-    total_approved_farmers: 0,
-    total_functional_societies: 0,
-  });
-
-  const [overallSummary, setOverallSummary] = useState({
-    allocated: 0,
-    spent: 0,
-    used_percentage: 0,
-    physical_allocated: 0,
-    achieved: 0,
-    physical_achievement_percentage: 0,
-  });
-
-  const [districtData, setDistrictData] = useState([]);
-  const [financialYear, setFinancialYear] = useState("All");
+  const {
+    dashboardCounts,
+    overallSummary,
+    districtData,
+    financialYear,
+    loading,
+    error,
+    setError,
+    refresh: fetchDashboardData,
+  } = useAdministrativeDashboardData();
 
   const [activeView, setActiveView] = useState("financial");
   const [expandedDistricts, setExpandedDistricts] = useState({});
-
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
 
   // Same responsive navigation behavior as DDCooperatives.
   useEffect(() => {
@@ -104,146 +60,6 @@ const DDDashBoard = () => {
   const toggleSidebar = () => {
     setSidebarOpen((previous) => !previous);
   };
-
-  const fetchDashboardData = useCallback(async () => {
-    setLoading(true);
-    setError(null);
-
-    try {
-      const [
-        countResponse,
-        expenditureResponse,
-        districtResponse,
-      ] = await Promise.all([
-        fetch(apiUrl(COUNT_API), {
-          method: "GET",
-          credentials: "include",
-          cache: "no-store",
-          headers: { Accept: "application/json" },
-        }),
-
-        fetch(apiUrl(EXPENDITURE_API), {
-          method: "GET",
-          credentials: "include",
-          cache: "no-store",
-          headers: { Accept: "application/json" },
-        }),
-
-        fetch(apiUrl(DISTRICT_API), {
-          method: "GET",
-          credentials: "include",
-          cache: "no-store",
-          headers: { Accept: "application/json" },
-        }),
-      ]);
-
-      if (!countResponse.ok) {
-        throw new Error(
-          `Dashboard Count API Error: ${countResponse.status}`
-        );
-      }
-
-      if (!expenditureResponse.ok) {
-        throw new Error(
-          `Expenditure API Error: ${expenditureResponse.status}`
-        );
-      }
-
-      if (!districtResponse.ok) {
-        throw new Error(
-          `District List API Error: ${districtResponse.status}`
-        );
-      }
-
-      const countResult = await countResponse.json();
-      const expenditureResult = await expenditureResponse.json();
-      const districtResult = await districtResponse.json();
-
-      if (countResult?.status === false) {
-        throw new Error(
-          countResult.message || "Unable to fetch dashboard counts."
-        );
-      }
-
-      if (expenditureResult?.status === false) {
-        throw new Error(
-          expenditureResult.message ||
-            "Unable to fetch expenditure summary."
-        );
-      }
-
-      const allDistricts = unwrapItems(districtResult);
-      const expenditureDistricts = unwrapItems(expenditureResult);
-
-      const expenditureMap = new Map();
-
-      expenditureDistricts.forEach((item) => {
-        expenditureMap.set(
-          normalizeDistrictName(item.district),
-          item
-        );
-      });
-
-      // Display all districts, including those without API records.
-      const completeDistrictData = allDistricts.map((district) => {
-        const existingData = expenditureMap.get(
-          normalizeDistrictName(district.district)
-        );
-
-        return {
-          id: district.id,
-          district: district.district,
-
-          // Financial fields
-          allocated: Number(existingData?.allocated || 0),
-          spent: Number(existingData?.spent || 0),
-          used_percentage: Number(
-            existingData?.used_percentage || 0
-          ),
-
-          // Physical fields
-          physical_allocated: Number(
-            existingData?.physical_allocated || 0
-          ),
-          achieved: Number(existingData?.achieved || 0),
-          physical_achievement_percentage: Number(
-            existingData?.physical_achievement_percentage || 0
-          ),
-
-          schemes: Array.isArray(existingData?.schemes)
-            ? existingData.schemes
-            : [],
-        };
-      });
-
-      setDashboardCounts(countResult?.data || {});
-
-      setOverallSummary(
-        expenditureResult?.overall_summary || {
-          allocated: 0,
-          spent: 0,
-          used_percentage: 0,
-          physical_allocated: 0,
-          achieved: 0,
-          physical_achievement_percentage: 0,
-        }
-      );
-
-      setFinancialYear(expenditureResult?.financial_year || "All");
-      setDistrictData(completeDistrictData);
-    } catch (err) {
-      console.error("Administrative Dashboard Error:", err);
-      setError(
-        err.message || "Unable to fetch dashboard information."
-      );
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    fetchDashboardData();
-  }, [fetchDashboardData]);
 
   const toggleDistrict = (districtId) => {
     setExpandedDistricts((previous) => ({

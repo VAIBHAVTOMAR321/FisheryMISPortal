@@ -1,0 +1,342 @@
+.director-command-dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 22px 24px 32px;
+  color: #23384d;
+}
+
+.director-command-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 144px;
+  padding: 24px 28px;
+  border: 1px solid #dbe8f0;
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(31, 70, 95, 0.1);
+}
+
+.director-command-kicker,
+.director-program-heading > div > span,
+.director-district-title > div > span {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+.director-command-kicker {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.director-program-heading > div > span,
+.director-district-title > div > span {
+  color: var(--panel-end);
+}
+
+.director-command-hero h1 {
+  margin: 0;
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 750;
+}
+
+.director-command-hero p {
+  margin: 7px 0 0;
+  font-size: 13px;
+  opacity: 0.88;
+}
+
+.director-command-tools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.director-year-chip {
+  padding: 9px 13px;
+  border: 1px solid rgba(255, 255, 255, 0.48);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  font-size: 12px;
+}
+
+.director-year-chip strong {
+  margin-left: 4px;
+}
+
+.director-command-refresh {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 8px 13px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.director-command-refresh:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.director-command-alert {
+  margin: 0;
+}
+
+.director-command-loading {
+  display: flex;
+  min-height: 280px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  color: #718096;
+}
+
+.director-metric-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.director-metric-card,
+.director-program-card,
+.director-district-section {
+  border: 1px solid #e4ebf1;
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 5px 16px rgba(35, 56, 77, 0.045);
+}
+
+.director-metric-card .card-body {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-height: 94px;
+  padding: 16px;
+}
+
+.director-metric-icon,
+.director-program-icon {
+  display: grid;
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--panel-hover);
+  color: var(--panel-end);
+  font-size: 17px;
+}
+
+.director-metric-card small,
+.director-program-values small {
+  display: block;
+  color: #728196;
+  font-size: 11px;
+}
+
+.director-metric-card strong {
+  display: block;
+  margin-top: 5px;
+  color: #23384d;
+  font-size: 20px;
+  font-weight: 750;
+}
+
+.director-program-overview {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.director-program-card {
+  padding: 20px;
+}
+
+.director-program-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.director-program-heading > div {
+  flex: 1;
+}
+
+.director-program-heading > div > span {
+  margin: 0 0 4px;
+  font-size: 9px;
+}
+
+.director-program-heading h2 {
+  margin: 0;
+  color: #263a50;
+  font-size: 17px;
+  font-weight: 750;
+}
+
+.director-program-percent {
+  color: var(--panel-end);
+  font-size: 17px;
+  white-space: nowrap;
+}
+
+.director-program-values {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 22px 0 17px;
+}
+
+.director-program-values strong {
+  display: block;
+  margin-top: 5px;
+  color: #24394e;
+  font-size: 16px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.director-progress-track {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #edf1f5;
+}
+
+.director-progress-track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--panel-end);
+  transition: width 0.25s ease;
+}
+
+.director-district-section {
+  overflow: hidden;
+}
+
+.director-district-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 20px;
+  border-bottom: 1px solid #e9eef3;
+}
+
+.director-district-title > div > span {
+  margin: 0 0 4px;
+  font-size: 9px;
+}
+
+.director-district-title h2 {
+  margin: 0;
+  color: #263a50;
+  font-size: 17px;
+  font-weight: 750;
+}
+
+.director-district-title > span {
+  padding: 6px 10px;
+  border-radius: 20px;
+  background: var(--panel-hover);
+  color: var(--panel-start);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.director-district-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.director-district-table {
+  min-width: 930px;
+  vertical-align: middle;
+}
+
+.director-district-table th,
+.director-district-table td {
+  padding: 12px 14px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.director-district-table tbody th {
+  color: #263a50;
+  font-weight: 700;
+}
+
+.director-table-percent {
+  color: var(--panel-end);
+  font-weight: 750;
+}
+
+.director-table-empty {
+  padding: 28px !important;
+  color: #8190a0;
+  text-align: center;
+}
+
+@media (max-width: 1100px) {
+  .director-metric-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .director-command-dashboard {
+    gap: 14px;
+    padding: 14px;
+  }
+
+  .director-command-hero {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 20px;
+  }
+
+  .director-command-tools {
+    width: 100%;
+  }
+
+  .director-program-overview {
+    grid-template-columns: 1fr;
+  }
+
+  .director-district-title {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  .director-metric-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .director-metric-card .card-body {
+    min-height: 76px;
+  }
+
+  .director-program-card {
+    padding: 16px;
+  }
+
+  .director-program-values {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+}
