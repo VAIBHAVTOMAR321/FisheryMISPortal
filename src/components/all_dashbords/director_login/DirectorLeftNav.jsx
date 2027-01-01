@@ -84,12 +84,12 @@ const DirectorLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNa
         {
           icon: <FaUserTie />,
           label: "Inspector List",
-          path: "/OurInsPector",
+          path: "/DirectorInspectorList",
         },
         {
           icon: <FaBuilding />,
           label: "Block-wise List",
-          path: "https://fisheriesuk.in/fishery_mis/region/block_ins_page.php",
+          path: "/DirectorBlockwiseList",
         },
       ],
     },
@@ -100,12 +100,12 @@ const DirectorLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNa
         {
           icon: <FaUserTie />,
           label: "Central Sector Scheme",
-          path: "/OurInsPector",
+          path: "/DirCentralSectorScheme",
         },
         {
           icon: <FaBuilding />,
           label: "State Sector Scheme",
-          path: "https://fisheriesuk.in/fishery_mis/region/block_ins_page.php",
+          path: "/DirStateSectorScheme",
         },
          {
           icon: <FaBuilding />,
@@ -199,7 +199,7 @@ const DirectorLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNa
           {sidebarOpen ? (
             <div className="logo-container">
               <div className="logo">
-                  DD Panel
+                  Director Panel
               </div>
             </div>
           ) : (

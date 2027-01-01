@@ -14,8 +14,8 @@ import {
 } from "react-icons/fa";
 import { useAuth } from "../../../../context/AuthContext";
 import { apiUrl } from "../../../../api";
-import DDLeftNav from "../DirectorLeftNav";
-import DDTopNav from "../DirectorTopNav";
+import DirectorLeftNav from "../DirectorLeftNav";
+import DirectorTopnav from "../DirectorTopnav";
 import "../../dd_login/ad_list/ADList.css";
 
 const ADMIN_DISTRICT_URL = apiUrl("administrative-district/");
@@ -185,14 +185,14 @@ const DirectorOurAD = () => {
   if (loading) {
     return (
       <div className="dashboard-container">
-        <DDLeftNav
+        <DirectorLeftNav
           sidebarOpen={sidebarOpen}
           setSidebarOpen={setSidebarOpen}
           isMobile={isMobile}
           isTablet={isTablet}
         />
         <div className="main-content-dash">
-          <DDTopNav toggleSidebar={toggleSidebar} />
+          <DirectorTopnav toggleSidebar={toggleSidebar} />
           <Container fluid className="dashboard-box mt-3">
             <div className="loading-container">
               <Spinner animation="border" size="lg" className="text-primary" />
@@ -206,7 +206,7 @@ const DirectorOurAD = () => {
 
   return (
     <div className="dashboard-container">
-      <DDLeftNav
+      <DirectorLeftNav
         sidebarOpen={sidebarOpen}
         setSidebarOpen={setSidebarOpen}
         isMobile={isMobile}
