@@ -744,3 +744,241 @@
     padding: 12px;
   }
 }
+
+/* =========================================
+   PHYSICAL + FINANCIAL DASHBOARD UPDATES
+========================================= */
+
+/* Keep the existing DDCooperatives navigation layout.
+   Do not add sidebar margin or fixed width here. */
+
+.dddashboard-page {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: hidden;
+}
+
+.dddashboard-dashboard .main-content-dash {
+  min-width: 0;
+  flex: 1;
+}
+
+.dddashboard-dashboard .dashboard-box {
+  min-width: 0;
+}
+
+/* Chart layout */
+.dddashboard-chart-scroll {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.dddashboard-chart {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  gap: 12px;
+  width: 100%;
+  min-width: 850px;
+  padding: 12px 6px 0;
+  box-sizing: border-box;
+}
+
+.dddashboard-chart-group {
+  flex: 1 1 0;
+  min-width: 45px;
+  max-width: 95px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.dddashboard-bars {
+  height: 215px;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 7px;
+}
+
+.dddashboard-bar-column {
+  width: 27px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.dddashboard-bar-column > span {
+  color: #64748b;
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+.dddashboard-bar-track,
+.dddashboard-bar.spent {
+  width: 18px;
+  height: 170px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  border-radius: 5px 5px 0 0;
+  background: #f1f4f8;
+  overflow: hidden;
+}
+
+.dddashboard-bar {
+  width: 100%;
+  min-height: 0;
+  border-radius: 5px 5px 0 0;
+  transition: height 0.3s ease;
+}
+
+.dddashboard-bar.allocated {
+  background: #3978dc;
+}
+
+.dddashboard-bar-fill {
+  width: 100%;
+  min-height: 0;
+  border-radius: 5px 5px 0 0;
+  background: #19a879;
+  transition: height 0.3s ease;
+}
+
+.dddashboard-chart-label {
+  width: 100%;
+  min-height: 36px;
+  margin-top: 10px;
+  color: #65748a;
+  font-size: 10px;
+  line-height: 1.35;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+/* Summary cards for both views */
+.dddashboard-financial-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.dddashboard-financial-card {
+  min-width: 0;
+}
+
+.dddashboard-financial-card .card-body {
+  min-height: 132px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 19px;
+  text-align: center;
+}
+
+.dddashboard-financial-card .card-body > span {
+  margin-bottom: 13px;
+  color: #78869a;
+  font-size: 12px;
+}
+
+.dddashboard-financial-card strong {
+  color: #26384f;
+  font-size: 25px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.dddashboard-financial-card small {
+  margin-top: 9px;
+  color: #98a3b1;
+  font-size: 11px;
+}
+
+.dddashboard-progress {
+  width: 100%;
+  height: 7px;
+  margin-top: 15px;
+  border-radius: 10px;
+  background: #edf1f5;
+  overflow: hidden;
+}
+
+.dddashboard-progress div {
+  height: 100%;
+  border-radius: 10px;
+  background: #19a879;
+}
+
+/* Physical view uses the same card layout */
+.dddashboard-toggle button {
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.dddashboard-panel {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.dddashboard-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.dddashboard-table {
+  width: 100%;
+  min-width: 700px;
+}
+
+/* Responsive layout */
+@media (max-width: 1024px) {
+  .dddashboard-page {
+    padding: 17px;
+  }
+}
+
+@media (max-width: 768px) {
+  .dddashboard-page {
+    padding: 14px;
+  }
+
+  .dddashboard-financial-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dddashboard-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 576px) {
+  .dddashboard-page {
+    padding: 10px;
+  }
+
+  .dddashboard-financial-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dddashboard-panel > .card-body {
+    padding: 13px;
+  }
+
+  .dddashboard-toggle {
+    width: 100%;
+  }
+
+  .dddashboard-toggle button {
+    flex: 1;
+  }
+}
