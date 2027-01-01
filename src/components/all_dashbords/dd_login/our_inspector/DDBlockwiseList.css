@@ -244,10 +244,10 @@
   background: var(--bg-secondary);
   color: var(--text-secondary);
   font-weight: 600;
-  font-size: 0.75rem;
+  font-size: 0.625rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  padding: 1rem 1.25rem;
+  padding: 0.625rem 0.875rem;
   border-bottom: 2px solid var(--border-color);
   white-space: nowrap;
 }
@@ -262,9 +262,9 @@
 }
 
 .block-table tbody td {
-  padding: 1rem 1.25rem;
+  padding: 0.625rem 0.875rem;
   vertical-align: middle;
-  font-size: 0.875rem;
+  font-size: 0.75rem;
   color: var(--text-primary);
 }
 

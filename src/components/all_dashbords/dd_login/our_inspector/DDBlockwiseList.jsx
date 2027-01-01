@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback, useRef } from "react";
 import { Container, Card, Spinner, Alert, Form, Table, InputGroup, FormControl, FormSelect } from "react-bootstrap";
 import {
   FaSearch,
@@ -45,6 +45,7 @@ const DDBlockwiseList = () => {
   const [blocksLoading, setBlocksLoading] = useState(false);
   const [error, setError] = useState(null);
   const [searchTerm, setSearchTerm] = useState("");
+  const userSelectedDistrict = useRef(false);
 
   useEffect(() => {
     const handleResize = () => {
@@ -126,6 +127,16 @@ const DDBlockwiseList = () => {
   }, [authenticatedFetch]);
 
   useEffect(() => {
+    if (authLoading || userSelectedDistrict.current) return;
+    if (districtOptions.length > 0 && !selectedDistrict) {
+      const firstDistrict = districtOptions[0].value;
+      userSelectedDistrict.current = true;
+      setSelectedDistrict(firstDistrict);
+      fetchBlocks(firstDistrict);
+    }
+  }, [authLoading, districtOptions, selectedDistrict, fetchBlocks]);
+
+  useEffect(() => {
     let filtered = blocks;
     if (searchTerm) {
       const term = searchTerm.toLowerCase();
@@ -136,6 +147,7 @@ const DDBlockwiseList = () => {
 
   const handleDistrictChange = (e) => {
     const val = e.target.value;
+    userSelectedDistrict.current = true;
     setSelectedDistrict(val);
     if (val) {
       fetchBlocks(val);

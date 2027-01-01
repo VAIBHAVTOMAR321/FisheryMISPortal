@@ -38,7 +38,7 @@ function DDTopNav({ toggleSidebar }) {
  
 
   const getDisplayName = () => {
-    return userDetails.full_name || "Admin";
+    return userDetails.full_name || "DD Panel";
   };
 
   const getUserPhotoUrl = () => {

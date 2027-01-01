@@ -16,14 +16,35 @@ import {
   FaBuilding,
   FaLandmark,
   FaMapMarkedAlt,
-  FaFileAlt,
-  FaTractor,
+  FaListUl,
+  FaIdBadge,
+  FaBook,
+  FaHandshake,
+  FaChartLine,
+  FaTruck,
+  FaCloudDownloadAlt,
+  FaDrumstickBite,
+  FaComments,
 } from "react-icons/fa";
 
 import "../../../../src/assets/css/adminleftnav.css";
 
 
 import { Link, useNavigate, useLocation } from "react-router-dom";
+
+const normalizePath = (path) => (path && path !== "/" ? path.replace(/\/+$/, "") : "/");
+
+const isPathActive = (path, currentPath) => {
+  if (!path) return false;
+  const current = normalizePath(currentPath);
+  const target = normalizePath(path);
+  return current === target || current.startsWith(`${target}/`);
+};
+
+const isItemActive = (item, currentPath) =>
+  item.path
+    ? isPathActive(item.path, currentPath)
+    : Boolean(item.submenu?.some((subItem) => isPathActive(subItem.path, currentPath)));
 
 
 
@@ -37,7 +58,7 @@ const DDLeftnav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNavClick
  
   const [openSubmenu, setOpenSubmenu] = useState(null);
   const toggleSubmenu = (index) => {
-    setOpenSubmenu(openSubmenu === index ? null : index);
+    setOpenSubmenu((previous) => (previous === index ? null : index));
   };
 
   // Automatically close sidebar when navigating on mobile or tablet views
@@ -62,33 +83,31 @@ const DDLeftnav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNavClick
         icon: <FaTachometerAlt />,
         label: "DashBoard",
         path: "/DDdashBoard",
-        active: true,
       },
       {
-        icon: <FaTachometerAlt />,
+        icon: <FaIdBadge />,
         label: "Our AD",
         path: "/ADList",
-        active: true,
       },
       
     {
-      icon: <FaUsers />,
+      icon: <FaUserTie />,
       label: "Our Inspector",
       submenu: [
         {
-          icon: <FaUserTie />,
+          icon: <FaIdBadge />,
           label: "Inspector List",
           path: "/OurInsPector",
         },
         {
-          icon: <FaBuilding />,
+          icon: <FaListUl />,
           label: "Block-wise List",
           path: "/DDBlockwiseList",
         },
       ],
     },
     {
-      icon: <FaSeedling />,
+      icon: <FaBook />,
       label: "योजना/कार्यक्रम",
       submenu: [
         {
@@ -109,7 +128,7 @@ const DDLeftnav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNavClick
       ],
     },
     {
-      icon: <FaUsers />,
+      icon: <FaHandshake />,
       label: "Cooperatives",
       path: "/DDCooperatives",
     },
@@ -128,7 +147,7 @@ const DDLeftnav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNavClick
           path: "/DDPhysicalReport",
         },
         {
-          icon: <FaChartBar />,
+          icon: <FaChartLine />,
           label: "District Progress Report",
           path: "/DDDistrictprogressReport",
         },
@@ -142,18 +161,18 @@ const DDLeftnav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNavClick
           label: "Hatchery Report",
           path: "/DDHatcheryReport",
         },
-        {
-          icon: <FaTractor />,
-          label: "Angling Beat",
-          path: "/DDAnglingBeat",
-        },
+        // {
+        //   icon: <FaTractor />,
+        //   label: "Angling Beat",
+        //   path: "/DDAnglingBeat",
+        // },
         {
           icon: <FaSeedling />,
           label: "Seed Production",
           path: "/DDSeedProduction",
         },
         {
-          icon: <FaFileAlt />,
+          icon: <FaTruck />,
           label: "Seed Distribution",
           path: "/DDSeedDistribution",
         },
@@ -170,24 +189,31 @@ const DDLeftnav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNavClick
       path: "/DDMyfarmer",
     },
     {
-      icon: <FaWater />,
+      icon: <FaCloudDownloadAlt />,
       label: "Seed Request",
       path: "/DDseedRequest",
     },
     {
-      icon: <FaWater />,
+      icon: <FaDrumstickBite />,
       label: "Feed Request",
       path: "/DDfeedRequest",
     },
      {
-      icon: <FaWater />,
+      icon: <FaComments />,
       label: "FeedBack",
       path: "/DDFeedBack",
     },
-  ];
-      
-      
-    
+  ].map((item) => ({
+    ...item,
+    isActive: isItemActive(item, location.pathname),
+  }));
+
+  const activeMenuIndex = menuItems.findIndex((item) => item.isActive);
+
+  // Keep the active section open whenever the route changes
+  useEffect(() => {
+    setOpenSubmenu(activeMenuIndex >= 0 ? activeMenuIndex : null);
+  }, [location.pathname, activeMenuIndex]);
 
   //  Auto-close sidebar when switching to mobile or tablet
 
@@ -221,7 +247,7 @@ const DDLeftnav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNavClick
       {/* If submenu exists */}
       {item.submenu ? (
         <Nav.Link
-          className={`nav-item ${item.active ? "active" : ""}`}
+          className={`nav-item ${item.isActive ? "active" : ""}`}
           onClick={() => toggleSubmenu(index)}
         >
           <span className="nav-icon">{item.icon}</span>
@@ -233,8 +259,8 @@ const DDLeftnav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNavClick
       ) : (
          <Link
            to={item.path}
-           className={`nav-item nav-link ${item.active ? "active" : ""}`}
-           onClick={(e) => handleItemClick(e, item.path, item.active)}
+           className={`nav-item nav-link ${item.isActive ? "active" : ""}`}
+           onClick={(e) => handleItemClick(e, item.path, item.isActive)}
          >
            <span className="nav-icon">{item.icon}</span>
            <span className="nav-text">{item.label}</span>
@@ -249,8 +275,8 @@ const DDLeftnav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNavClick
                  <Link
                    key={subIndex}
                    to={subItem.path}
-                   className="submenu-item-user nav-link"
-                   onClick={(e) => handleItemClick(e, subItem.path, false)}
+                   className={`submenu-item-user nav-link ${isPathActive(subItem.path, location.pathname) ? "active" : ""}`}
+                   onClick={(e) => handleItemClick(e, subItem.path, isPathActive(subItem.path, location.pathname))}
                  >
                    <span className="submenu-icon">{subItem.icon}</span>
                    <span className="nav-text br-text-sub">{subItem.label}</span>
@@ -302,7 +328,7 @@ const DDLeftnav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNavClick
         <div key={index}>
           {item.submenu ? (
             <Nav.Link
-              className={`nav-item ${item.active ? "active" : ""}`}
+              className={`nav-item ${item.isActive ? "active" : ""}`}
               onClick={() => toggleSubmenu(index)}
             >
               <span className="nav-icon">{item.icon}</span>
@@ -314,8 +340,8 @@ const DDLeftnav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNavClick
           ) : (
              <Link
                to={item.path}
-               className={`nav-item nav-link ${item.active ? "active" : ""}`}
-               onClick={(e) => handleItemClick(e, item.path, item.active)}
+               className={`nav-item nav-link ${item.isActive ? "active" : ""}`}
+               onClick={(e) => handleItemClick(e, item.path, item.isActive)}
              >
                <span className="nav-icon">{item.icon}</span>
                <span className="nav-text br-nav-text-mob">{item.label}</span>
@@ -325,15 +351,16 @@ const DDLeftnav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNavClick
           {item.submenu && (
             <Collapse in={openSubmenu === index}>
               <div className="submenu-container-user">
-                {item.submenu.map((subItem, subIndex) => (
-                   <Link
-                     key={subIndex}
-                     to={subItem.path}
-                     className="submenu-item nav-link"
-                     onClick={(e) => handleItemClick(e, subItem.path, false)}
-                   >
-                     <span className="nav-text">{subItem.label}</span>
-                   </Link>
+{item.submenu.map((subItem, subIndex) => (
+                  <Link
+                    key={subIndex}
+                    to={subItem.path}
+                    className={`submenu-item-user nav-link ${isPathActive(subItem.path, location.pathname) ? "active" : ""}`}
+                    onClick={(e) => handleItemClick(e, subItem.path, isPathActive(subItem.path, location.pathname))}
+                  >
+                    <span className="submenu-icon">{subItem.icon}</span>
+                    <span className="nav-text">{subItem.label}</span>
+                  </Link>
                 ))}
               </div>
             </Collapse>
