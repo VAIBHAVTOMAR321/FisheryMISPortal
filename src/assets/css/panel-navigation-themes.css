@@ -1,85 +1,134 @@
 .user-left-nav.director-navigation,
 .dashboard-header.director-top-navigation,
-.user-mobile-offcanvas.director-mobile-navigation {
-  --panel-start: #18354f;
-  --panel-end: #245b7a;
-  --panel-active: #aac9e2;
-  --panel-icon: #d8e9f9;
-  --panel-submenu: #122c43;
-  --panel-hover: rgba(170, 201, 226, 0.2);
-  --panel-sub-hover: rgba(170, 201, 226, 0.22);
+.user-mobile-offcanvas.director-mobile-navigation,
+.dashboard-container:has(.user-left-nav.director-navigation) {
+  --panel-start: #2b6688;
+  --panel-end: #347fa6;
+  --panel-active: #a9d5eb;
+  --panel-icon: #d7effa;
+  --panel-submenu: #285d7a;
+  --panel-hover: rgba(169, 213, 235, 0.22);
+  --panel-sub-hover: rgba(169, 213, 235, 0.24);
+  --primary-color: var(--panel-end);
+  --primary-hover: var(--panel-start);
+  --primary-light: var(--panel-hover);
+  --bs-primary: var(--panel-end);
+  --bs-link-color: var(--panel-end);
+  --bs-link-hover-color: var(--panel-start);
 }
 
 .user-left-nav.dd-navigation,
 .dashboard-header.dd-top-navigation,
-.user-mobile-offcanvas.dd-mobile-navigation {
-  --panel-start: #283b63;
-  --panel-end: #3c5b91;
-  --panel-active: #b7c8f2;
-  --panel-icon: #dce5ff;
-  --panel-submenu: #202e50;
-  --panel-hover: rgba(183, 200, 242, 0.2);
-  --panel-sub-hover: rgba(183, 200, 242, 0.22);
+.user-mobile-offcanvas.dd-mobile-navigation,
+.dashboard-container:has(.user-left-nav.dd-navigation) {
+  --panel-start: #435b9c;
+  --panel-end: #5873b7;
+  --panel-active: #c1cff6;
+  --panel-icon: #e0e8ff;
+  --panel-submenu: #3b5089;
+  --panel-hover: rgba(193, 207, 246, 0.22);
+  --panel-sub-hover: rgba(193, 207, 246, 0.24);
+  --primary-color: var(--panel-end);
+  --primary-hover: var(--panel-start);
+  --primary-light: var(--panel-hover);
+  --bs-primary: var(--panel-end);
+  --bs-link-color: var(--panel-end);
+  --bs-link-hover-color: var(--panel-start);
 }
 
 .user-left-nav.ad-navigation,
 .dashboard-header.ad-top-navigation,
-.user-mobile-offcanvas.ad-mobile-navigation {
-  --panel-start: #572c3a;
-  --panel-end: #8a4352;
-  --panel-active: #f0bfca;
-  --panel-icon: #f6dfe4;
-  --panel-submenu: #3e202b;
-  --panel-hover: rgba(240, 191, 202, 0.2);
-  --panel-sub-hover: rgba(240, 191, 202, 0.22);
+.user-mobile-offcanvas.ad-mobile-navigation,
+.dashboard-container:has(.user-left-nav.ad-navigation) {
+  --panel-start: #91485d;
+  --panel-end: #aa5a70;
+  --panel-active: #f3c7d1;
+  --panel-icon: #f9e3e8;
+  --panel-submenu: #7d3e51;
+  --panel-hover: rgba(243, 199, 209, 0.22);
+  --panel-sub-hover: rgba(243, 199, 209, 0.24);
+  --primary-color: var(--panel-end);
+  --primary-hover: var(--panel-start);
+  --primary-light: var(--panel-hover);
+  --bs-primary: var(--panel-end);
+  --bs-link-color: var(--panel-end);
+  --bs-link-hover-color: var(--panel-start);
 }
 
 .user-left-nav.finance-navigation,
 .dashboard-header.finance-top-navigation,
-.user-mobile-offcanvas.finance-mobile-navigation {
-  --panel-start: #222c3a;
-  --panel-end: #44536a;
-  --panel-active: #b9c9de;
-  --panel-icon: #e0e9f4;
-  --panel-submenu: #1c2531;
-  --panel-hover: rgba(185, 201, 222, 0.2);
-  --panel-sub-hover: rgba(185, 201, 222, 0.22);
+.user-mobile-offcanvas.finance-mobile-navigation,
+.dashboard-container:has(.user-left-nav.finance-navigation) {
+  --panel-start: #343bd4;
+  --panel-end: #464ce9;
+  --panel-active: #c8ccff;
+  --panel-icon: #e0e3ff;
+  --panel-submenu: #3037bb;
+  --panel-hover: rgba(200, 204, 255, 0.22);
+  --panel-sub-hover: rgba(200, 204, 255, 0.24);
+  --primary-color: var(--panel-end);
+  --primary-hover: var(--panel-start);
+  --primary-light: var(--panel-hover);
+  --bs-primary: var(--panel-end);
+  --bs-link-color: var(--panel-end);
+  --bs-link-hover-color: var(--panel-start);
 }
 
 .user-left-nav.inspector-navigation,
 .dashboard-header.inspector-top-navigation,
-.user-mobile-offcanvas.inspector-mobile-navigation {
-  --panel-start: #402c56;
-  --panel-end: #69497e;
-  --panel-active: #d3b8e3;
-  --panel-icon: #eee0f6;
-  --panel-submenu: #30203f;
-  --panel-hover: rgba(211, 184, 227, 0.2);
-  --panel-sub-hover: rgba(211, 184, 227, 0.22);
+.user-mobile-offcanvas.inspector-mobile-navigation,
+.dashboard-container:has(.user-left-nav.inspector-navigation) {
+  --panel-start: #614a91;
+  --panel-end: #7a61aa;
+  --panel-active: #d9c9ef;
+  --panel-icon: #f0e8fa;
+  --panel-submenu: #533f7e;
+  --panel-hover: rgba(217, 201, 239, 0.22);
+  --panel-sub-hover: rgba(217, 201, 239, 0.24);
+  --primary-color: var(--panel-end);
+  --primary-hover: var(--panel-start);
+  --primary-light: var(--panel-hover);
+  --bs-primary: var(--panel-end);
+  --bs-link-color: var(--panel-end);
+  --bs-link-hover-color: var(--panel-start);
 }
 
 .user-left-nav.farmer-navigation,
 .dashboard-header.farmer-top-navigation,
-.user-mobile-offcanvas.farmer-mobile-navigation {
-  --panel-start: #5b332d;
-  --panel-end: #926044;
-  --panel-active: #f0c9a8;
-  --panel-icon: #f9e3ce;
-  --panel-submenu: #3e2824;
-  --panel-hover: rgba(240, 201, 168, 0.2);
-  --panel-sub-hover: rgba(240, 201, 168, 0.22);
+.user-mobile-offcanvas.farmer-mobile-navigation,
+.dashboard-container:has(.user-left-nav.farmer-navigation) {
+  --panel-start: #845238;
+  --panel-end: #a56d49;
+  --panel-active: #f2cfad;
+  --panel-icon: #fae7d4;
+  --panel-submenu: #70452f;
+  --panel-hover: rgba(242, 207, 173, 0.22);
+  --panel-sub-hover: rgba(242, 207, 173, 0.24);
+  --primary-color: var(--panel-end);
+  --primary-hover: var(--panel-start);
+  --primary-light: var(--panel-hover);
+  --bs-primary: var(--panel-end);
+  --bs-link-color: var(--panel-end);
+  --bs-link-hover-color: var(--panel-start);
 }
 
 .user-left-nav.secretary-left-nav,
 .dashboard-header.secretary-dashboard-header,
-.user-mobile-offcanvas.secretary-mobile-offcanvas {
-  --panel-start: #302452;
-  --panel-end: #51408a;
-  --panel-active: #c4b5fd;
-  --panel-icon: #ddd2ff;
-  --panel-submenu: #292044;
-  --panel-hover: rgba(196, 181, 253, 0.2);
-  --panel-sub-hover: rgba(196, 181, 253, 0.22);
+.user-mobile-offcanvas.secretary-mobile-offcanvas,
+.dashboard-container:has(.user-left-nav.secretary-left-nav) {
+  --panel-start: #514286;
+  --panel-end: #6b59a6;
+  --panel-active: #d0c4fb;
+  --panel-icon: #e5dcff;
+  --panel-submenu: #483976;
+  --panel-hover: rgba(208, 196, 251, 0.22);
+  --panel-sub-hover: rgba(208, 196, 251, 0.24);
+  --primary-color: var(--panel-end);
+  --primary-hover: var(--panel-start);
+  --primary-light: var(--panel-hover);
+  --bs-primary: var(--panel-end);
+  --bs-link-color: var(--panel-end);
+  --bs-link-hover-color: var(--panel-start);
 }
 
 .user-left-nav.director-navigation,
@@ -191,6 +240,38 @@
   color: var(--panel-start);
 }
 
+.dashboard-header.director-top-navigation .user-profile-btn,
+.dashboard-header.dd-top-navigation .user-profile-btn,
+.dashboard-header.ad-top-navigation .user-profile-btn,
+.dashboard-header.finance-top-navigation .user-profile-btn,
+.dashboard-header.inspector-top-navigation .user-profile-btn,
+.dashboard-header.farmer-top-navigation .user-profile-btn,
+.dashboard-header.secretary-dashboard-header .user-profile-btn {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border-color: rgba(255, 255, 255, 0.48) !important;
+  color: #fff !important;
+}
+
+.dashboard-header.director-top-navigation .user-profile-btn svg,
+.dashboard-header.dd-top-navigation .user-profile-btn svg,
+.dashboard-header.ad-top-navigation .user-profile-btn svg,
+.dashboard-header.finance-top-navigation .user-profile-btn svg,
+.dashboard-header.inspector-top-navigation .user-profile-btn svg,
+.dashboard-header.farmer-top-navigation .user-profile-btn svg,
+.dashboard-header.secretary-dashboard-header .user-profile-btn svg {
+  color: var(--panel-icon) !important;
+}
+
+.dashboard-header.director-top-navigation .user-profile-btn:hover,
+.dashboard-header.dd-top-navigation .user-profile-btn:hover,
+.dashboard-header.ad-top-navigation .user-profile-btn:hover,
+.dashboard-header.finance-top-navigation .user-profile-btn:hover,
+.dashboard-header.inspector-top-navigation .user-profile-btn:hover,
+.dashboard-header.farmer-top-navigation .user-profile-btn:hover,
+.dashboard-header.secretary-dashboard-header .user-profile-btn:hover {
+  background: rgba(255, 255, 255, 0.24) !important;
+}
+
 .user-mobile-offcanvas.director-mobile-navigation,
 .user-mobile-offcanvas.dd-mobile-navigation,
 .user-mobile-offcanvas.ad-mobile-navigation,
@@ -264,4 +345,557 @@
 .user-mobile-offcanvas.secretary-mobile-offcanvas .submenu-item-user.active {
   background: var(--panel-sub-hover) !important;
   color: #fff !important;
+}
+
+.dashboard-container:has(
+  .user-left-nav.director-navigation,
+  .user-left-nav.dd-navigation,
+  .user-left-nav.ad-navigation,
+  .user-left-nav.finance-navigation,
+  .user-left-nav.inspector-navigation,
+  .user-left-nav.farmer-navigation,
+  .user-left-nav.secretary-left-nav
+) .dashboard-box [class*="eyebrow"],
+.dashboard-container:has(
+  .user-left-nav.director-navigation,
+  .user-left-nav.dd-navigation,
+  .user-left-nav.ad-navigation,
+  .user-left-nav.finance-navigation,
+  .user-left-nav.inspector-navigation,
+  .user-left-nav.farmer-navigation,
+  .user-left-nav.secretary-left-nav
+) .dashboard-box [class*="section-label"] {
+  color: var(--panel-end) !important;
+}
+
+.dashboard-container:has(
+  .user-left-nav.director-navigation,
+  .user-left-nav.dd-navigation,
+  .user-left-nav.ad-navigation,
+  .user-left-nav.finance-navigation,
+  .user-left-nav.inspector-navigation,
+  .user-left-nav.farmer-navigation,
+  .user-left-nav.secretary-left-nav
+) .dashboard-box [class*="filter-heading"] h2,
+.dashboard-container:has(
+  .user-left-nav.director-navigation,
+  .user-left-nav.dd-navigation,
+  .user-left-nav.ad-navigation,
+  .user-left-nav.finance-navigation,
+  .user-left-nav.inspector-navigation,
+  .user-left-nav.farmer-navigation,
+  .user-left-nav.secretary-left-nav
+) .dashboard-box [class*="report-toolbar"] h2 {
+  color: var(--panel-end) !important;
+}
+
+.dashboard-container:has(
+  .user-left-nav.director-navigation,
+  .user-left-nav.dd-navigation,
+  .user-left-nav.ad-navigation,
+  .user-left-nav.finance-navigation,
+  .user-left-nav.inspector-navigation,
+  .user-left-nav.farmer-navigation,
+  .user-left-nav.secretary-left-nav
+) .dashboard-box [class*="filter-icon"],
+.dashboard-container:has(
+  .user-left-nav.director-navigation,
+  .user-left-nav.dd-navigation,
+  .user-left-nav.ad-navigation,
+  .user-left-nav.finance-navigation,
+  .user-left-nav.inspector-navigation,
+  .user-left-nav.farmer-navigation,
+  .user-left-nav.secretary-left-nav
+) .dashboard-box [class*="summary-icon"] {
+  background: var(--panel-hover) !important;
+  color: var(--panel-end) !important;
+}
+
+.dashboard-container:has(
+  .user-left-nav.director-navigation,
+  .user-left-nav.dd-navigation,
+  .user-left-nav.ad-navigation,
+  .user-left-nav.finance-navigation,
+  .user-left-nav.inspector-navigation,
+  .user-left-nav.farmer-navigation,
+  .user-left-nav.secretary-left-nav
+) .dashboard-box table thead th:not([class*="group"]) {
+  background: linear-gradient(110deg, var(--panel-start), var(--panel-end)) !important;
+  border-color: var(--panel-end) !important;
+  color: #fff !important;
+}
+
+.dashboard-container:has(
+  .user-left-nav.director-navigation,
+  .user-left-nav.dd-navigation,
+  .user-left-nav.ad-navigation,
+  .user-left-nav.finance-navigation,
+  .user-left-nav.inspector-navigation,
+  .user-left-nav.farmer-navigation,
+  .user-left-nav.secretary-left-nav
+) .dashboard-box button[class*="refresh"],
+.dashboard-container:has(
+  .user-left-nav.director-navigation,
+  .user-left-nav.dd-navigation,
+  .user-left-nav.ad-navigation,
+  .user-left-nav.finance-navigation,
+  .user-left-nav.inspector-navigation,
+  .user-left-nav.farmer-navigation,
+  .user-left-nav.secretary-left-nav
+) .dashboard-box .btn-primary,
+.dashboard-container:has(
+  .user-left-nav.director-navigation,
+  .user-left-nav.dd-navigation,
+  .user-left-nav.ad-navigation,
+  .user-left-nav.finance-navigation,
+  .user-left-nav.inspector-navigation,
+  .user-left-nav.farmer-navigation,
+  .user-left-nav.secretary-left-nav
+) .dashboard-box button[class*="primary"],
+.dashboard-container:has(
+  .user-left-nav.director-navigation,
+  .user-left-nav.dd-navigation,
+  .user-left-nav.ad-navigation,
+  .user-left-nav.finance-navigation,
+  .user-left-nav.inspector-navigation,
+  .user-left-nav.farmer-navigation,
+  .user-left-nav.secretary-left-nav
+) .dashboard-box button[class*="filter-button"] {
+  background: linear-gradient(110deg, var(--panel-start), var(--panel-end)) !important;
+  border-color: var(--panel-end) !important;
+  color: #fff !important;
+}
+
+.dashboard-container:has(
+  .user-left-nav.director-navigation,
+  .user-left-nav.dd-navigation,
+  .user-left-nav.ad-navigation,
+  .user-left-nav.finance-navigation,
+  .user-left-nav.inspector-navigation,
+  .user-left-nav.farmer-navigation,
+  .user-left-nav.secretary-left-nav
+) .dashboard-box .btn-outline-primary {
+  border-color: var(--panel-end) !important;
+  color: var(--panel-end) !important;
+}
+
+.dashboard-container:has(
+  .user-left-nav.director-navigation,
+  .user-left-nav.dd-navigation,
+  .user-left-nav.ad-navigation,
+  .user-left-nav.finance-navigation,
+  .user-left-nav.inspector-navigation,
+  .user-left-nav.farmer-navigation,
+  .user-left-nav.secretary-left-nav
+) .dashboard-box .btn-outline-primary:hover {
+  background: var(--panel-end) !important;
+  color: #fff !important;
+}
+
+.dashboard-container:has(
+  .user-left-nav.director-navigation,
+  .user-left-nav.dd-navigation,
+  .user-left-nav.ad-navigation,
+  .user-left-nav.finance-navigation,
+  .user-left-nav.inspector-navigation,
+  .user-left-nav.farmer-navigation,
+  .user-left-nav.secretary-left-nav
+) .dashboard-box input:focus,
+.dashboard-container:has(
+  .user-left-nav.director-navigation,
+  .user-left-nav.dd-navigation,
+  .user-left-nav.ad-navigation,
+  .user-left-nav.finance-navigation,
+  .user-left-nav.inspector-navigation,
+  .user-left-nav.farmer-navigation,
+  .user-left-nav.secretary-left-nav
+) .dashboard-box select:focus,
+.dashboard-container:has(
+  .user-left-nav.director-navigation,
+  .user-left-nav.dd-navigation,
+  .user-left-nav.ad-navigation,
+  .user-left-nav.finance-navigation,
+  .user-left-nav.inspector-navigation,
+  .user-left-nav.farmer-navigation,
+  .user-left-nav.secretary-left-nav
+) .dashboard-box textarea:focus {
+  border-color: var(--panel-end) !important;
+  box-shadow: 0 0 0 0.2rem var(--panel-hover) !important;
+}
+
+.dashboard-container:has(.user-left-nav.finance-navigation) .hfo-page,
+.dashboard-container:has(.user-left-nav.finance-navigation) .hpo-page {
+  --hfo-teal: var(--panel-end);
+  --hfo-green: var(--panel-end);
+  --hpo-teal: var(--panel-end);
+  --hpo-green: var(--panel-end);
+}
+
+.dashboard-container:has(.user-left-nav.finance-navigation) .hfo-header,
+.dashboard-container:has(.user-left-nav.finance-navigation) .hpo-header {
+  background: linear-gradient(110deg, var(--panel-start), var(--panel-end)) !important;
+  box-shadow: 0 7px 20px var(--panel-hover) !important;
+}
+
+.dashboard-container:has(.user-left-nav.finance-navigation) .hfo-header .hfo-eyebrow,
+.dashboard-container:has(.user-left-nav.finance-navigation) .hpo-header .hpo-eyebrow {
+  color: rgba(255, 255, 255, 0.82) !important;
+}
+
+.dashboard-container:has(.user-left-nav.finance-navigation) .hfo-filter-icon,
+.dashboard-container:has(.user-left-nav.finance-navigation) .hpo-filter-icon,
+.dashboard-container:has(.user-left-nav.finance-navigation) .hfo-summary-icon,
+.dashboard-container:has(.user-left-nav.finance-navigation) .hpo-summary-icon {
+  background: var(--panel-hover) !important;
+  color: var(--panel-end) !important;
+}
+
+.dashboard-container:has(.user-left-nav.finance-navigation) .hfo-filter-button,
+.dashboard-container:has(.user-left-nav.finance-navigation) .hpo-filter-button {
+  background: linear-gradient(110deg, var(--panel-start), var(--panel-end)) !important;
+  color: #fff !important;
+}
+
+.dashboard-container:has(.user-left-nav.finance-navigation) .hfo-page .badge[class*="-badge"],
+.dashboard-container:has(.user-left-nav.finance-navigation) .hpo-page .badge[class*="-badge"] {
+  background: var(--panel-end) !important;
+  color: #fff !important;
+}
+
+.dashboard-container:has(.user-left-nav.finance-navigation) .hfo-amount,
+.dashboard-container:has(.user-left-nav.finance-navigation) .hpo-target {
+  color: var(--panel-end) !important;
+}
+
+.dashboard-container:has(.user-left-nav:is(
+  .director-navigation,
+  .dd-navigation,
+  .ad-navigation,
+  .finance-navigation,
+  .inspector-navigation,
+  .farmer-navigation,
+  .secretary-left-nav
+)) .hfo-page {
+  --hfo-teal: var(--panel-end);
+  --hfo-green: var(--panel-end);
+}
+
+.dashboard-container:has(.user-left-nav:is(
+  .director-navigation,
+  .dd-navigation,
+  .ad-navigation,
+  .finance-navigation,
+  .inspector-navigation,
+  .farmer-navigation,
+  .secretary-left-nav
+)) .hpo-page {
+  --hpo-teal: var(--panel-end);
+  --hpo-green: var(--panel-end);
+}
+
+.dashboard-container:has(.user-left-nav:is(
+  .director-navigation,
+  .dd-navigation,
+  .ad-navigation,
+  .finance-navigation,
+  .inspector-navigation,
+  .farmer-navigation,
+  .secretary-left-nav
+)) .hfo-page .badge[class*="-badge"],
+.dashboard-container:has(.user-left-nav:is(
+  .director-navigation,
+  .dd-navigation,
+  .ad-navigation,
+  .finance-navigation,
+  .inspector-navigation,
+  .farmer-navigation,
+  .secretary-left-nav
+)) .hpo-page .badge[class*="-badge"] {
+  background: var(--panel-end) !important;
+  color: #fff !important;
+}
+
+.dashboard-container:has(.user-left-nav:is(
+  .director-navigation,
+  .dd-navigation,
+  .ad-navigation,
+  .finance-navigation,
+  .inspector-navigation,
+  .farmer-navigation,
+  .secretary-left-nav
+)) .hfo-amount,
+.dashboard-container:has(.user-left-nav:is(
+  .director-navigation,
+  .dd-navigation,
+  .ad-navigation,
+  .finance-navigation,
+  .inspector-navigation,
+  .farmer-navigation,
+  .secretary-left-nav
+)) .hpo-target {
+  color: var(--panel-end) !important;
+}
+
+.dashboard-container:has(.user-left-nav:is(
+  .director-navigation,
+  .dd-navigation,
+  .ad-navigation,
+  .finance-navigation,
+  .inspector-navigation,
+  .farmer-navigation,
+  .secretary-left-nav
+)) .dashboard-box a:not(.btn):not([class*="status"]):not([class*="danger"]):not([class*="success"]) {
+  color: var(--panel-end) !important;
+}
+
+.dashboard-container:has(.user-left-nav:is(
+  .director-navigation,
+  .dd-navigation,
+  .ad-navigation,
+  .finance-navigation,
+  .inspector-navigation,
+  .farmer-navigation,
+  .secretary-left-nav
+)) .dashboard-box a:not(.btn):not([class*="status"]):not([class*="danger"]):not([class*="success"]):hover {
+  color: var(--panel-start) !important;
+}
+
+.dashboard-container:has(.user-left-nav:is(
+  .director-navigation,
+  .dd-navigation,
+  .ad-navigation,
+  .finance-navigation,
+  .inspector-navigation,
+  .farmer-navigation,
+  .secretary-left-nav
+)) .dashboard-box [class*="hero"],
+.dashboard-container:has(.user-left-nav:is(
+  .director-navigation,
+  .dd-navigation,
+  .ad-navigation,
+  .finance-navigation,
+  .inspector-navigation,
+  .farmer-navigation,
+  .secretary-left-nav
+)) .dashboard-box [class*="-banner"],
+.dashboard-container:has(.user-left-nav:is(
+  .director-navigation,
+  .dd-navigation,
+  .ad-navigation,
+  .finance-navigation,
+  .inspector-navigation,
+  .farmer-navigation,
+  .secretary-left-nav
+)) .dashboard-box > [class*="-header"] {
+  background: linear-gradient(110deg, var(--panel-start), var(--panel-end)) !important;
+  border-color: var(--panel-end) !important;
+  color: #fff !important;
+}
+
+.dashboard-container:has(.user-left-nav:is(
+  .director-navigation,
+  .dd-navigation,
+  .ad-navigation,
+  .finance-navigation,
+  .inspector-navigation,
+  .farmer-navigation,
+  .secretary-left-nav
+)) .dashboard-box [class*="hero"] h1,
+.dashboard-container:has(.user-left-nav:is(
+  .director-navigation,
+  .dd-navigation,
+  .ad-navigation,
+  .finance-navigation,
+  .inspector-navigation,
+  .farmer-navigation,
+  .secretary-left-nav
+)) .dashboard-box [class*="hero"] h2,
+.dashboard-container:has(.user-left-nav:is(
+  .director-navigation,
+  .dd-navigation,
+  .ad-navigation,
+  .finance-navigation,
+  .inspector-navigation,
+  .farmer-navigation,
+  .secretary-left-nav
+)) .dashboard-box [class*="hero"] p,
+.dashboard-container:has(.user-left-nav:is(
+  .director-navigation,
+  .dd-navigation,
+  .ad-navigation,
+  .finance-navigation,
+  .inspector-navigation,
+  .farmer-navigation,
+  .secretary-left-nav
+)) .dashboard-box [class*="hero"] [class*="eyebrow"],
+.dashboard-container:has(.user-left-nav:is(
+  .director-navigation,
+  .dd-navigation,
+  .ad-navigation,
+  .finance-navigation,
+  .inspector-navigation,
+  .farmer-navigation,
+  .secretary-left-nav
+)) .dashboard-box > [class*="-header"] h1,
+.dashboard-container:has(.user-left-nav:is(
+  .director-navigation,
+  .dd-navigation,
+  .ad-navigation,
+  .finance-navigation,
+  .inspector-navigation,
+  .farmer-navigation,
+  .secretary-left-nav
+)) .dashboard-box > [class*="-header"] p,
+.dashboard-container:has(.user-left-nav:is(
+  .director-navigation,
+  .dd-navigation,
+  .ad-navigation,
+  .finance-navigation,
+  .inspector-navigation,
+  .farmer-navigation,
+  .secretary-left-nav
+)) .dashboard-box > [class*="-header"] [class*="eyebrow"] {
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.dashboard-container:has(.user-left-nav:is(
+  .director-navigation,
+  .dd-navigation,
+  .ad-navigation,
+  .finance-navigation,
+  .inspector-navigation,
+  .farmer-navigation,
+  .secretary-left-nav
+)) .dashboard-box > [class*="heading"] {
+  border-top: 3px solid var(--panel-end) !important;
+}
+
+.dashboard-container:has(.user-left-nav:is(
+  .director-navigation,
+  .dd-navigation,
+  .ad-navigation,
+  .finance-navigation,
+  .inspector-navigation,
+  .farmer-navigation,
+  .secretary-left-nav
+)) .dashboard-box [class*="summary-icon"]:not([class*="approved"]):not([class*="success"]):not([class*="danger"]),
+.dashboard-container:has(.user-left-nav:is(
+  .director-navigation,
+  .dd-navigation,
+  .ad-navigation,
+  .finance-navigation,
+  .inspector-navigation,
+  .farmer-navigation,
+  .secretary-left-nav
+)) .dashboard-box [class*="stat-icon"]:not([class*="approved"]):not([class*="success"]):not([class*="danger"]),
+.dashboard-container:has(.user-left-nav:is(
+  .director-navigation,
+  .dd-navigation,
+  .ad-navigation,
+  .finance-navigation,
+  .inspector-navigation,
+  .farmer-navigation,
+  .secretary-left-nav
+)) .dashboard-box [class*="heading-icon"]:not([class*="approved"]):not([class*="success"]):not([class*="danger"]) {
+  background: var(--panel-hover) !important;
+  color: var(--panel-end) !important;
+}
+
+.dashboard-container:has(.user-left-nav:is(
+  .director-navigation,
+  .dd-navigation,
+  .ad-navigation,
+  .finance-navigation,
+  .inspector-navigation,
+  .farmer-navigation,
+  .secretary-left-nav
+)) .dashboard-box button[class*="filter"],
+.dashboard-container:has(.user-left-nav:is(
+  .director-navigation,
+  .dd-navigation,
+  .ad-navigation,
+  .finance-navigation,
+  .inspector-navigation,
+  .farmer-navigation,
+  .secretary-left-nav
+)) .dashboard-box button[class*="save"],
+.dashboard-container:has(.user-left-nav:is(
+  .director-navigation,
+  .dd-navigation,
+  .ad-navigation,
+  .finance-navigation,
+  .inspector-navigation,
+  .farmer-navigation,
+  .secretary-left-nav
+)) .dashboard-box button[class*="submit"],
+.dashboard-container:has(.user-left-nav:is(
+  .director-navigation,
+  .dd-navigation,
+  .ad-navigation,
+  .finance-navigation,
+  .inspector-navigation,
+  .farmer-navigation,
+  .secretary-left-nav
+)) .dashboard-box button[class*="view"],
+.dashboard-container:has(.user-left-nav:is(
+  .director-navigation,
+  .dd-navigation,
+  .ad-navigation,
+  .finance-navigation,
+  .inspector-navigation,
+  .farmer-navigation,
+  .secretary-left-nav
+)) .dashboard-box button[class*="edit"],
+.dashboard-container:has(.user-left-nav:is(
+  .director-navigation,
+  .dd-navigation,
+  .ad-navigation,
+  .finance-navigation,
+  .inspector-navigation,
+  .farmer-navigation,
+  .secretary-left-nav
+)) .dashboard-box button[class*="clear"],
+.dashboard-container:has(.user-left-nav:is(
+  .director-navigation,
+  .dd-navigation,
+  .ad-navigation,
+  .finance-navigation,
+  .inspector-navigation,
+  .farmer-navigation,
+  .secretary-left-nav
+)) .dashboard-box button[class*="add"],
+.dashboard-container:has(.user-left-nav:is(
+  .director-navigation,
+  .dd-navigation,
+  .ad-navigation,
+  .finance-navigation,
+  .inspector-navigation,
+  .farmer-navigation,
+  .secretary-left-nav
+)) .dashboard-box a[class*="clear"],
+.dashboard-container:has(.user-left-nav:is(
+  .director-navigation,
+  .dd-navigation,
+  .ad-navigation,
+  .finance-navigation,
+  .inspector-navigation,
+  .farmer-navigation,
+  .secretary-left-nav
+)) .dashboard-box a[class*="view"] {
+  background: linear-gradient(110deg, var(--panel-start), var(--panel-end)) !important;
+  border-color: var(--panel-end) !important;
+  color: #fff !important;
+}
+
+.dashboard-container:has(.user-left-nav:is(
+  .director-navigation,
+  .dd-navigation,
+  .ad-navigation,
+  .finance-navigation,
+  .inspector-navigation,
+  .farmer-navigation,
+  .secretary-left-nav
+)) .dashboard-box [class*="filter-badge"] {
+  background: var(--panel-hover) !important;
+  color: var(--panel-start) !important;
 }
