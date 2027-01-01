@@ -91,10 +91,11 @@ import DDDistrictSectorScheme from "./components/all_dashbords/dd_login/scheme_e
 import DDStateSectorScheme from "./components/all_dashbords/dd_login/scheme_events/DDStateSectorScheme";
 import DDCentralSectorScheme from "./components/all_dashbords/dd_login/scheme_events/DDCentralSectorScheme";
 import ADList from "./components/all_dashbords/dd_login/ad_list/ADList";
+import DirectorOurAD from "./components/all_dashbords/director_login/dir_our_ad/DirectorOurAD";
 // A wrapper component to conditionally render the NavBar
 const AppContent = () => {
   const location = useLocation();
-  const isDisRoute = ["/DDdashBoard", "/ADList","/FarmerList","/InspectionDetails", "/DirectorDashBoard", "/DDCentralSectorScheme", "/DDDistrictSectorScheme", "/DDStateSectorScheme", "/DDCooperatives", "/DDFeedBack", "/DDSeedProduction", "/DDSeedDistribution", "/DDPhysicalReport", "/DDHatcheryReport", "/DDFishProduction", "/DDDistrictprogressReport", "/DDFinancialReport", "/OurInsPector", "/DDAnglingBeat", "/DDFishStock", "/DDfeedRequest", "/DDseedRequest", "/DDMyfarmer", "/FeedRequest", "/DDBlockwiseList","/SeedRequest","/AddFarmer", "/FarmerInspection","/InspectorFishStock","/InspectorFishProduction","/InspectorSeedProduction","/InspectorSeedDistribution","/InspectorPhysicalAchievementLog","/InspectorFinancialExpenditureLog","/InspectorHatcheryAreaType","/BudgetTargetStats", "/InspectorInspection","/MyFarmers","/BlockBudgetTarget","/FarmerAddFish","/ADFeedRequest","/ADSeedRequest","/FarmerFeedRequest","/FarmerSeedRequest", "/InspectorDashBoard", "/FinanceDashBoard", "/MySchemes", "/HatcheryAdd", "/HistoryFinancialold", "/BudgetScheme", "/DistrictBudget", "/ADDashBoard", "/ComponentBudgetPhy", "/HatcheryList", "/InspectorList", "/BlockwiseList", "/HistoryPhysicalold", "/DistrictSectorBudget", "/BudgetReportFinancial",  "/BudgetReportPhysical", "/BudgetDistrictExpenditure", "/BudgetBlockAllotment", "/StatsEntryHistory","/AnglingBeats","/FishStock","/OurHatcheries","/FarmerDashBoard", "/OurDirector","/SecretaryDashBoard","/OurAD","/OurDeputyDirector","/BlockWiseList", "/InspList", "/DistrictSectorScheme", "/StateSectorScheme"].some((route) =>
+  const isDisRoute = ["/DDdashBoard","/DirectorOurAD", "/ADList","/FarmerList","/InspectionDetails", "/DirectorDashBoard", "/DDCentralSectorScheme", "/DDDistrictSectorScheme", "/DDStateSectorScheme", "/DDCooperatives", "/DDFeedBack", "/DDSeedProduction", "/DDSeedDistribution", "/DDPhysicalReport", "/DDHatcheryReport", "/DDFishProduction", "/DDDistrictprogressReport", "/DDFinancialReport", "/OurInsPector", "/DDAnglingBeat", "/DDFishStock", "/DDfeedRequest", "/DDseedRequest", "/DDMyfarmer", "/FeedRequest", "/DDBlockwiseList","/SeedRequest","/AddFarmer", "/FarmerInspection","/InspectorFishStock","/InspectorFishProduction","/InspectorSeedProduction","/InspectorSeedDistribution","/InspectorPhysicalAchievementLog","/InspectorFinancialExpenditureLog","/InspectorHatcheryAreaType","/BudgetTargetStats", "/InspectorInspection","/MyFarmers","/BlockBudgetTarget","/FarmerAddFish","/ADFeedRequest","/ADSeedRequest","/FarmerFeedRequest","/FarmerSeedRequest", "/InspectorDashBoard", "/FinanceDashBoard", "/MySchemes", "/HatcheryAdd", "/HistoryFinancialold", "/BudgetScheme", "/DistrictBudget", "/ADDashBoard", "/ComponentBudgetPhy", "/HatcheryList", "/InspectorList", "/BlockwiseList", "/HistoryPhysicalold", "/DistrictSectorBudget", "/BudgetReportFinancial",  "/BudgetReportPhysical", "/BudgetDistrictExpenditure", "/BudgetBlockAllotment", "/StatsEntryHistory","/AnglingBeats","/FishStock","/OurHatcheries","/FarmerDashBoard", "/OurDirector","/SecretaryDashBoard","/OurAD","/OurDeputyDirector","/BlockWiseList", "/InspList", "/DistrictSectorScheme", "/StateSectorScheme"].some((route) =>
     location.pathname.startsWith(route)
   );
 
@@ -190,7 +191,7 @@ const AppContent = () => {
           <Route path="/InspectorPhysicalAchievementLog" element={<InspectorPhysicalAchievementLog />} />
           <Route path="/InspectorFinancialExpenditureLog" element={<InspectorFinancialExpenditureLog />} />
           <Route path="/InspectorHatcheryAreaType" element={<AddAreaType />} />
-          
+          <Route path="/DirectorOurAD" element={<DirectorOurAD />} />
          
           
           
