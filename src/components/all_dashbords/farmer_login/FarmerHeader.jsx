@@ -56,7 +56,7 @@ function FarmerHeader({ toggleSidebar }) {
   };
 
   return (
-    <header className="dashboard-header">
+    <header className="dashboard-header farmer-top-navigation">
       <Container fluid>
         <Row className="align-items-center">
           <Col xs="auto">

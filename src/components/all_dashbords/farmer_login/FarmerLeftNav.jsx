@@ -97,7 +97,7 @@ const FarmerLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNavC
     <>
       {/* Desktop Sidebar */}
       <div
-        className={`user-left-nav ${sidebarOpen ? "sidebar-open" : "sidebar-closed"}`}
+        className={`user-left-nav farmer-navigation ${sidebarOpen ? "sidebar-open" : "sidebar-closed"}`}
       >
         <div className="sidebar-header">
           {sidebarOpen ? (
@@ -188,7 +188,7 @@ const FarmerLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNavC
   <Offcanvas
   show={(isMobile || isTablet) && sidebarOpen}
   onHide={() => setSidebarOpen(false)}
-  className="user-mobile-offcanvas"
+  className="user-mobile-offcanvas farmer-mobile-navigation"
   placement="start"
   backdrop={true}
   scroll={false}

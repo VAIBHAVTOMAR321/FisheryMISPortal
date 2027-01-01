@@ -1,0 +1,267 @@
+.user-left-nav.director-navigation,
+.dashboard-header.director-top-navigation,
+.user-mobile-offcanvas.director-mobile-navigation {
+  --panel-start: #18354f;
+  --panel-end: #245b7a;
+  --panel-active: #aac9e2;
+  --panel-icon: #d8e9f9;
+  --panel-submenu: #122c43;
+  --panel-hover: rgba(170, 201, 226, 0.2);
+  --panel-sub-hover: rgba(170, 201, 226, 0.22);
+}
+
+.user-left-nav.dd-navigation,
+.dashboard-header.dd-top-navigation,
+.user-mobile-offcanvas.dd-mobile-navigation {
+  --panel-start: #283b63;
+  --panel-end: #3c5b91;
+  --panel-active: #b7c8f2;
+  --panel-icon: #dce5ff;
+  --panel-submenu: #202e50;
+  --panel-hover: rgba(183, 200, 242, 0.2);
+  --panel-sub-hover: rgba(183, 200, 242, 0.22);
+}
+
+.user-left-nav.ad-navigation,
+.dashboard-header.ad-top-navigation,
+.user-mobile-offcanvas.ad-mobile-navigation {
+  --panel-start: #572c3a;
+  --panel-end: #8a4352;
+  --panel-active: #f0bfca;
+  --panel-icon: #f6dfe4;
+  --panel-submenu: #3e202b;
+  --panel-hover: rgba(240, 191, 202, 0.2);
+  --panel-sub-hover: rgba(240, 191, 202, 0.22);
+}
+
+.user-left-nav.finance-navigation,
+.dashboard-header.finance-top-navigation,
+.user-mobile-offcanvas.finance-mobile-navigation {
+  --panel-start: #222c3a;
+  --panel-end: #44536a;
+  --panel-active: #b9c9de;
+  --panel-icon: #e0e9f4;
+  --panel-submenu: #1c2531;
+  --panel-hover: rgba(185, 201, 222, 0.2);
+  --panel-sub-hover: rgba(185, 201, 222, 0.22);
+}
+
+.user-left-nav.inspector-navigation,
+.dashboard-header.inspector-top-navigation,
+.user-mobile-offcanvas.inspector-mobile-navigation {
+  --panel-start: #402c56;
+  --panel-end: #69497e;
+  --panel-active: #d3b8e3;
+  --panel-icon: #eee0f6;
+  --panel-submenu: #30203f;
+  --panel-hover: rgba(211, 184, 227, 0.2);
+  --panel-sub-hover: rgba(211, 184, 227, 0.22);
+}
+
+.user-left-nav.farmer-navigation,
+.dashboard-header.farmer-top-navigation,
+.user-mobile-offcanvas.farmer-mobile-navigation {
+  --panel-start: #5b332d;
+  --panel-end: #926044;
+  --panel-active: #f0c9a8;
+  --panel-icon: #f9e3ce;
+  --panel-submenu: #3e2824;
+  --panel-hover: rgba(240, 201, 168, 0.2);
+  --panel-sub-hover: rgba(240, 201, 168, 0.22);
+}
+
+.user-left-nav.secretary-left-nav,
+.dashboard-header.secretary-dashboard-header,
+.user-mobile-offcanvas.secretary-mobile-offcanvas {
+  --panel-start: #302452;
+  --panel-end: #51408a;
+  --panel-active: #c4b5fd;
+  --panel-icon: #ddd2ff;
+  --panel-submenu: #292044;
+  --panel-hover: rgba(196, 181, 253, 0.2);
+  --panel-sub-hover: rgba(196, 181, 253, 0.22);
+}
+
+.user-left-nav.director-navigation,
+.user-left-nav.dd-navigation,
+.user-left-nav.ad-navigation,
+.user-left-nav.finance-navigation,
+.user-left-nav.inspector-navigation,
+.user-left-nav.farmer-navigation,
+.user-left-nav.secretary-left-nav {
+  background: linear-gradient(160deg, var(--panel-start), var(--panel-end)) !important;
+  color: #fff;
+}
+
+.user-left-nav.director-navigation .nav-item:hover,
+.user-left-nav.director-navigation .nav-item.active,
+.user-left-nav.dd-navigation .nav-item:hover,
+.user-left-nav.dd-navigation .nav-item.active,
+.user-left-nav.ad-navigation .nav-item:hover,
+.user-left-nav.ad-navigation .nav-item.active,
+.user-left-nav.finance-navigation .nav-item:hover,
+.user-left-nav.finance-navigation .nav-item.active,
+.user-left-nav.inspector-navigation .nav-item:hover,
+.user-left-nav.inspector-navigation .nav-item.active,
+.user-left-nav.farmer-navigation .nav-item:hover,
+.user-left-nav.farmer-navigation .nav-item.active,
+.user-left-nav.secretary-left-nav .nav-item:hover,
+.user-left-nav.secretary-left-nav .nav-item.active {
+  background: var(--panel-hover) !important;
+  color: #fff !important;
+}
+
+.user-left-nav.director-navigation .nav-item.active::before,
+.user-left-nav.dd-navigation .nav-item.active::before,
+.user-left-nav.ad-navigation .nav-item.active::before,
+.user-left-nav.finance-navigation .nav-item.active::before,
+.user-left-nav.inspector-navigation .nav-item.active::before,
+.user-left-nav.farmer-navigation .nav-item.active::before,
+.user-left-nav.secretary-left-nav .nav-item.active::before {
+  background: var(--panel-active);
+}
+
+.user-left-nav.director-navigation .nav-icon,
+.user-left-nav.dd-navigation .nav-icon,
+.user-left-nav.ad-navigation .nav-icon,
+.user-left-nav.finance-navigation .nav-icon,
+.user-left-nav.inspector-navigation .nav-icon,
+.user-left-nav.farmer-navigation .nav-icon,
+.user-left-nav.secretary-left-nav .nav-icon {
+  color: var(--panel-icon);
+}
+
+.user-left-nav.director-navigation .submenu-container-user,
+.user-left-nav.dd-navigation .submenu-container-user,
+.user-left-nav.ad-navigation .submenu-container-user,
+.user-left-nav.finance-navigation .submenu-container-user,
+.user-left-nav.inspector-navigation .submenu-container-user,
+.user-left-nav.farmer-navigation .submenu-container-user,
+.user-left-nav.secretary-left-nav .submenu-container-user {
+  background: var(--panel-submenu) !important;
+}
+
+.user-left-nav.director-navigation .submenu-item-user.active,
+.user-left-nav.director-navigation .submenu-item-user:hover,
+.user-left-nav.dd-navigation .submenu-item-user.active,
+.user-left-nav.dd-navigation .submenu-item-user:hover,
+.user-left-nav.ad-navigation .submenu-item-user.active,
+.user-left-nav.ad-navigation .submenu-item-user:hover,
+.user-left-nav.finance-navigation .submenu-item-user.active,
+.user-left-nav.finance-navigation .submenu-item-user:hover,
+.user-left-nav.inspector-navigation .submenu-item-user.active,
+.user-left-nav.inspector-navigation .submenu-item-user:hover,
+.user-left-nav.farmer-navigation .submenu-item-user.active,
+.user-left-nav.farmer-navigation .submenu-item-user:hover,
+.user-left-nav.secretary-left-nav .submenu-item-user.active,
+.user-left-nav.secretary-left-nav .submenu-item-user:hover {
+  background: var(--panel-sub-hover) !important;
+  color: #fff !important;
+}
+
+.user-mobile-offcanvas.director-mobile-navigation .btn-close,
+.user-mobile-offcanvas.dd-mobile-navigation .btn-close,
+.user-mobile-offcanvas.ad-mobile-navigation .btn-close,
+.user-mobile-offcanvas.finance-mobile-navigation .btn-close,
+.user-mobile-offcanvas.inspector-mobile-navigation .btn-close,
+.user-mobile-offcanvas.farmer-mobile-navigation .btn-close,
+.user-mobile-offcanvas.secretary-mobile-offcanvas .btn-close {
+  filter: invert(1);
+  opacity: 0.9;
+}
+
+.dashboard-header.director-top-navigation,
+.dashboard-header.dd-top-navigation,
+.dashboard-header.ad-top-navigation,
+.dashboard-header.finance-top-navigation,
+.dashboard-header.inspector-top-navigation,
+.dashboard-header.farmer-top-navigation,
+.dashboard-header.secretary-dashboard-header {
+  background: linear-gradient(110deg, var(--panel-start), var(--panel-end)) !important;
+  color: #fff;
+}
+
+.dashboard-header.director-top-navigation .sidebar-toggle,
+.dashboard-header.dd-top-navigation .sidebar-toggle,
+.dashboard-header.ad-top-navigation .sidebar-toggle,
+.dashboard-header.finance-top-navigation .sidebar-toggle,
+.dashboard-header.inspector-top-navigation .sidebar-toggle,
+.dashboard-header.farmer-top-navigation .sidebar-toggle,
+.dashboard-header.secretary-dashboard-header .sidebar-toggle {
+  color: var(--panel-start);
+}
+
+.user-mobile-offcanvas.director-mobile-navigation,
+.user-mobile-offcanvas.dd-mobile-navigation,
+.user-mobile-offcanvas.ad-mobile-navigation,
+.user-mobile-offcanvas.finance-mobile-navigation,
+.user-mobile-offcanvas.inspector-mobile-navigation,
+.user-mobile-offcanvas.farmer-mobile-navigation,
+.user-mobile-offcanvas.secretary-mobile-offcanvas {
+  background: linear-gradient(160deg, var(--panel-start), var(--panel-end)) !important;
+  color: #fff;
+}
+
+.user-mobile-offcanvas.director-mobile-navigation .offcanvas-header,
+.user-mobile-offcanvas.director-mobile-navigation .offcanvas-body,
+.user-mobile-offcanvas.dd-mobile-navigation .offcanvas-header,
+.user-mobile-offcanvas.dd-mobile-navigation .offcanvas-body,
+.user-mobile-offcanvas.ad-mobile-navigation .offcanvas-header,
+.user-mobile-offcanvas.ad-mobile-navigation .offcanvas-body,
+.user-mobile-offcanvas.finance-mobile-navigation .offcanvas-header,
+.user-mobile-offcanvas.finance-mobile-navigation .offcanvas-body,
+.user-mobile-offcanvas.inspector-mobile-navigation .offcanvas-header,
+.user-mobile-offcanvas.inspector-mobile-navigation .offcanvas-body,
+.user-mobile-offcanvas.farmer-mobile-navigation .offcanvas-header,
+.user-mobile-offcanvas.farmer-mobile-navigation .offcanvas-body,
+.user-mobile-offcanvas.secretary-mobile-offcanvas .offcanvas-header,
+.user-mobile-offcanvas.secretary-mobile-offcanvas .offcanvas-body {
+  background: transparent !important;
+  color: #fff;
+}
+
+.user-mobile-offcanvas.director-mobile-navigation .nav-item:hover,
+.user-mobile-offcanvas.director-mobile-navigation .nav-item.active,
+.user-mobile-offcanvas.dd-mobile-navigation .nav-item:hover,
+.user-mobile-offcanvas.dd-mobile-navigation .nav-item.active,
+.user-mobile-offcanvas.ad-mobile-navigation .nav-item:hover,
+.user-mobile-offcanvas.ad-mobile-navigation .nav-item.active,
+.user-mobile-offcanvas.finance-mobile-navigation .nav-item:hover,
+.user-mobile-offcanvas.finance-mobile-navigation .nav-item.active,
+.user-mobile-offcanvas.inspector-mobile-navigation .nav-item:hover,
+.user-mobile-offcanvas.inspector-mobile-navigation .nav-item.active,
+.user-mobile-offcanvas.farmer-mobile-navigation .nav-item:hover,
+.user-mobile-offcanvas.farmer-mobile-navigation .nav-item.active,
+.user-mobile-offcanvas.secretary-mobile-offcanvas .nav-item:hover,
+.user-mobile-offcanvas.secretary-mobile-offcanvas .nav-item.active {
+  background: var(--panel-hover) !important;
+  color: #fff !important;
+}
+
+.user-mobile-offcanvas.director-mobile-navigation .submenu-container-user,
+.user-mobile-offcanvas.dd-mobile-navigation .submenu-container-user,
+.user-mobile-offcanvas.ad-mobile-navigation .submenu-container-user,
+.user-mobile-offcanvas.finance-mobile-navigation .submenu-container-user,
+.user-mobile-offcanvas.inspector-mobile-navigation .submenu-container-user,
+.user-mobile-offcanvas.farmer-mobile-navigation .submenu-container-user,
+.user-mobile-offcanvas.secretary-mobile-offcanvas .submenu-container-user {
+  background: var(--panel-submenu) !important;
+}
+
+.user-mobile-offcanvas.director-mobile-navigation .submenu-item-user:hover,
+.user-mobile-offcanvas.director-mobile-navigation .submenu-item-user.active,
+.user-mobile-offcanvas.dd-mobile-navigation .submenu-item-user:hover,
+.user-mobile-offcanvas.dd-mobile-navigation .submenu-item-user.active,
+.user-mobile-offcanvas.ad-mobile-navigation .submenu-item-user:hover,
+.user-mobile-offcanvas.ad-mobile-navigation .submenu-item-user.active,
+.user-mobile-offcanvas.finance-mobile-navigation .submenu-item-user:hover,
+.user-mobile-offcanvas.finance-mobile-navigation .submenu-item-user.active,
+.user-mobile-offcanvas.inspector-mobile-navigation .submenu-item-user:hover,
+.user-mobile-offcanvas.inspector-mobile-navigation .submenu-item-user.active,
+.user-mobile-offcanvas.farmer-mobile-navigation .submenu-item-user:hover,
+.user-mobile-offcanvas.farmer-mobile-navigation .submenu-item-user.active,
+.user-mobile-offcanvas.secretary-mobile-offcanvas .submenu-item-user:hover,
+.user-mobile-offcanvas.secretary-mobile-offcanvas .submenu-item-user.active {
+  background: var(--panel-sub-hover) !important;
+  color: #fff !important;
+}

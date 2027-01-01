@@ -59,7 +59,7 @@ function InspectorHeader({ toggleSidebar }) {
   };
 
   return (
-    <header className="dashboard-header">
+    <header className="dashboard-header inspector-top-navigation">
       <Container fluid>
         <Row className="align-items-center">
           <Col xs="auto">

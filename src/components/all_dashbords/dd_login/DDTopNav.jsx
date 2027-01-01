@@ -56,7 +56,7 @@ function DDTopNav({ toggleSidebar }) {
   };
 
   return (
-    <header className="dashboard-header">
+    <header className="dashboard-header dd-top-navigation">
       <Container fluid>
         <Row className="align-items-center">
           <Col xs="auto">

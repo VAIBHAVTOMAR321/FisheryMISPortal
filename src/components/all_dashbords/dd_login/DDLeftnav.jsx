@@ -221,7 +221,7 @@ const DDLeftnav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNavClick
     <>
       {/* Desktop Sidebar */}
       <div
-        className={`user-left-nav ${sidebarOpen ? "sidebar-open" : "sidebar-closed"}`}
+        className={`user-left-nav dd-navigation ${sidebarOpen ? "sidebar-open" : "sidebar-closed"}`}
       >
         <div className="sidebar-header">
           {sidebarOpen ? (
@@ -312,7 +312,7 @@ const DDLeftnav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNavClick
   <Offcanvas
   show={(isMobile || isTablet) && sidebarOpen}
   onHide={() => setSidebarOpen(false)}
-  className="user-mobile-offcanvas"
+  className="user-mobile-offcanvas dd-mobile-navigation"
   placement="start"
   backdrop={true}
   scroll={false}

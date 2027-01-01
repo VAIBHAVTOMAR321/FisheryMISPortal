@@ -59,7 +59,7 @@ function FinanceHeader({ toggleSidebar }) {
   };
 
   return (
-    <header className="dashboard-header">
+    <header className="dashboard-header finance-top-navigation">
       <Container fluid>
         <Row className="align-items-center">
           <Col xs="auto">

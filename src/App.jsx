@@ -13,6 +13,7 @@ import FinanceDashBoard from "./components/all_dashbords/finance_login/FinanceDa
 
 import "bootstrap/dist/css/bootstrap.min.css";
 import "./App.css";
+import "./assets/css/panel-navigation-themes.css";
 
 import Footer from "./components/footer/Footer";
 import MySchemes from "./components/all_dashbords/finance_login/my_scheme/MySchemes";
