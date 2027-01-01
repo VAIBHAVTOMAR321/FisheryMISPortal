@@ -897,6 +897,23 @@ const BudgetDistrictExpenditure = () => {
           <Card className="bde-table-card">
             <div className="bde-table-scroll">
               <Table className="bde-table bde-entries-table mb-0">
+                <colgroup>
+                  <col />
+                  <col />
+                  <col />
+                  <col />
+                  <col />
+                  <col />
+                  <col />
+                  <col />
+                  <col />
+                  <col />
+                  <col />
+                  <col />
+                  <col />
+                  <col />
+                  <col />
+                </colgroup>
                 <thead>
                   <tr>
                     <th rowSpan={2}>S.No.</th><th rowSpan={2}>Block</th><th rowSpan={2}>Scheme</th>
@@ -1194,6 +1211,24 @@ const BudgetDistrictExpenditure = () => {
           </Card.Header>
           <div className="bde-table-scroll">
             <Table className="bde-table mb-0">
+              <colgroup>
+                <col />
+                <col />
+                <col />
+                <col />
+                <col />
+                <col />
+                <col />
+                <col />
+                <col />
+                <col />
+                <col />
+                <col />
+                <col />
+                <col />
+                <col />
+                <col />
+              </colgroup>
               <thead>
                 <tr>
                   <th rowSpan={2}>S.No.</th><th rowSpan={2}>Block</th><th rowSpan={2}>Scheme</th>

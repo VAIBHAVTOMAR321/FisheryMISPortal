@@ -1,0 +1,746 @@
+
+/* =========================================
+   PAGE
+========================================= */
+
+.dddashboard-dashboard {
+  min-height: 100vh;
+  background: #f5f7fb;
+}
+
+.dddashboard-page {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  padding: 20px 24px 30px;
+  overflow-x: hidden;
+  color: #263449;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Do not apply sidebar margin or fixed width here.
+   main-content-dash and DDLeftnav manage the layout. */
+
+/* =========================================
+   HEADER
+========================================= */
+
+.dddashboard-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.dddashboard-eyebrow {
+  display: block;
+  margin-bottom: 5px;
+  color: #64748b;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.dddashboard-heading h1 {
+  margin: 0;
+  color: #253449;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.dddashboard-heading p {
+  margin: 5px 0 0;
+  color: #8995a6;
+  font-size: 12px;
+}
+
+.dddashboard-refresh {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 15px;
+  border: 1px solid #e1e7ef;
+  border-radius: 7px;
+  background: #fff;
+  color: #475569;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.dddashboard-refresh:hover {
+  background: #f8faff;
+  border-color: #cbd8eb;
+}
+
+.dddashboard-refresh:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.dddashboard-refresh-icon {
+  font-size: 18px;
+}
+
+/* =========================================
+   LOADING
+========================================= */
+
+.dddashboard-loading {
+  min-height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  color: #718096;
+  font-size: 13px;
+}
+
+/* =========================================
+   ADMINISTRATIVE CARDS
+========================================= */
+
+.dddashboard-count-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 26px;
+}
+
+.dddashboard-count-card {
+  min-width: 0;
+  border: 1px solid #e9edf3;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 2px 7px rgba(31, 45, 61, 0.025);
+}
+
+.dddashboard-count-card .card-body {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 20px;
+}
+
+.dddashboard-count-icon {
+  width: 46px;
+  height: 46px;
+  flex: 0 0 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  font-size: 21px;
+}
+
+.dddashboard-count-icon.blue {
+  color: #3478d5;
+  background: #eaf2ff;
+}
+
+.dddashboard-count-icon.green {
+  color: #159b68;
+  background: #e9f8ef;
+}
+
+.dddashboard-count-icon.purple {
+  color: #8062d6;
+  background: #f2edff;
+}
+
+.dddashboard-count-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dddashboard-count-info span {
+  color: #78869a;
+  font-size: 12px;
+}
+
+.dddashboard-count-info strong {
+  color: #25354b;
+  font-size: 25px;
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+/* =========================================
+   PERFORMANCE HEADING
+========================================= */
+
+.dddashboard-performance {
+  width: 100%;
+  min-width: 0;
+}
+
+.dddashboard-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 17px;
+}
+
+.dddashboard-section-heading h2 {
+  margin: 0 0 6px;
+  color: #29384d;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.dddashboard-section-heading p {
+  margin: 0;
+  color: #8995a6;
+  font-size: 12px;
+}
+
+.dddashboard-section-heading p strong {
+  color: #64748b;
+}
+
+/* =========================================
+   FINANCIAL / PHYSICAL TOGGLE
+========================================= */
+
+.dddashboard-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid #e6ebf2;
+  border-radius: 8px;
+  background: #fff;
+  flex-shrink: 0;
+}
+
+.dddashboard-toggle button {
+  min-width: 85px;
+  padding: 9px 15px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #7b8797;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.dddashboard-toggle button.active {
+  background: #2869df;
+  color: #fff;
+}
+
+/* =========================================
+   FINANCIAL SUMMARY
+========================================= */
+
+.dddashboard-financial-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.dddashboard-financial-card {
+  min-width: 0;
+  border: 1px solid #e9edf3;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 2px 7px rgba(31, 45, 61, 0.025);
+}
+
+.dddashboard-financial-card .card-body {
+  min-height: 132px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 19px;
+  text-align: center;
+}
+
+.dddashboard-financial-card .card-body > span {
+  margin-bottom: 13px;
+  color: #78869a;
+  font-size: 12px;
+}
+
+.dddashboard-financial-card strong {
+  color: #26384f;
+  font-size: 25px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.dddashboard-financial-card small {
+  margin-top: 9px;
+  color: #98a3b1;
+  font-size: 11px;
+}
+
+.dddashboard-progress {
+  width: 100%;
+  height: 7px;
+  margin-top: 15px;
+  border-radius: 10px;
+  background: #edf1f5;
+  overflow: hidden;
+}
+
+.dddashboard-progress div {
+  height: 100%;
+  border-radius: 10px;
+  background: #1ca477;
+}
+
+/* =========================================
+   COMMON PANELS
+========================================= */
+
+.dddashboard-panel {
+  width: 100%;
+  min-width: 0;
+  margin-bottom: 19px;
+  border: 1px solid #e8edf4;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 2px 7px rgba(31, 45, 61, 0.025);
+}
+
+.dddashboard-panel > .card-body {
+  padding: 19px;
+}
+
+.dddashboard-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.dddashboard-panel-heading h3 {
+  margin: 0 0 5px;
+  color: #29384d;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.dddashboard-panel-heading p {
+  margin: 0;
+  color: #8995a6;
+  font-size: 11px;
+}
+
+/* =========================================
+   CHART LEGEND
+========================================= */
+
+.dddashboard-legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.dddashboard-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #7c8999;
+  font-size: 11px;
+}
+
+.dddashboard-legend i {
+  width: 9px;
+  height: 9px;
+  display: inline-block;
+  border-radius: 3px;
+}
+
+.dddashboard-legend i.allocated {
+  background: #3978dc;
+}
+
+.dddashboard-legend i.spent {
+  background: #19a879;
+}
+
+/* =========================================
+   VERTICAL DISTRICT CHART
+========================================= */
+
+.dddashboard-chart-scroll {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 8px;
+}
+
+.dddashboard-chart {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  gap: 12px;
+  width: 100%;
+  min-width: 850px;
+  padding: 12px 6px 0;
+  box-sizing: border-box;
+}
+
+.dddashboard-chart-group {
+  flex: 1 1 0;
+  min-width: 45px;
+  max-width: 95px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.dddashboard-bars {
+  height: 215px;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 7px;
+}
+
+.dddashboard-bar-column {
+  width: 27px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.dddashboard-bar-column > span {
+  color: #64748b;
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+.dddashboard-bar-track {
+  width: 18px;
+  height: 170px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  border-radius: 5px 5px 0 0;
+  background: #f1f4f8;
+  overflow: hidden;
+}
+
+.dddashboard-bar {
+  width: 100%;
+  min-height: 0;
+  border-radius: 5px 5px 0 0;
+  transition: height 0.3s ease;
+}
+
+.dddashboard-bar.allocated {
+  background: #3978dc;
+}
+
+.dddashboard-bar.spent {
+  background: #19a879;
+}
+
+.dddashboard-chart-label {
+  width: 100%;
+  min-height: 36px;
+  margin-top: 10px;
+  color: #65748a;
+  font-size: 10px;
+  line-height: 1.35;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.dddashboard-empty {
+  padding: 35px;
+  color: #8995a6;
+  text-align: center;
+  font-size: 12px;
+}
+
+/* =========================================
+   DISTRICT TABLE
+========================================= */
+
+.dddashboard-district-count {
+  padding: 6px 11px;
+  border-radius: 20px;
+  background: #eff5ff;
+  color: #2869df;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.dddashboard-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.dddashboard-table {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+}
+
+.dddashboard-table thead th {
+  padding: 13px 11px;
+  border-bottom: 1px solid #e7edf4;
+  background: #f7f9fc;
+  color: #65748a;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.dddashboard-table tbody td {
+  padding: 13px 11px;
+  border-bottom: 1px solid #edf0f5;
+  color: #526176;
+  font-size: 12px;
+  vertical-align: middle;
+}
+
+.dddashboard-table tbody tr:hover {
+  background: #fafcff;
+}
+
+.dddashboard-district-name {
+  color: #29384d !important;
+  font-weight: 600;
+}
+
+.dddashboard-expand {
+  width: 25px;
+  height: 25px;
+  border: 1px solid #dce5f0;
+  border-radius: 5px;
+  background: #fff;
+  color: #3978dc;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.dddashboard-expand:hover {
+  background: #eff5ff;
+}
+
+.dddashboard-utilization {
+  min-width: 85px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dddashboard-utilization > span {
+  font-size: 11px;
+}
+
+.dddashboard-utilization > div {
+  width: 75px;
+  height: 5px;
+  border-radius: 10px;
+  background: #edf1f6;
+  overflow: hidden;
+}
+
+.dddashboard-utilization > div > span {
+  display: block;
+  height: 100%;
+  border-radius: 10px;
+  background: #19a879;
+}
+
+.dddashboard-scheme-count {
+  display: inline-block;
+  min-width: 25px;
+  padding: 4px 8px;
+  border-radius: 20px;
+  background: #eef4ff;
+  color: #3978dc;
+  font-size: 11px;
+  text-align: center;
+}
+
+/* =========================================
+   EXPANDED SCHEME TABLE
+========================================= */
+
+.dddashboard-expanded-row > td {
+  padding: 0 !important;
+  background: #fafcff;
+}
+
+.dddashboard-scheme-details {
+  padding: 16px 20px 18px 45px;
+}
+
+.dddashboard-scheme-details h4 {
+  margin: 0 0 12px;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.dddashboard-inner-table {
+  width: 100%;
+  min-width: 650px;
+}
+
+.dddashboard-inner-table th {
+  padding: 10px;
+  background: #f1f5fa;
+  border: 1px solid #e7edf4;
+  color: #64748b;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.dddashboard-inner-table td {
+  padding: 10px;
+  border: 1px solid #e7edf4;
+  color: #526176;
+  font-size: 11px;
+}
+
+.dddashboard-no-scheme {
+  padding: 13px;
+  border: 1px dashed #d8e1ed;
+  border-radius: 6px;
+  background: #fff;
+  color: #8290a3;
+  font-size: 12px;
+}
+
+/* =========================================
+   PHYSICAL PLACEHOLDER
+========================================= */
+
+.dddashboard-physical .card-body {
+  min-height: 250px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+}
+
+.dddashboard-physical-icon {
+  width: 55px;
+  height: 55px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 13px;
+  border-radius: 12px;
+  background: #eff5ff;
+  color: #3978dc;
+  font-size: 24px;
+}
+
+.dddashboard-physical h3 {
+  margin-bottom: 8px;
+  color: #334155;
+  font-size: 16px;
+}
+
+.dddashboard-physical p {
+  max-width: 450px;
+  color: #718096;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1024px) {
+  .dddashboard-page {
+    padding: 17px;
+  }
+
+  .dddashboard-count-grid,
+  .dddashboard-financial-grid {
+    gap: 13px;
+  }
+}
+
+@media (max-width: 768px) {
+  .dddashboard-page {
+    padding: 14px;
+  }
+
+  .dddashboard-heading {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .dddashboard-count-grid,
+  .dddashboard-financial-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dddashboard-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .dddashboard-panel-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 576px) {
+  .dddashboard-page {
+    padding: 10px;
+  }
+
+  .dddashboard-heading h1 {
+    font-size: 20px;
+  }
+
+  .dddashboard-count-grid,
+  .dddashboard-financial-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dddashboard-count-card .card-body {
+    padding: 15px;
+  }
+
+  .dddashboard-financial-card .card-body {
+    min-height: 115px;
+  }
+
+  .dddashboard-toggle {
+    width: 100%;
+  }
+
+  .dddashboard-toggle button {
+    flex: 1;
+  }
+
+  .dddashboard-panel > .card-body {
+    padding: 13px;
+  }
+
+  .dddashboard-scheme-details {
+    padding: 12px;
+  }
+}

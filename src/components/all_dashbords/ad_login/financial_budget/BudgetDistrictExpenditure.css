@@ -1165,3 +1165,109 @@
   .bde-entries-table { min-width: 1450px; }
   .bde-entries-table .bde-entry-value-cell { min-width: 165px; }
 }
+
+.bde-table,
+.bde-entries-table {
+  table-layout: fixed !important;
+  width: 100% !important;
+  min-width: 2130px !important;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.bde-entries-table {
+  min-width: 1890px !important;
+}
+
+.bde-table col:nth-child(1) { width: 42px; }
+.bde-table col:nth-child(2) { width: 140px; }
+.bde-table col:nth-child(3) { width: 150px; }
+.bde-table col:nth-child(4) { width: 160px; }
+.bde-table col:nth-child(5) { width: 55px; }
+.bde-table col:nth-child(6) { width: 75px; }
+.bde-table col:nth-child(7) { width: 95px; }
+.bde-table col:nth-child(8) { width: 105px; }
+.bde-table col:nth-child(9) { width: 105px; }
+.bde-table col:nth-child(10) { width: 340px; }
+.bde-table col:nth-child(11) { width: 80px; }
+.bde-table col:nth-child(12) { width: 120px; }
+.bde-table col:nth-child(13) { width: 120px; }
+.bde-table col:nth-child(14) { width: 120px; }
+.bde-table col:nth-child(15) { width: 340px; }
+.bde-table col:nth-child(16) { width: 80px; }
+
+.bde-entries-table col:nth-child(1) { width: 42px; }
+.bde-entries-table col:nth-child(2) { width: 140px; }
+.bde-entries-table col:nth-child(3) { width: 150px; }
+.bde-entries-table col:nth-child(4) { width: 170px; }
+.bde-entries-table col:nth-child(5) { width: 55px; }
+.bde-entries-table col:nth-child(6) { width: 100px; }
+.bde-entries-table col:nth-child(7) { width: 110px; }
+.bde-entries-table col:nth-child(8) { width: 110px; }
+.bde-entries-table col:nth-child(9) { width: 240px; }
+.bde-entries-table col:nth-child(10) { width: 85px; }
+.bde-entries-table col:nth-child(11) { width: 120px; }
+.bde-entries-table col:nth-child(12) { width: 120px; }
+.bde-entries-table col:nth-child(13) { width: 120px; }
+.bde-entries-table col:nth-child(14) { width: 240px; }
+.bde-entries-table col:nth-child(15) { width: 85px; }
+
+.bde-table thead th,
+.bde-table tbody td,
+.bde-entries-table thead th,
+.bde-entries-table tbody td {
+  min-width: 0 !important;
+  max-width: none !important;
+}
+
+.bde-table .bde-sno,
+.bde-table .bde-blocks-cell,
+.bde-table .bde-input-cell,
+.bde-table .bde-action-cell,
+.bde-entries-table .bde-view-cell,
+.bde-entries-table .bde-entry-value-cell,
+.bde-entries-table .bde-action-cell {
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+}
+
+.bde-table .bde-scheme-cell,
+.bde-table .bde-component-cell,
+.bde-table .bde-blocks-cell,
+.bde-entries-table .bde-scheme-cell,
+.bde-entries-table .bde-component-cell,
+.bde-entries-table .bde-blocks-cell {
+  max-width: none !important;
+}
+
+.bde-table .bde-inline-inputs {
+  min-width: 0;
+  grid-template-columns: 0.9fr 1.2fr 1.3fr;
+}
+
+.bde-table .bde-inline-inputs .form-control,
+.bde-entries-table .bde-entry-detail {
+  min-width: 0;
+}
+
+.bde-table tbody td.bde-target-cell,
+.bde-table tbody td.bde-allotted-cell,
+.bde-table tbody td.bde-balance-cell,
+.bde-entries-table tbody td.bde-target-cell,
+.bde-entries-table tbody td.bde-allotted-cell,
+.bde-entries-table tbody td.bde-balance-cell {
+  white-space: nowrap;
+}
+
+.bde-table {
+  font-size: 0.66rem;
+}
+
+.bde-table thead th {
+  font-size: 0.6rem;
+}
+
+.bde-table tbody td {
+  font-size: 0.66rem;
+}
