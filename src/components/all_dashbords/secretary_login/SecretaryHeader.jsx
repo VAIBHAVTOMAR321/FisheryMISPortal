@@ -56,7 +56,7 @@ function SecretaryHeader({ toggleSidebar }) {
   };
 
   return (
-    <header className="dashboard-header">
+    <header className="dashboard-header secretary-dashboard-header">
       <Container fluid>
         <Row className="align-items-center">
           <Col xs="auto">

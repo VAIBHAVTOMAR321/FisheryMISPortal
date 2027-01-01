@@ -33,7 +33,7 @@ const readApiResponse = async (response) => {
   return data;
 };
 
-const DirectorBlockwiseList = () => {
+const DirectorBlockwiseList = ({ LeftNav = DirectorLeftNav, TopNav = DirectorTopnav }) => {
   const { authenticatedFetch, loading: authLoading } = useAuth();
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [isMobile, setIsMobile] = useState(false);
@@ -163,14 +163,14 @@ const DirectorBlockwiseList = () => {
 
   return (
     <div className="dashboard-container">
-      <DirectorLeftNav
+      <LeftNav
         sidebarOpen={sidebarOpen}
         setSidebarOpen={setSidebarOpen}
         isMobile={isMobile}
         isTablet={isTablet}
       />
       <div className="main-content-dash">
-        <DirectorTopnav toggleSidebar={toggleSidebar} />
+        <TopNav toggleSidebar={toggleSidebar} />
 
         <Container fluid className="dashboard-box mt-3">
           <div className="page-header">

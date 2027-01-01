@@ -16,7 +16,7 @@ const getRegionalHeads = (payload) => {
   return [];
 };
 
-const OurRegionalHead = () => {
+const OurRegionalHead = ({ LeftNav = DirectorLeftNav, TopNav = DirectorTopnav }) => {
   const { authenticatedFetch, loading: authLoading } = useAuth();
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [isMobile, setIsMobile] = useState(false);
@@ -77,14 +77,14 @@ const OurRegionalHead = () => {
 
   return (
     <div className="dashboard-container regional-heads-dashboard">
-      <DirectorLeftNav
+      <LeftNav
         sidebarOpen={sidebarOpen}
         setSidebarOpen={setSidebarOpen}
         isMobile={isMobile}
         isTablet={isTablet}
       />
       <div className="main-content-dash">
-        <DirectorTopnav toggleSidebar={toggleSidebar} />
+        <TopNav toggleSidebar={toggleSidebar} />
         <Container fluid className="dashboard-box mt-3 regional-heads-page">
           <div className="regional-heads-heading">
             <div>

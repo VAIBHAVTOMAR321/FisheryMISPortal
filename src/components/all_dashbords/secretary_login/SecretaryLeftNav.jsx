@@ -5,43 +5,46 @@ import {
   FaSignOutAlt,
   FaChevronDown,
   FaChevronRight,
-  FaImages,
-  FaUsers,
   FaBook,
+  FaComments,
+  FaUsers,
+  FaUserTie,
+  FaFish,
+  FaChartBar,
+  FaSeedling,
+  FaWater,
+  FaFileInvoiceDollar,
+  FaClipboardList,
   FaBuilding,
-  FaImage,
-  FaTools,
-  FaComments, 
-  FaCube,
-  FaProjectDiagram,
-  FaServer,
-  FaUserCircle,
-  FaCalendarAlt,
-  FaPlusSquare,
-  FaEdit,
-  FaMusic,
-  FaGlassCheers,
-  FaIndustry,
-  FaQuestionCircle,
-  FaTrophy,
-  FaBriefcase,
-  FaGraduationCap, 
-  FaUsersCog, // Added for Our Team icon
-  FaTasks,
-  FaClock
+  FaLandmark,
+  FaMapMarkedAlt,
+  FaListUl,
+  FaIdBadge,
+  FaHandshake,
+  FaChartLine,
+  FaTruck,
+  FaCloudDownloadAlt,
+  FaDrumstickBite,
 } from "react-icons/fa";
 
 import "./secretaryleftnav.css";
 
 
 import { Link, useNavigate, useLocation } from "react-router-dom";
-import {
-  FaInfoCircle,
-  FaBullseye,
-  
-} from "react-icons/fa";
+const normalizePath = (path) =>
+  path && path !== "/" ? path.replace(/\/+$/, "") : "/";
 
+const isPathActive = (path, currentPath) => {
+  if (!path) return false;
+  const current = normalizePath(currentPath);
+  const target = normalizePath(path);
+  return current === target || current.startsWith(`${target}/`);
+};
 
+const isItemActive = (item, currentPath) =>
+  item.path
+    ? isPathActive(item.path, currentPath)
+    : Boolean(item.submenu?.some((subItem) => isPathActive(subItem.path, currentPath)));
 
 
 const SecretaryLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNavClick }) => {
@@ -52,7 +55,7 @@ const SecretaryLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onN
  
   const [openSubmenu, setOpenSubmenu] = useState(null);
   const toggleSubmenu = (index) => {
-    setOpenSubmenu(openSubmenu === index ? null : index);
+    setOpenSubmenu((previous) => (previous === index ? null : index));
   };
 
   // Automatically close sidebar when navigating on mobile or tablet views
@@ -72,144 +75,63 @@ const SecretaryLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onN
     }
   };
 
- const menuItems = [
-      {
-        icon: <FaTachometerAlt />,
-        label: "DashBoard",
-        path: "/AdminDashBoard",
-        active: true,
-      },
-      
-       {
-         icon: <FaUsers />,
-         label: "Administrative",
-         submenu: [
-           {
-             label: "Our Director",
-             path: "/OurDirector",
-             icon: <FaPlusSquare />,
-           },
-           {
-             label: "Our Deputy Director",
-             path: "/OurDeputyDirector",
-             icon: <FaPlusSquare />,
-           },
-           {
-             label: "Our AD",
-             path: "/OurAD",
-             icon: <FaPlusSquare />,
-           },
-         ],
-       },
-         {
-         icon: <FaUsers />,
-         label: "Our Inspector",
-         submenu: [
-           {
-             label: "Inspector List",
-             path: "/InspList",
-             icon: <FaPlusSquare />,
-           },
-           {
-             label: "Block-wise List",
-             path: "/BlockWiseList",
-             icon: <FaPlusSquare />,
-           },
-            
-         ],
-       },
-        {
-         icon: <FaUsers />,
-         label: "Schemes/Components ",
-         submenu: [
-           {
-             label: "Central Sector Scheme",
-             path: "/CentralSectorScheme",
-             icon: <FaPlusSquare />,
-           },
-           {
-             label: "State Sector Scheme",
-             path: "/StateSectorScheme",
-             icon: <FaPlusSquare />,
-           },
-           {
-             label: "District Sector Scheme",
-             path: "/DistrictSectorScheme",
-             icon: <FaPlusSquare />,
-           },
-            
-         ],
-       },
+  const menuItems = [
+    {
+      icon: <FaUsers />,
+      label: "Administrative",
+      submenu: [
+        { icon: <FaUserTie />, label: "Our Director", path: "/OurDirector" },
+        { icon: <FaMapMarkedAlt />, label: "Our Regional Head (Deputy Director)", path: "/SecretaryRegionalHeads" },
+        { icon: <FaIdBadge />, label: "Our AD", path: "/SecretaryOurAD" },
+      ],
+    },
+    { icon: <FaTachometerAlt />, label: "DashBoard", path: "/SecretaryDashBoard" },
+    {
+      icon: <FaUserTie />,
+      label: "Our Inspector",
+      submenu: [
+        { icon: <FaIdBadge />, label: "Inspector List", path: "/SecretaryInspectorList" },
+        { icon: <FaListUl />, label: "Block-wise List", path: "/SecretaryBlockwiseList" },
+      ],
+    },
+    {
+      icon: <FaBook />,
+      label: "योजना/कार्यक्रम",
+      submenu: [
+        { icon: <FaLandmark />, label: "Central Sector Scheme", path: "/SecretaryCentralSectorScheme" },
+        { icon: <FaBuilding />, label: "State Sector Scheme", path: "/SecretaryStateSectorScheme" },
+        { icon: <FaMapMarkedAlt />, label: "District Sector Scheme", path: "/SecretaryDistrictSectorScheme" },
+      ],
+    },
+    { icon: <FaHandshake />, label: "Cooperatives", path: "/SecretaryCooperatives" },
+    {
+      icon: <FaChartBar />,
+      label: "Our Reports",
+      submenu: [
+        { icon: <FaFileInvoiceDollar />, label: "Financial Report", path: "/SecretaryFinancialReport" },
+        { icon: <FaClipboardList />, label: "Physical Report", path: "/SecretaryPhysicalReport" },
+        { icon: <FaChartLine />, label: "District Progress Report", path: "/SecretaryDistrictProgressReport" },
+        { icon: <FaFish />, label: "Fish Production", path: "/SecretaryFishProduction" },
+        { icon: <FaWater />, label: "Hatchery Report", path: "/SecretaryHatcheryReport" },
+        { icon: <FaMapMarkedAlt />, label: "Angling Beat", path: "/SecretaryAnglingBeat" },
+        { icon: <FaSeedling />, label: "Seed Production", path: "/SecretarySeedProduction" },
+        { icon: <FaTruck />, label: "Seed Distribution", path: "/SecretarySeedDistribution" },
+      ],
+    },
+    { icon: <FaFish />, label: "Fish Stock", path: "/SecretaryFishStock" },
+    { icon: <FaUsers />, label: "My Farmers", path: "/SecretaryMyFarmers" },
+    { icon: <FaCloudDownloadAlt />, label: "Seed Request", path: "/SecretarySeedRequest" },
+    { icon: <FaDrumstickBite />, label: "Feed Request", path: "/SecretaryFeedRequest" },
+    { icon: <FaComments />, label: "FeedBack", path: "/SecretaryFeedback" },
+  ].map((item) => ({
+    ...item,
+    isActive: isItemActive(item, location.pathname),
+  }));
+  const activeMenuIndex = menuItems.findIndex((item) => item.isActive);
 
-        {
-         icon: <FaUsers />,
-         label: "Our Reports ",
-         submenu: [
-           {
-             label: "Financial Report",
-             path: "/OurDirector",
-             icon: <FaPlusSquare />,
-           },
-           {
-             label: "Physical Report",
-             path: "/DistrictBudget",
-             icon: <FaPlusSquare />,
-           },
-            {
-             label: "District progress Report",
-             path: "/DistrictBudget",
-             icon: <FaPlusSquare />,
-           },
-            {
-             label: "Fish Production",
-             path: "/DistrictBudget",
-             icon: <FaPlusSquare />,
-           },
-            {
-             label: "Hatchery Report",
-             path: "/DistrictBudget",
-             icon: <FaPlusSquare />,
-           },
-             {
-             label: "Angling Beat",
-             path: "/DistrictBudget",
-             icon: <FaPlusSquare />,
-           },
-            {
-             label: "Seed Distribution",
-             path: "/DistrictBudget",
-             icon: <FaPlusSquare />,
-           },
-            
-         ],
-       },
-      
-       {
-        icon: <FaTachometerAlt />,
-        label: "Fish Stock",
-        path: "/AdminDashBoard",
-        active: true,
-      },
-         {
-        icon: <FaTachometerAlt />,
-        label: "Seed Request",
-        path: "/AdminDashBoard",
-        active: true,
-      },
-        {
-        icon: <FaTachometerAlt />,
-        label: "Feed Request",
-        path: "/AdminDashBoard",
-        active: true,
-      },
-        {
-        icon: <FaTachometerAlt />,
-        label: "Feedback",
-        path: "/AdminDashBoard",
-        active: true,
-      },
-      
-     ];
+  useEffect(() => {
+    setOpenSubmenu(activeMenuIndex >= 0 ? activeMenuIndex : null);
+  }, [activeMenuIndex, location.pathname]);
 
   //  Auto-close sidebar when switching to mobile or tablet
 
@@ -217,7 +139,7 @@ const SecretaryLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onN
     <>
       {/* Desktop Sidebar */}
       <div
-        className={`user-left-nav ${sidebarOpen ? "sidebar-open" : "sidebar-closed"}`}
+        className={`user-left-nav secretary-left-nav ${sidebarOpen ? "sidebar-open" : "sidebar-closed"}`}
       >
         <div className="sidebar-header">
           {sidebarOpen ? (
@@ -234,16 +156,12 @@ const SecretaryLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onN
 
         <Nav className="sidebar-nav flex-column">
           
-         {menuItems
-  .filter(item =>
-    item.allowedRoles ? item.allowedRoles.includes(userRole) : true
-  )
-  .map((item, index) => (
+         {menuItems.map((item, index) => (
     <div key={index}>
       {/* If submenu exists */}
       {item.submenu ? (
         <Nav.Link
-          className={`nav-item ${item.active ? "active" : ""}`}
+          className={`nav-item ${item.isActive ? "active" : ""}`}
           onClick={() => toggleSubmenu(index)}
         >
           <span className="nav-icon">{item.icon}</span>
@@ -255,8 +173,8 @@ const SecretaryLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onN
       ) : (
          <Link
            to={item.path}
-           className={`nav-item nav-link ${item.active ? "active" : ""}`}
-           onClick={(e) => handleItemClick(e, item.path, item.active)}
+           className={`nav-item nav-link ${item.isActive ? "active" : ""}`}
+           onClick={(e) => handleItemClick(e, item.path, item.isActive)}
          >
            <span className="nav-icon">{item.icon}</span>
            <span className="nav-text">{item.label}</span>
@@ -271,8 +189,8 @@ const SecretaryLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onN
                  <Link
                    key={subIndex}
                    to={subItem.path}
-                   className="submenu-item-user nav-link"
-                   onClick={(e) => handleItemClick(e, subItem.path, false)}
+                   className={`submenu-item-user nav-link ${isPathActive(subItem.path, location.pathname) ? "active" : ""}`}
+                   onClick={(e) => handleItemClick(e, subItem.path, isPathActive(subItem.path, location.pathname))}
                  >
                    <span className="submenu-icon">{subItem.icon}</span>
                    <span className="nav-text br-text-sub">{subItem.label}</span>
@@ -290,10 +208,7 @@ const SecretaryLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onN
           <Nav.Link
             className="nav-item logout-btn"
             onClick={() => {
-              if (typeof logout === "function") {
-                logout();
-                navigate("/login");
-              }
+              navigate("/", { replace: true });
             }}
           >
             <span className="nav-icon">
@@ -308,7 +223,7 @@ const SecretaryLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onN
   <Offcanvas
   show={(isMobile || isTablet) && sidebarOpen}
   onHide={() => setSidebarOpen(false)}
-  className="user-mobile-offcanvas"
+  className="user-mobile-offcanvas secretary-mobile-offcanvas"
   placement="start"
   backdrop={true}
   scroll={false}
@@ -324,7 +239,7 @@ const SecretaryLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onN
         <div key={index}>
           {item.submenu ? (
             <Nav.Link
-              className={`nav-item ${item.active ? "active" : ""}`}
+              className={`nav-item ${item.isActive ? "active" : ""}`}
               onClick={() => toggleSubmenu(index)}
             >
               <span className="nav-icon">{item.icon}</span>
@@ -336,8 +251,8 @@ const SecretaryLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onN
           ) : (
              <Link
                to={item.path}
-               className={`nav-item nav-link ${item.active ? "active" : ""}`}
-               onClick={(e) => handleItemClick(e, item.path, item.active)}
+               className={`nav-item nav-link ${item.isActive ? "active" : ""}`}
+               onClick={(e) => handleItemClick(e, item.path, item.isActive)}
              >
                <span className="nav-icon">{item.icon}</span>
                <span className="nav-text br-nav-text-mob">{item.label}</span>
@@ -351,9 +266,10 @@ const SecretaryLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onN
                    <Link
                      key={subIndex}
                      to={subItem.path}
-                     className="submenu-item nav-link"
-                     onClick={(e) => handleItemClick(e, subItem.path, false)}
+                     className={`submenu-item-user nav-link ${isPathActive(subItem.path, location.pathname) ? "active" : ""}`}
+                     onClick={(e) => handleItemClick(e, subItem.path, isPathActive(subItem.path, location.pathname))}
                    >
+                     <span className="submenu-icon">{subItem.icon}</span>
                      <span className="nav-text">{subItem.label}</span>
                    </Link>
                 ))}

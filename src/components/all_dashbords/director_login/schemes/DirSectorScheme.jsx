@@ -14,7 +14,14 @@ const unwrapItems = (payload) => {
   return [];
 };
 
-const DirSectorScheme = ({ schemeType, title, eyebrow, description }) => {
+const DirSectorScheme = ({
+  schemeType,
+  title,
+  eyebrow,
+  description,
+  LeftNav = DirectorLeftNav,
+  TopNav = DirectorTopnav,
+}) => {
   const { authenticatedFetch } = useAuth();
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [isMobile, setIsMobile] = useState(false);
@@ -80,9 +87,9 @@ const DirSectorScheme = ({ schemeType, title, eyebrow, description }) => {
 
   return (
     <div className="dashboard-container ddsectordashboard">
-      <DirectorLeftNav sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen} isMobile={isMobile} isTablet={isTablet} />
+      <LeftNav sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen} isMobile={isMobile} isTablet={isTablet} />
       <div className="main-content-dash">
-        <DirectorTopnav toggleSidebar={toggleSidebar} />
+        <TopNav toggleSidebar={toggleSidebar} />
         <Container fluid className="dashboard-box mt-3 ddsectordashboard-page">
           <div className="ddsectordashboard-heading">
             <div>

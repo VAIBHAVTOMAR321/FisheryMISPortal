@@ -114,10 +114,33 @@ import {
   DirSeedProduction,
   DirSeedRequest,
 } from "./components/all_dashbords/director_login/DirectorDDPages";
+import {
+  SecretaryAnglingBeat,
+  SecretaryBlockwiseList,
+  SecretaryCentralSectorScheme,
+  SecretaryCooperatives,
+  SecretaryDistrictProgressReport,
+  SecretaryDistrictSectorScheme,
+  SecretaryFeedback,
+  SecretaryFeedRequest,
+  SecretaryFinancialReport,
+  SecretaryFishProduction,
+  SecretaryFishStock,
+  SecretaryHatcheryReport,
+  SecretaryInspectorList,
+  SecretaryMyFarmers,
+  SecretaryOurAD,
+  SecretaryPhysicalReport,
+  SecretaryRegionalHeads,
+  SecretarySeedDistribution,
+  SecretarySeedProduction,
+  SecretarySeedRequest,
+  SecretaryStateSectorScheme,
+} from "./components/all_dashbords/secretary_login/SecretaryDirectorPages";
 // A wrapper component to conditionally render the NavBar
 const AppContent = () => {
   const location = useLocation();
-  const isDisRoute = ["/DDdashBoard","/DirStateSectorScheme","/DirHatcheryReport","/DirDistrictSectorScheme","/DirectorInspectorList","/DirCentralSectorScheme","/DirectorBlockwiseList","/DirectorOurAD","/OurRegionalHead","/DirCooperatives","/DirFinancialReport","/DirPhysicalReport","/DirDistrictProgressReport","/DirFishProduction","/DirAnglingBeat","/DirSeedProduction","/DirSeedDistribution","/DirFishStock","/DirMyfarmer","/DirSeedRequest","/DirFeedRequest","/DirFeedBack", "/ADList","/FarmerList","/InspectionDetails", "/DirectorDashBoard", "/DDCentralSectorScheme", "/DDDistrictSectorScheme", "/DDStateSectorScheme", "/DDCooperatives", "/DDFeedBack", "/DDSeedProduction", "/DDSeedDistribution", "/DDPhysicalReport", "/DDHatcheryReport", "/DDFishProduction", "/DDDistrictprogressReport", "/DDFinancialReport", "/OurInsPector", "/DDAnglingBeat", "/DDFishStock", "/DDfeedRequest", "/DDseedRequest", "/DDMyfarmer", "/FeedRequest", "/DDBlockwiseList","/SeedRequest","/AddFarmer", "/FarmerInspection","/InspectorFishStock","/InspectorFishProduction","/InspectorSeedProduction","/InspectorSeedDistribution","/InspectorPhysicalAchievementLog","/InspectorFinancialExpenditureLog","/InspectorHatcheryAreaType","/BudgetTargetStats", "/InspectorInspection","/MyFarmers","/BlockBudgetTarget","/FarmerAddFish","/ADFeedRequest","/ADSeedRequest","/FarmerFeedRequest","/FarmerSeedRequest", "/InspectorDashBoard", "/FinanceDashBoard", "/MySchemes", "/HatcheryAdd", "/HistoryFinancialold", "/BudgetScheme", "/DistrictBudget", "/ADDashBoard", "/ComponentBudgetPhy", "/HatcheryList", "/InspectorList", "/BlockwiseList", "/HistoryPhysicalold", "/DistrictSectorBudget", "/BudgetReportFinancial",  "/BudgetReportPhysical", "/BudgetDistrictExpenditure", "/BudgetBlockAllotment", "/StatsEntryHistory","/AnglingBeats","/FishStock","/OurHatcheries","/FarmerDashBoard", "/OurDirector","/SecretaryDashBoard","/OurAD","/OurDeputyDirector","/BlockWiseList", "/InspList", "/DistrictSectorScheme", "/StateSectorScheme"].some((route) =>
+  const isDisRoute = ["/DDdashBoard","/DirStateSectorScheme","/DirHatcheryReport","/DirDistrictSectorScheme","/DirectorInspectorList","/DirCentralSectorScheme","/DirectorBlockwiseList","/DirectorOurAD","/OurRegionalHead","/DirCooperatives","/DirFinancialReport","/DirPhysicalReport","/DirDistrictProgressReport","/DirFishProduction","/DirAnglingBeat","/DirSeedProduction","/DirSeedDistribution","/DirFishStock","/DirMyfarmer","/DirSeedRequest","/DirFeedRequest","/DirFeedBack", "/ADList","/FarmerList","/InspectionDetails", "/DirectorDashBoard", "/SecretaryRegionalHeads","/SecretaryOurAD","/SecretaryInspectorList","/SecretaryBlockwiseList","/SecretaryCentralSectorScheme","/SecretaryStateSectorScheme","/SecretaryDistrictSectorScheme","/SecretaryCooperatives","/SecretaryFinancialReport","/SecretaryPhysicalReport","/SecretaryDistrictProgressReport","/SecretaryFishProduction","/SecretaryHatcheryReport","/SecretaryAnglingBeat","/SecretarySeedProduction","/SecretarySeedDistribution","/SecretaryFishStock","/SecretaryMyFarmers","/SecretarySeedRequest","/SecretaryFeedRequest","/SecretaryFeedback", "/DDCentralSectorScheme", "/DDDistrictSectorScheme", "/DDStateSectorScheme", "/DDCooperatives", "/DDFeedBack", "/DDSeedProduction", "/DDSeedDistribution", "/DDPhysicalReport", "/DDHatcheryReport", "/DDFishProduction", "/DDDistrictprogressReport", "/DDFinancialReport", "/OurInsPector", "/DDAnglingBeat", "/DDFishStock", "/DDfeedRequest", "/DDseedRequest", "/DDMyfarmer", "/FeedRequest", "/DDBlockwiseList","/SeedRequest","/AddFarmer", "/FarmerInspection","/InspectorFishStock","/InspectorFishProduction","/InspectorSeedProduction","/InspectorSeedDistribution","/InspectorPhysicalAchievementLog","/InspectorFinancialExpenditureLog","/InspectorHatcheryAreaType","/BudgetTargetStats", "/InspectorInspection","/MyFarmers","/BlockBudgetTarget","/FarmerAddFish","/ADFeedRequest","/ADSeedRequest","/FarmerFeedRequest","/FarmerSeedRequest", "/InspectorDashBoard", "/FinanceDashBoard", "/MySchemes", "/HatcheryAdd", "/HistoryFinancialold", "/BudgetScheme", "/DistrictBudget", "/ADDashBoard", "/ComponentBudgetPhy", "/HatcheryList", "/InspectorList", "/BlockwiseList", "/HistoryPhysicalold", "/DistrictSectorBudget", "/BudgetReportFinancial",  "/BudgetReportPhysical", "/BudgetDistrictExpenditure", "/BudgetBlockAllotment", "/StatsEntryHistory","/AnglingBeats","/FishStock","/OurHatcheries","/FarmerDashBoard", "/OurDirector","/SecretaryDashBoard","/OurAD","/OurDeputyDirector","/BlockWiseList", "/InspList", "/DistrictSectorScheme", "/StateSectorScheme"].some((route) =>
     location.pathname.startsWith(route)
   );
 
@@ -165,6 +188,27 @@ const AppContent = () => {
 <Route path="/OurDeputyDirector" element={<OurDeputyDirector />} />
 <Route path="/OurAD" element={<OurAD />} />
 <Route path="/SecretaryDashBoard" element={<SecretaryDashBoard />} />
+<Route path="/SecretaryRegionalHeads" element={<SecretaryRegionalHeads />} />
+<Route path="/SecretaryOurAD" element={<SecretaryOurAD />} />
+<Route path="/SecretaryInspectorList" element={<SecretaryInspectorList />} />
+<Route path="/SecretaryBlockwiseList" element={<SecretaryBlockwiseList />} />
+<Route path="/SecretaryCentralSectorScheme" element={<SecretaryCentralSectorScheme />} />
+<Route path="/SecretaryStateSectorScheme" element={<SecretaryStateSectorScheme />} />
+<Route path="/SecretaryDistrictSectorScheme" element={<SecretaryDistrictSectorScheme />} />
+<Route path="/SecretaryCooperatives" element={<SecretaryCooperatives />} />
+<Route path="/SecretaryFinancialReport" element={<SecretaryFinancialReport />} />
+<Route path="/SecretaryPhysicalReport" element={<SecretaryPhysicalReport />} />
+<Route path="/SecretaryDistrictProgressReport" element={<SecretaryDistrictProgressReport />} />
+<Route path="/SecretaryFishProduction" element={<SecretaryFishProduction />} />
+<Route path="/SecretaryHatcheryReport" element={<SecretaryHatcheryReport />} />
+<Route path="/SecretaryAnglingBeat" element={<SecretaryAnglingBeat />} />
+<Route path="/SecretarySeedProduction" element={<SecretarySeedProduction />} />
+<Route path="/SecretarySeedDistribution" element={<SecretarySeedDistribution />} />
+<Route path="/SecretaryFishStock" element={<SecretaryFishStock />} />
+<Route path="/SecretaryMyFarmers" element={<SecretaryMyFarmers />} />
+<Route path="/SecretarySeedRequest" element={<SecretarySeedRequest />} />
+<Route path="/SecretaryFeedRequest" element={<SecretaryFeedRequest />} />
+<Route path="/SecretaryFeedback" element={<SecretaryFeedback />} />
 <Route path="/OurDirector" element={<OurDirector />} />
 <Route path="/DDdashBoard" element={<DDdashBoard />} />
 <Route path="/DirectorDashBoard" element={<DirectorDashBoard />} />
