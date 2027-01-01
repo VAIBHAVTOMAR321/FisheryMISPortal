@@ -482,7 +482,6 @@ const DistrictSectorBudget = () => {
               </Table>
             </div>
             <Card.Footer className="dsector-table-footer">
-              <span><FaWallet /> Financial allotment values are shown directly from the API without lakh conversion.</span>
               <span>Each component is saved independently.</span>
             </Card.Footer>
           </Card>

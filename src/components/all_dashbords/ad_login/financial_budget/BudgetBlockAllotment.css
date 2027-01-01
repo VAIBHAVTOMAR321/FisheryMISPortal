@@ -375,6 +375,43 @@
   color: #355d78;
 }
 
+.bba-page { font-size: 13px; }
+.bba-eyebrow,
+.bba-table-kicker { font-size: 10px; }
+.bba-hero h1 { font-size: 20px; }
+.bba-hero p { font-size: 12.5px; }
+.bba-session-badge { font-size: 11.5px; }
+.bba-filter-card .form-label { font-size: 11.5px; }
+.bba-filter-card .form-select { font-size: 12.5px; }
+.bba-filter-context { font-size: 11.5px; }
+.bba-filter-context .btn { font-size: 11.5px; }
+.bba-summary-label { font-size: 11px; }
+.bba-summary-card strong { font-size: 19px; }
+.bba-summary-card small { font-size: 10px; }
+.bba-table-heading h2 { font-size: 15px; }
+.bba-table-status { font-size: 11.5px; }
+.bba-table { font-size: 12px; }
+.bba-table thead th { font-size: 11px; }
+.bba-table thead tr:nth-child(2) th { font-size: 10.5px; }
+.bba-unit { font-size: 10px; }
+.bba-number-input,
+.bba-date-input,
+.bba-block-select { font-size: 11.5px; }
+.bba-actions .btn { font-size: 11px; }
+.bba-footer-note { font-size: 11.5px; }
+.bba-state { font-size: 13px; }
+.bba-page > .alert { font-size: 12.5px; }
+
+.bba-dashboard .bba-table { font-size: 11px; }
+.bba-dashboard .bba-table thead th { font-size: 10px; }
+.bba-dashboard .bba-table thead tr:nth-child(2) th { font-size: 9.5px; }
+.bba-dashboard .bba-table tbody td { font-size: 11px; }
+.bba-dashboard .bba-table tfoot th { font-size: 10.5px; }
+.bba-dashboard .bba-number-input,
+.bba-dashboard .bba-date-input,
+.bba-dashboard .bba-block-select { font-size: 11px; }
+.bba-dashboard .bba-actions .btn { font-size: 10.5px; }
+
 @media (max-width: 991.98px) {
   .bba-page {
     padding: 1rem;

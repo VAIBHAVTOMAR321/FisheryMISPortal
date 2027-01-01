@@ -327,15 +327,15 @@
 }
 .farmer-status-approved {
   background: #e5f5ec;
-  color: #18794e;
+  color: #ffffff;
 }
 .farmer-status-pending {
   background: #fff5dd;
-  color: #9a6a13;
+  color: #ffffff;
 }
 .farmer-status-unknown {
   background: #eef2f6;
-  color: #64748b;
+  color: #ffffff;
 }
 .farmer-state-cell {
   padding: 2rem 1rem !important;
