@@ -161,11 +161,11 @@ const DirectorLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNa
           label: "Hatchery Report",
           path: "/DirHatcheryReport",
         },
-        {
-          icon: <FaMapMarkedAlt />,
-          label: "Angling Beat",
-          path: "/DirAnglingBeat",
-        },
+        // {
+        //   icon: <FaMapMarkedAlt />,
+        //   label: "Angling Beat",
+        //   path: "/DirAnglingBeat",
+        // },
         {
           icon: <FaSeedling />,
           label: "Seed Production",

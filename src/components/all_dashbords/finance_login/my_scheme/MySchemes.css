@@ -19,6 +19,7 @@
   justify-content: space-between;
   align-items: center;
   gap: 15px;
+  padding: 14px;
   margin-bottom: 20px;
 }
 
@@ -35,15 +36,15 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  background: #eaf2ff;
-  color: #245da8;
+  background: #eaf2ff !important;
+  color: #245da8 !important;
   font-size: 19px;
 }
 
 .scheme-heading-info h5 {
   font-size: 18px;
   font-weight: 700;
-  color: #233b59;
+  color: #ffffff;
   margin: 0 0 4px;
 }
 
@@ -83,14 +84,16 @@
 }
 
 .scheme-btn-primary {
-  background: #245da8;
+  background: #fff !important;
   border-color: #245da8;
-  color: #fff;
+  color: #245da8 !important;
 }
 
 .scheme-btn-primary:hover:not(:disabled) {
-  background: #174982;
-  border-color: #174982;
+  background: #174982 !important;
+  border-color: #174982 !important;
+    color: #ffffff !important;
+
 }
 
 .scheme-btn-light {
@@ -272,6 +275,12 @@
   border-collapse: collapse;
 }
 
+.scheme-table thead th:last-child,
+.scheme-table tbody td:last-child {
+  width: 340px;
+  min-width: 340px;
+}
+
 .scheme-table thead th {
   background: #f6f8fb;
   color: #687a8e;
@@ -398,28 +407,63 @@
 .scheme-actions {
   display: flex;
   align-items: center;
-  gap: 5px;
-  white-space: nowrap;
+  justify-content: flex-start;
+  gap: 6px;
+  min-width: 320px;
+  flex-wrap: nowrap;
 }
 
 .action-btn {
-  min-width: 29px;
-  height: 29px;
-  padding: 0 7px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 5px;
-  border-radius: 5px;
+  height: 32px;
+  padding: 0 9px;
+  min-width: 34px;
+  box-sizing: border-box;
   border: 1px solid transparent;
-  cursor: pointer;
+  border-radius: var(--border-radius-sm, 6px);
   font-size: 11px;
-  transition: all 0.2s ease;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  flex: 0 0 auto;
+  transition: var(--transition, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease);
+}
+
+.scheme-actions > .action-btn {
+  width: auto;
+  max-width: none;
+  flex: 0 0 auto;
+}
+
+.action-btn:not(:has(span)) {
+  width: 34px;
+  padding: 0;
 }
 
 .action-btn:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.action-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgba(28, 48, 72, 0.08);
+}
+
+.action-btn:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.action-btn:focus-visible {
+  outline: 2px solid rgba(37, 99, 166, 0.45);
+  outline-offset: 1px;
 }
 
 .action-component {

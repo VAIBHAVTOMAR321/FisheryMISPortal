@@ -5,41 +5,21 @@ import {
   FaSignOutAlt,
   FaChevronDown,
   FaChevronRight,
-  FaImages,
-  FaUsers,
   FaBook,
-  FaBuilding,
-  FaImage,
-  FaTools,
-  FaComments, 
+  FaChartBar,
+  FaHistory,
+  FaWallet,
+  FaMapMarkedAlt,
+  FaLayerGroup,
   FaCube,
-  FaProjectDiagram,
-  FaServer,
-  FaUserCircle,
-  FaCalendarAlt,
-  FaPlusSquare,
-  FaEdit,
-  FaMusic,
-  FaGlassCheers,
-  FaIndustry,
-  FaQuestionCircle,
-  FaTrophy,
-  FaBriefcase,
-  FaGraduationCap, 
-  FaUsersCog, // Added for Our Team icon
-  FaTasks,
-  FaClock
+  FaFileInvoiceDollar,
+  FaClipboardList,
 } from "react-icons/fa";
 
 import "../../../../src/assets/css/adminleftnav.css";
 
 
 import { Link, useNavigate, useLocation } from "react-router-dom";
-import {
-  FaInfoCircle,
-  FaBullseye,
-  
-} from "react-icons/fa";
 
 
 
@@ -79,79 +59,54 @@ const FinanceLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNav
         path: "/FinanceDashBoard",
         active: true,
       },
-       {
-    icon: <FaUsers />,
-    label: " My Schemes",
-    submenu: [
       {
-        label: "Schemes",
-        path: "/MySchemes",
-        icon: <FaPlusSquare />,
-      },
-    ],
-  },
-    {
-    icon: <FaUsers />,
-    label: "Budget Allotment",
-    submenu: [
-      {
-        label: "Schemes Budget",
-        path: "/BudgetScheme",
-        icon: <FaPlusSquare />,
+        icon: <FaBook />,
+        label: "My Schemes",
+        submenu: [
+          {
+            label: "Schemes",
+            path: "/MySchemes",
+            icon: <FaLayerGroup />,
+          },
+        ],
       },
       {
-        label: "District Budget",
-        path: "/DistrictBudget",
-        icon: <FaPlusSquare />,
+        icon: <FaChartBar />,
+        label: "Budget Allotment",
+        submenu: [
+          {
+            label: "Schemes Budget",
+            path: "/BudgetScheme",
+            icon: <FaWallet />,
+          },
+          {
+            label: "District Budget",
+            path: "/DistrictBudget",
+            icon: <FaMapMarkedAlt />,
+          },
+          {
+            label: "Component Budget Physical",
+            path: "/ComponentBudgetPhy",
+            icon: <FaCube />,
+          },
+        ],
       },
       {
-        label: "Component Budget Physical",
-        path: "/ComponentBudgetPhy",
-        icon: <FaPlusSquare />,
+        icon: <FaHistory />,
+        label: "Budget History old",
+        submenu: [
+          {
+            label: "Financial Report",
+            path: "/HistoryFinancialold",
+            icon: <FaFileInvoiceDollar />,
+          },
+          {
+            label: "Physical Report",
+            path: "/HistoryPhysicalold",
+            icon: <FaClipboardList />,
+          },
+        ],
       },
-    ],
-  },
-  // {
-  //   icon: <FaUsers />,
-  //   label: "Farmer Details",
-  //   submenu: [
-  //     {
-  //       label: "Farmer Enteries",
-  //       path: "/AddFarmer",
-  //       icon: <FaPlusSquare />,
-  //     },
-  //   ],
-  // },
-  //  {
-  //   icon: <FaUsers />,
-  //   label: "Hatchery Details",
-  //   submenu: [
-  //     {
-  //       label: "Add New Hatchery",
-  //       path: "/HatcheryAdd",
-  //       icon: <FaPlusSquare />,
-  //     },
-  //   ],
-  // },
-   {
-    icon: <FaUsers />,
-    label: "Budget History old",
-    submenu: [
-      {
-        label: "Financial Report",
-        path: "/HistoryFinancialold",
-        icon: <FaPlusSquare />,
-      },
-      {
-        label: "Physical Report",
-        path: "/HistoryPhysicalold",
-        icon: <FaPlusSquare />,
-      },
-    ],
-  },
-  
-   
-      
      ];
 
   //  Auto-close sidebar when switching to mobile or tablet

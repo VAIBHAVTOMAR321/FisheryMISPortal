@@ -47,7 +47,8 @@ const UNIT_OPTIONS = [
   "Unit",
   "Rupees",
   "Lakh",
-  "Cubic Meter"
+  "Cubic Meter",
+  "Other"
 ];
 
 const SCHEME_TYPES = [
@@ -97,7 +98,7 @@ const MySchemes = () => {
   const [selectedScheme, setSelectedScheme] = useState(null);
 
   const [componentForms, setComponentForms] = useState([
-    { component_name: "", unit: "" }
+    { component_name: "", unit: "", unit_other: "" }
   ]);
 
   // View components
@@ -496,7 +497,7 @@ const MySchemes = () => {
   const openAddComponents = (scheme) => {
     setSelectedScheme(scheme);
     setComponentForms([
-      { component_name: "", unit: "" }
+      { component_name: "", unit: "", unit_other: "" }
     ]);
     setShowComponentModal(true);
   };
@@ -505,7 +506,7 @@ const MySchemes = () => {
   const addMoreComponent = () => {
     setComponentForms((prev) => [
       ...prev,
-      { component_name: "", unit: "" }
+      { component_name: "", unit: "", unit_other: "" }
     ]);
   };
 
@@ -531,12 +532,16 @@ const MySchemes = () => {
 
     const validComponents = componentForms.map((item) => ({
       component_name: item.component_name.trim(),
-      unit: item.unit
+      unit: item.unit === "Other" ? item.unit_other.trim() : item.unit,
+      unit_other: item.unit_other
     }));
 
     if (
-      validComponents.some(
-        (item) => !item.component_name || !item.unit
+      componentForms.some(
+        (item) =>
+          !item.component_name.trim() ||
+          !item.unit ||
+          (item.unit === "Other" && !item.unit_other.trim())
       )
     ) {
       notify("danger", "Please complete all component fields.");
@@ -590,7 +595,7 @@ const MySchemes = () => {
         `${validComponents.length} component(s) added successfully.`
       );
       setShowComponentModal(false);
-      setComponentForms([{ component_name: "", unit: "" }]);
+      setComponentForms([{ component_name: "", unit: "", unit_other: "" }]);
     } catch (err) {
       if (createdAny) {
         try {
@@ -613,15 +618,19 @@ const MySchemes = () => {
   };
 
   const handleEditComponent = (component) => {
+    const isOther = !UNIT_OPTIONS.includes(component.unit) || component.unit === "Other";
     setEditingComponent({
-      ...component
+      ...component,
+      unit: isOther ? "Other" : component.unit,
+      unit_other: isOther ? (component.unit === "Other" ? "" : component.unit) : ""
     });
   };
 
   const saveEditedComponent = async () => {
     if (
       !editingComponent?.component_name?.trim() ||
-      !editingComponent?.unit
+      !editingComponent?.unit ||
+      (editingComponent.unit === "Other" && !editingComponent.unit_other?.trim())
     ) {
       notify("danger", "Component Name and Unit are required.");
       return;
@@ -655,16 +664,21 @@ const MySchemes = () => {
           component_id: editingComponent.component_id,
           scheme_id: editingComponent.scheme_id,
           component_name: editingComponent.component_name.trim(),
-          component_unit: editingComponent.unit,
+           component_unit: editingComponent.unit === "Other"
+             ? editingComponent.unit_other.trim()
+             : editingComponent.unit,
           comp_is_active: editingComponent.comp_is_active ? 1 : 0
         })
       });
 
       await handleResponse(response);
-      rememberHiddenComponent({
-        ...editingComponent,
-        component_name: editingComponent.component_name.trim()
-      });
+       rememberHiddenComponent({
+         ...editingComponent,
+         component_name: editingComponent.component_name.trim(),
+         unit: editingComponent.unit === "Other"
+           ? editingComponent.unit_other.trim()
+           : editingComponent.unit
+       });
       await fetchComponents();
       setEditingComponent(null);
       notify("success", "Component updated successfully.");
@@ -1380,6 +1394,22 @@ const MySchemes = () => {
                             </option>
                           ))}
                         </select>
+                        {component.unit === "Other" && (
+                          <input
+                            type="text"
+                            placeholder="Enter unit"
+                            value={component.unit_other}
+                            onChange={(e) =>
+                              updateComponentField(
+                                index,
+                                "unit_other",
+                                e.target.value
+                              )
+                            }
+                            required
+                            style={{ marginTop: "8px" }}
+                          />
+                        )}
                       </div>
 
                     </div>
@@ -1509,6 +1539,19 @@ const MySchemes = () => {
                           </option>
                         ))}
                       </select>
+                      {editingComponent.unit === "Other" && (
+                        <input
+                          value={editingComponent.unit_other || ""}
+                          onChange={(e) =>
+                            setEditingComponent({
+                              ...editingComponent,
+                              unit_other: e.target.value
+                            })
+                          }
+                          placeholder="Enter unit"
+                          style={{ marginTop: "8px" }}
+                        />
+                      )}
                     </div>
 
                   </div>

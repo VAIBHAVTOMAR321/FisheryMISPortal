@@ -59,7 +59,7 @@
 .dashboard-header.finance-top-navigation,
 .user-mobile-offcanvas.finance-mobile-navigation,
 .dashboard-container:has(.user-left-nav.finance-navigation) {
-  --panel-start: #343bd4;
+  --panel-start: #30303c;
   --panel-end: #464ce9;
   --panel-active: #c8ccff;
   --panel-icon: #e0e3ff;
@@ -187,7 +187,7 @@
 .user-left-nav.inspector-navigation .submenu-container-user,
 .user-left-nav.farmer-navigation .submenu-container-user,
 .user-left-nav.secretary-left-nav .submenu-container-user {
-  background: var(--panel-submenu) !important;
+  background: var(--panel-submenu) ;
 }
 
 .user-left-nav.director-navigation .submenu-item-user.active,
@@ -326,7 +326,7 @@
 .user-mobile-offcanvas.inspector-mobile-navigation .submenu-container-user,
 .user-mobile-offcanvas.farmer-mobile-navigation .submenu-container-user,
 .user-mobile-offcanvas.secretary-mobile-offcanvas .submenu-container-user {
-  background: var(--panel-submenu) !important;
+  background: var(--panel-submenu) ;
 }
 
 .user-mobile-offcanvas.director-mobile-navigation .submenu-item-user:hover,

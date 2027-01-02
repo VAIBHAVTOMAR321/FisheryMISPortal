@@ -84,8 +84,8 @@
 .sah-report .badge.sah-count-badge {
   min-width: 28px;
   padding: 5px 7px;
-  background: #e9f1f7;
-  color: #ffffff;
+  background: #176f83 !important;
+  color: #ffffff !important;
   font-size: 9px;
   font-weight: 700;
 }
