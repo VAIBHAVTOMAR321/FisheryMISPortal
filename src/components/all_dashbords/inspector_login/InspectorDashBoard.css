@@ -23,7 +23,7 @@
 .inspector-dashboard-eyebrow {
   display: block;
   margin-bottom: 5px;
-  color: #383be8;
+  color: #614a91;
   font-size: 0.6rem;
   font-weight: 800;
   letter-spacing: 0.11em;
@@ -66,12 +66,12 @@
 }
 
 .inspector-dashboard-updated svg {
-  color: #383be8;
+  color: #614a91;
 }
 
 .inspector-dashboard-refresh {
-  border-color: #383be8;
-  background: #383be8;
+  border-color: #614a91;
+  background: #614a91;
   color: #fff;
   font-weight: 700;
   transition: background 0.2s ease, transform 0.2s ease;
@@ -115,7 +115,7 @@
 .inspector-dashboard-loading .spinner-border {
   width: 2rem;
   height: 2rem;
-  color: #383be8;
+  color: #614a91;
 }
 
 .inspector-dashboard-profile {
@@ -126,9 +126,9 @@
   overflow: hidden;
   margin-bottom: 1.3rem;
   padding: 1.15rem 1.3rem;
-  border: 1px solid #383be8;
+  border: 1px solid #614a91;
   border-radius: 0.85rem;
-  background: linear-gradient(115deg, #383be8 0%, #4446dc 56%, #285cb7 100%);
+  background: linear-gradient(115deg, #614a91 0%, #4446dc 56%, #285cb7 100%);
   box-shadow: 0 9px 22px rgba(56, 59, 232, 0.16);
   color: #fff;
 }
@@ -285,7 +285,7 @@
 }
 
 .inspector-dashboard .tone-blue {
-  --inspector-card-accent: #383be8;
+  --inspector-card-accent: #614a91;
   --inspector-card-glow: #e5e7ff;
   --inspector-card-icon-bg: #eef0ff;
 }

@@ -351,7 +351,7 @@
 
 .inspector-production-status.status-pending {
   border-color: #f2e2b7;
-  background: #fff8e8;
+  background: #614a91 !important;
   color: #ffffff;
 }
 

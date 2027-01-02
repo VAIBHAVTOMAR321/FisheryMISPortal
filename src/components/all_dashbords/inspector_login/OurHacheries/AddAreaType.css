@@ -347,7 +347,7 @@
 .inspector-hatchery-area-activity.is-active,
 .inspector-hatchery-area-status.status-approved {
   border-color: #cde7d8;
-  background: #eff9f2;
+  background: #7a61aa !important;
   color: #ffffff;
 }
 
@@ -355,14 +355,14 @@
 .inspector-hatchery-area-status.status-unapproved,
 .inspector-hatchery-area-status.status-rejected {
   border-color: #f0d0d0;
-  background: #fff2f2;
+  background: #7a61aa !important;
   color: #ffffff;
 }
 
 .inspector-hatchery-area-status.status-pending,
 .inspector-hatchery-area-status.status-unknown {
   border-color: #f2e2b7;
-  background: #fff8e8;
+  background: #7a61aa !important;
   color: #ffffff;
 }
 

@@ -238,14 +238,14 @@
   border: 1px solid transparent;
 }
 .ii-status.is-approved {
-  background: #d1fae5;
+  background: #7a61aa !important;
   color: #ffffff;
-  border-color: #a7f3d0;
+  border-color: #7a61aa;
 }
 .ii-status.is-pending {
-  background: #fef3c7;
-  color: #854d0e;
-  border-color: #fde68a;
+  background: #7a61aa !important;
+  color: #ffffff;
+  border-color: #7a61aa;
 }
 .ii-view-btn {
   display: inline-flex;
@@ -677,7 +677,7 @@
   padding: 6px 10px !important;
   border: 0 !important;
   border-radius: 6px !important;
-  background: #18764f !important;
+  background: #614a91 !important;
   color: #fff !important;
   font-size: 9px !important;
   font-weight: 750 !important;
@@ -686,7 +686,7 @@
     background 0.18s;
 }
 .ii-approve-btn:hover:not(:disabled) {
-  background: #125f3f !important;
+  background: #7a61aa !important;
   transform: translateY(-1px);
 }
 .ii-approve-btn:disabled {
