@@ -322,19 +322,19 @@
   text-transform: capitalize;
 }
 .farmer-status-unapproved {
-  background: #fff0ee;
+  background: #564a80 !important;
   color: #ffffff;
 }
 .farmer-status-approved {
-  background: #e5f5ec;
+  background: #564a80 !important;
   color: #ffffff;
 }
 .farmer-status-pending {
-  background: #fff5dd;
+  background: #564a80 !important;
   color: #ffffff;
 }
 .farmer-status-unknown {
-  background: #eef2f6;
+  background: #564a80 !important;
   color: #ffffff;
 }
 .farmer-state-cell {

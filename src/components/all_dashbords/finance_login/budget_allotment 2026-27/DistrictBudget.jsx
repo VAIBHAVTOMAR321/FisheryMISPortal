@@ -1272,9 +1272,9 @@ const DistrictBudget = () => {
                                   <th>No.</th>
                                   <th>Scheme component</th>
                                   <th>Unit</th>
+                                  <th>Allot financial target (₹)</th>
                                   <th className="text-end">Available physical target</th>
                                   <th>Allot physical target</th>
-                                  <th>Allot financial target (₹)</th>
                                   <th className="text-center">Add row</th>
                                 </tr>
                               </thead>
@@ -1309,25 +1309,6 @@ const DistrictBudget = () => {
                                         </small>
                                       </td>
                                       <td>{component.component_unit || "Unit"}</td>
-                                      <td className="text-end district-available-value">
-                                        {formatNumber(availablePhysical, 2)}
-                                      </td>
-                                      <td>
-                                        <Form.Control
-                                          type="number"
-                                          min="0"
-                                          step="any"
-                                          placeholder="0.00"
-                                          value={entry.physical}
-                                          onChange={(event) =>
-                                            updateEntry(
-                                              entry.rowId,
-                                              "physical",
-                                              event.target.value
-                                            )
-                                          }
-                                        />
-                                      </td>
                                       <td>
                                         <Form.Control
                                           type="number"
@@ -1351,6 +1332,25 @@ const DistrictBudget = () => {
                                             updateEntry(
                                               entry.rowId,
                                               "financial",
+                                              event.target.value
+                                            )
+                                          }
+                                        />
+                                      </td>
+                                      <td className="text-end district-available-value">
+                                        {formatNumber(availablePhysical, 2)}
+                                      </td>
+                                      <td>
+                                        <Form.Control
+                                          type="number"
+                                          min="0"
+                                          step="any"
+                                          placeholder="0.00"
+                                          value={entry.physical}
+                                          onChange={(event) =>
+                                            updateEntry(
+                                              entry.rowId,
+                                              "physical",
                                               event.target.value
                                             )
                                           }
