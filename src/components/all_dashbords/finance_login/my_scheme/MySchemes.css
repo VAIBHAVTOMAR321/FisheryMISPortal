@@ -437,6 +437,8 @@
   width: auto;
   max-width: none;
   flex: 0 0 auto;
+  padding-left: 6px;
+  padding-right: 6px;
 }
 
 .action-btn:not(:has(span)) {

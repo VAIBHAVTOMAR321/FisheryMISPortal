@@ -40,7 +40,7 @@ function FinanceHeader({ toggleSidebar }) {
  
 
   const getDisplayName = () => {
-    return userDetails.full_name || "Admin";
+    return userDetails.full_name || "Finance Panel";
   };
 
   const getUserPhotoUrl = () => {
