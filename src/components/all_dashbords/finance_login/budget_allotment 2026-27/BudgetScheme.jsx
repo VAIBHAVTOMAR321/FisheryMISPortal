@@ -1687,11 +1687,7 @@ const BudgetScheme = () => {
                                 <strong>{component.component_name}</strong>
                                 <small>
                                   {component.component_id}
-                                  {entry.allotmentId
-                                    ? ` · Record #${entry.allotmentId}`
-                                    : entry.forceCreate
-                                    ? " · Additional entry"
-                                    : ""}
+                                  {entry.forceCreate ? " · Additional entry" : ""}
                                   {!componentActive && (
                                     <Badge bg="secondary" className="ms-2">
                                       Hidden
@@ -2029,11 +2025,13 @@ const BudgetScheme = () => {
           </div>
 
           <div className="budget-register-table-wrap">
-            <Table responsive className="budget-register-table mb-0">
+            <Table
+              responsive
+              className="budget-register-table physical-history-table mb-0"
+            >
               <thead>
                 <tr>
                   <th>S.No</th>
-                  <th>Allotment ID</th>
                   <th>Component</th>
                   <th className="text-end">Target</th>
                   <th>Bill Date</th>
@@ -2044,7 +2042,7 @@ const BudgetScheme = () => {
                 {getSchemePhysicalAllotments(selectedScheme?.scheme_id)
                   .length === 0 ? (
                   <tr>
-                    <td colSpan="6" className="text-center py-5">
+                    <td colSpan="5" className="text-center py-5">
                       No physical allotment records found.
                     </td>
                   </tr>
@@ -2062,7 +2060,6 @@ const BudgetScheme = () => {
                       return (
                         <tr key={item.id}>
                           <td>{index + 1}</td>
-                          <td>#{item.id}</td>
                           <td>
                             <strong>
                               {component?.component_name ||

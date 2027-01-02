@@ -359,6 +359,44 @@
   font-size: 11px;
 }
 
+.history-modal .physical-history-table {
+  width: 100%;
+  min-width: 0;
+  table-layout: fixed;
+}
+
+.physical-history-table thead th,
+.physical-history-table tbody td {
+  padding: 10px 8px;
+  vertical-align: middle;
+}
+
+.physical-history-table th:nth-child(1),
+.physical-history-table td:nth-child(1) {
+  width: 7%;
+}
+
+.physical-history-table th:nth-child(2),
+.physical-history-table td:nth-child(2) {
+  width: 37%;
+  overflow-wrap: anywhere;
+}
+
+.physical-history-table th:nth-child(3),
+.physical-history-table td:nth-child(3) {
+  width: 18%;
+}
+
+.physical-history-table th:nth-child(4),
+.physical-history-table td:nth-child(4) {
+  width: 19%;
+}
+
+.physical-history-table th:nth-child(5),
+.physical-history-table td:nth-child(5) {
+  width: 19%;
+}
+
 .budget-register-table thead th {
   padding: 13px 12px;
   background: #f0f4f7;
@@ -855,13 +893,14 @@
 .physical-register-wrap {
   border: 1px solid #e8edf0;
   border-radius: 6px;
-  overflow-x: auto;
+  overflow-x: hidden;
 }
 
 .physical-register-table {
-  min-width: 560px;
+  min-width: 100%;
   vertical-align: middle;
   font-size: 11px;
+  table-layout: fixed;
 }
 
 .physical-register-table thead th {
