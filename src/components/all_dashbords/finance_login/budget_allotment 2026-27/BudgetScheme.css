@@ -591,7 +591,7 @@
 .budget-modal .modal-header {
   padding: 17px 21px;
   border: none;
-  background: linear-gradient(135deg, #383be8, #383be8, hsl(228, 91%, 54%));
+  background: #292a49;
   color: #fff;
 }
 
@@ -602,6 +602,7 @@
 
 .budget-modal .modal-title {
   font-size: 17px;
+  color: #fff;
   font-weight: 700;
 }
 
