@@ -69,8 +69,8 @@ const isActive = (value) => {
 
 const formatAmount = (value) =>
   Number(value || 0).toLocaleString("en-IN", {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 5,
   });
 
 const getSchemeId = (scheme) =>
@@ -1230,7 +1230,9 @@ const BudgetScheme = () => {
                             <td className="text-end">
 
                               <span className="budget-number physical-number">
-                                {physicalTotal.toLocaleString("en-IN")}
+                                {physicalTotal.toLocaleString("en-IN", {
+                                  maximumFractionDigits: 5,
+                                })}
                               </span>
 
                             </td>
@@ -1464,8 +1466,8 @@ const BudgetScheme = () => {
                       type="number"
                       name="amount"
                       placeholder="Enter allotment amount"
-                      min="0.01"
-                      step="0.01"
+                       min="0.00001"
+                       step="0.00001"
                       value={financialForm.amount}
                       onChange={handleFinancialChange}
                       required

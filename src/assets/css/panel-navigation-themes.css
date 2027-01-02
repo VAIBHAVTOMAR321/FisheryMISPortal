@@ -59,11 +59,11 @@
 .dashboard-header.finance-top-navigation,
 .user-mobile-offcanvas.finance-mobile-navigation,
 .dashboard-container:has(.user-left-nav.finance-navigation) {
-  --panel-start: #30303c;
-  --panel-end: #464ce9;
+  --panel-start: #2a2a65;
+  --panel-end: #292a49;
   --panel-active: #c8ccff;
   --panel-icon: #e0e3ff;
-  --panel-submenu: #3037bb;
+  --panel-submenu: #717290;
   --panel-hover: rgba(200, 204, 255, 0.22);
   --panel-sub-hover: rgba(200, 204, 255, 0.24);
   --primary-color: var(--panel-end);
