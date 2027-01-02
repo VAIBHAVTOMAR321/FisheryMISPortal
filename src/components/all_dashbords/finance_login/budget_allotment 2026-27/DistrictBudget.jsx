@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import {
+  Accordion,
   Alert,
   Badge,
   Button,
@@ -698,6 +699,32 @@ const DistrictBudget = () => {
   );
 
   const selectedDistrictAllocations = getDistrictAllocations(selectedDistrict);
+  const selectedDistrictSchemeGroups = useMemo(() => {
+    const groups = new Map();
+
+    visibleDistrictAllotments.forEach((item) => {
+      if (districtName(item.district) !== selectedDistrict) return;
+
+      const schemeId = referenceId(item.scheme_id);
+      const key = String(schemeId || "unknown");
+      if (!groups.has(key)) {
+        groups.set(key, {
+          key,
+          name: String(getSchemeName(schemeId)),
+          allocations: [],
+          financial: 0,
+        });
+      }
+
+      const group = groups.get(key);
+      group.allocations.push(item);
+      group.financial += Number(item.allot_financial_target || 0);
+    });
+
+    return [...groups.values()].sort((first, second) =>
+      first.name.localeCompare(second.name)
+    );
+  }, [visibleDistrictAllotments, selectedDistrict, schemes]);
   const selectedSchemeFinancialTotal = currentScheme
     ? getSchemeFinancialTotal(selectedSchemeId)
     : 0;
@@ -1077,77 +1104,109 @@ const DistrictBudget = () => {
                       <h3>Scheme and component details</h3>
                     </div>
                   </div>
-                  <div className="district-table-wrap">
-                    <Table responsive className="district-budget-table district-report-table mb-0">
-                      <thead>
-                        <tr>
-                          <th>No.</th>
-                          <th>Scheme</th>
-                          <th>Component</th>
-                          <th className="text-end">Allotted Budget (₹)</th>
-                          <th className="text-end">Expenditure Budget (₹)</th>
-                          <th className="text-end">Physical Target</th>
-                          <th className="text-end">Achieved Target</th>
-                          <th className="text-center">Actions</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {selectedDistrictAllocations.length === 0 ? (
-                          <tr>
-                            <td colSpan="6" className="district-empty">
-                              No budget allocations found for this district and
-                              session.
-                            </td>
-                          </tr>
-                        ) : (
-                          selectedDistrictAllocations.map((item, index) => (
-                            <tr key={item.id}>
-                              <td className="district-number-col">{index + 1}</td>
-                              <td>{getSchemeName(referenceId(item.scheme_id))}</td>
-                              <td>{getComponentName(referenceId(item.component_id))}</td>
-                              <td className="text-end district-money">
-                                {item.allot_financial_target == null
-                                  ? "—"
-                                  : `₹ ${item.allot_financial_target}`}
-                              </td>
-                              <td className="text-end district-money">
-                                {item.expenditure_budget == null
-                                  ? "—"
-                                  : `₹ ${item.expenditure_budget}`}
-                              </td>
-                              <td className="text-end district-physical">
-                                {formatNumber(item.allot_physical_target, 2)}
-                              </td>
-                              <td className="text-end district-physical">
-                                {formatNumber(item.achieved_target, 2)}
-                              </td>
-                              <td>
-                                <div className="district-row-actions">
-                                  <Button
-                                    className="district-row-edit"
-                                    title="Edit allocation"
-                                    onClick={() =>
-                                      openAllocationForm(selectedDistrict, item)
-                                    }
-                                  >
-                                    <FaEdit />
-                                  </Button>
-                                  <Button
-                                    className="district-row-delete"
-                                    title="Delete allocation"
-                                    disabled={saving}
-                                    onClick={() => deleteAllocation(item)}
-                                  >
-                                    <FaTrash />
-                                  </Button>
-                                </div>
-                              </td>
-                            </tr>
-                          ))
-                        )}
-                      </tbody>
-                    </Table>
-                  </div>
+                  {selectedDistrictSchemeGroups.length === 0 ? (
+                    <div className="district-empty district-scheme-empty">
+                      No budget allocations found for this district and
+                      session.
+                    </div>
+                  ) : (
+                    <Accordion className="district-scheme-accordion">
+                      {selectedDistrictSchemeGroups.map((scheme) => (
+                        <Accordion.Item
+                          eventKey={scheme.key}
+                          key={scheme.key}
+                        >
+                          <Accordion.Header>
+                            <span className="district-scheme-accordion-title">
+                              <strong>{scheme.name}</strong>
+                              <Badge className="district-scheme-total">
+                                {formatRupees(scheme.financial)}
+                              </Badge>
+                            </span>
+                          </Accordion.Header>
+                          <Accordion.Body>
+                            <div className="district-table-wrap">
+                              <Table
+                                responsive
+                                className="district-budget-table district-report-table mb-0"
+                              >
+                                <thead>
+                                  <tr>
+                                    <th>No.</th>
+                                    <th>Component</th>
+                                    <th className="text-end">Allotted Budget (₹)</th>
+                                    <th className="text-end">Expenditure Budget (₹)</th>
+                                    <th className="text-end">Physical Target</th>
+                                    <th className="text-end">Achieved Target</th>
+                                    <th className="text-center">Actions</th>
+                                  </tr>
+                                </thead>
+                                <tbody>
+                                  {scheme.allocations.map((item, index) => (
+                                    <tr key={item.id || `${scheme.key}-${index}`}>
+                                      <td className="district-number-col">
+                                        {index + 1}
+                                      </td>
+                                      <td>
+                                        {getComponentName(
+                                          referenceId(item.component_id)
+                                        )}
+                                      </td>
+                                      <td className="text-end district-money">
+                                        {item.allot_financial_target == null
+                                          ? "—"
+                                          : `₹ ${item.allot_financial_target}`}
+                                      </td>
+                                      <td className="text-end district-money">
+                                        {item.expenditure_budget == null
+                                          ? "—"
+                                          : `₹ ${item.expenditure_budget}`}
+                                      </td>
+                                      <td className="text-end district-physical">
+                                        {formatNumber(
+                                          item.allot_physical_target,
+                                          2
+                                        )}
+                                      </td>
+                                      <td className="text-end district-physical">
+                                        {formatNumber(item.achieved_target, 2)}
+                                      </td>
+                                      <td>
+                                        <div className="district-row-actions">
+                                          <Button
+                                            className="district-row-edit"
+                                            title="Edit allocation"
+                                            onClick={() =>
+                                              openAllocationForm(
+                                                selectedDistrict,
+                                                item
+                                              )
+                                            }
+                                          >
+                                            <FaEdit />
+                                          </Button>
+                                          <Button
+                                            className="district-row-delete"
+                                            title="Delete allocation"
+                                            disabled={saving}
+                                            onClick={() =>
+                                              deleteAllocation(item)
+                                            }
+                                          >
+                                            <FaTrash />
+                                          </Button>
+                                        </div>
+                                      </td>
+                                    </tr>
+                                  ))}
+                                </tbody>
+                              </Table>
+                            </div>
+                          </Accordion.Body>
+                        </Accordion.Item>
+                      ))}
+                    </Accordion>
+                  )}
                 </Card>
               </section>
             )}
