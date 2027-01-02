@@ -405,7 +405,7 @@ const InspectorList = () => {
               </h2>
               <p className="page-subtitle">Manage inspector accounts and assignments</p>
             </div>
-            <Button variant="primary" className="btn-add" onClick={openAddModal}>
+            <Button variant="primary" className="ins-add" onClick={openAddModal}>
               <FaPlus className="me-1" /> Add Inspector
             </Button>
           </div>

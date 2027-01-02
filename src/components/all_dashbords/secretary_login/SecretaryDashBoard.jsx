@@ -1,29 +1,19 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { Alert, Spinner } from "react-bootstrap";
-import {
-  FaBuilding,
-  FaCoins,
-  FaSearch,
-  FaSyncAlt,
-  FaUserTie,
-  FaUsers,
-} from "react-icons/fa";
+import { Alert, Card, Container, Spinner, Table } from "react-bootstrap";
 import SecretaryLeftNav from "./SecretaryLeftNav";
 import SecretaryHeader from "./SecretaryHeader";
 import useAdministrativeDashboardData, {
-  formatAdministrativeAmount,
-  formatAdministrativeNumber,
+  formatAdministrativeAmount as formatAmount,
+  formatAdministrativeNumber as formatNumber,
 } from "../shared/useAdministrativeDashboardData";
-import "./SecretaryDashBoard.css";
-
-const clampPercentage = (value) =>
-  Math.min(Math.max(Number(value) || 0, 0), 100);
+import "../dd_login/DDdashBoard.css";
 
 const SecretaryDashBoard = () => {
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [isMobile, setIsMobile] = useState(false);
   const [isTablet, setIsTablet] = useState(false);
-  const [districtSearch, setDistrictSearch] = useState("");
+  const [activeView, setActiveView] = useState("financial");
+  const [expandedDistricts, setExpandedDistricts] = useState({});
   const {
     dashboardCounts,
     overallSummary,
@@ -48,39 +38,120 @@ const SecretaryDashBoard = () => {
   }, []);
 
   const toggleSidebar = () => setSidebarOpen((open) => !open);
-  const filteredDistricts = useMemo(() => {
-    const query = districtSearch.trim().toLowerCase();
-    if (!query) return districtData;
-    return districtData.filter((item) =>
-      String(item.district || "").toLowerCase().includes(query)
+  const toggleDistrict = (districtId) => {
+    setExpandedDistricts((previous) => ({
+      ...previous,
+      [districtId]: !previous[districtId],
+    }));
+  };
+  const financialView = activeView === "financial";
+  const chartMaximum = useMemo(() => {
+    const maximum = Math.max(
+      0,
+      ...districtData.map((item) =>
+        financialView
+          ? Math.max(item.allocated, item.spent)
+          : Math.max(item.physical_allocated, item.achieved)
+      )
     );
-  }, [districtData, districtSearch]);
+    return maximum || 1;
+  }, [districtData, financialView]);
 
-  const financialProgress = clampPercentage(overallSummary.used_percentage);
-  const physicalProgress = clampPercentage(
-    overallSummary.physical_achievement_percentage
-  );
+  const summaryCards = financialView
+    ? [
+        {
+          title: "Total Allocated Amount (₹ in Lakh)",
+          value: formatAmount(overallSummary.allocated),
+          note: "Total financial allocation",
+          type: "amount",
+        },
+        {
+          title: "Total Expenditure (₹ in Lakh)",
+          value: formatAmount(overallSummary.spent),
+          note: "Total expenditure reported",
+          type: "amount",
+        },
+        {
+          title: "Budget Utilization",
+          value: `${Number(overallSummary.used_percentage || 0).toFixed(2)}%`,
+          note: "Financial utilization percentage",
+          type: "percentage",
+          percentage: overallSummary.used_percentage,
+        },
+      ]
+    : [
+        {
+          title: "Total Physical Allocation (₹ in Lakh)",
+          value: formatAmount(overallSummary.physical_allocated),
+          note: "Total physical allocation",
+          type: "amount",
+        },
+        {
+          title: "Total Achievement (₹ in Lakh)",
+          value: formatAmount(overallSummary.achieved),
+          note: "Total physical achievement",
+          type: "amount",
+        },
+        {
+          title: "Physical Achievement",
+          value: `${Number(
+            overallSummary.physical_achievement_percentage || 0
+          ).toFixed(2)}%`,
+          note: "Physical achievement percentage",
+          type: "percentage",
+          percentage: overallSummary.physical_achievement_percentage,
+        },
+      ];
 
-  const adminCounts = [
+  const chartLabels = financialView
+    ? {
+        first: "Allocated (₹ in Lakh)",
+        second: "Expenditure (₹ in Lakh)",
+        firstKey: "allocated",
+        secondKey: "spent",
+      }
+    : {
+        first: "Physical Allocation (₹ in Lakh)",
+        second: "Achieved (₹ in Lakh)",
+        firstKey: "physical_allocated",
+        secondKey: "achieved",
+      };
+
+  const districtTableLabels = financialView
+    ? {
+        first: "Allocated Amount (₹ in Lakh)",
+        second: "Expenditure (₹ in Lakh)",
+        percentage: "Utilization",
+      }
+    : {
+        first: "Physical Allocation (₹ in Lakh)",
+        second: "Achieved (₹ in Lakh)",
+        percentage: "Achievement",
+      };
+
+  const countCards = [
     {
-      label: "Active inspectors",
+      title: "Total Active Inspectors",
       value: dashboardCounts.total_active_inspectors || 0,
-      icon: <FaUserTie aria-hidden="true" />,
+      icon: "bi-person-badge",
+      color: "blue",
     },
     {
-      label: "Approved farmers",
+      title: "Total Approved Farmers",
       value: dashboardCounts.total_approved_farmers || 0,
-      icon: <FaUsers aria-hidden="true" />,
+      icon: "bi-people",
+      color: "green",
     },
     {
-      label: "Functional societies",
+      title: "Functional Societies",
       value: dashboardCounts.total_functional_societies || 0,
-      icon: <FaBuilding aria-hidden="true" />,
+      icon: "bi-building",
+      color: "purple",
     },
   ];
 
   return (
-    <div className="dashboard-container secretary-dashboard-shell">
+    <div className="dashboard-container dddashboard-dashboard">
       <SecretaryLeftNav
         sidebarOpen={sidebarOpen}
         setSidebarOpen={setSidebarOpen}
@@ -89,231 +160,359 @@ const SecretaryDashBoard = () => {
       />
       <div className="main-content-dash">
         <SecretaryHeader toggleSidebar={toggleSidebar} />
-        <main className="dashboard-box mt-3 secretary-briefing-dashboard">
-          <header className="secretary-briefing-hero">
+        <Container fluid className="dashboard-box mt-3 dddashboard-page">
+          <div className="dddashboard-heading">
             <div>
-              <span className="secretary-briefing-kicker">
-                SECRETARIAT · STATEWIDE BRIEFING
-              </span>
-              <h1>Program Delivery Brief</h1>
-              <p>Administrative reach, district progress, and program totals</p>
+              <h1>Secretary Dashboard</h1>
             </div>
-            <div className="secretary-briefing-tools">
-              <span>
-                Reporting year <strong>{financialYear}</strong>
-              </span>
-              <button
-                type="button"
-                className="secretary-briefing-refresh"
-                onClick={refresh}
-                disabled={loading}
-              >
-                {loading ? (
-                  <Spinner size="sm" animation="border" />
-                ) : (
-                  <FaSyncAlt aria-hidden="true" />
-                )}
-                Refresh
-              </button>
-            </div>
-          </header>
+            <button
+              type="button"
+              className="dddashboard-refresh"
+              onClick={refresh}
+              disabled={loading}
+            >
+              {loading ? (
+                <Spinner size="sm" animation="border" />
+              ) : (
+                <span className="dddashboard-refresh-icon">↻</span>
+              )}
+              Refresh
+            </button>
+          </div>
 
           {error && (
-            <Alert
-              variant="danger"
-              dismissible
-              onClose={() => setError(null)}
-              className="secretary-briefing-alert"
-            >
+            <Alert variant="danger" dismissible onClose={() => setError(null)}>
               {error}
             </Alert>
           )}
 
           {loading ? (
-            <div className="secretary-briefing-loading" role="status">
-              <Spinner animation="border" />
-              <span>Preparing the statewide briefing…</span>
+            <div className="dddashboard-loading">
+              <Spinner animation="border" variant="primary" />
+              <p>Loading administrative dashboard...</p>
             </div>
-          ) : error ? null : (
+          ) : (
             <>
-              <section className="secretary-admin-ribbon" aria-label="Administrative reach">
-                {adminCounts.map((item) => (
-                  <div className="secretary-admin-stat" key={item.label}>
-                    <span className="secretary-admin-stat-icon">{item.icon}</span>
-                    <div>
-                      <small>{item.label}</small>
-                      <strong>{formatAdministrativeNumber(item.value)}</strong>
-                    </div>
-                  </div>
+              <div className="dddashboard-count-grid">
+                {countCards.map((card) => (
+                  <Card className="dddashboard-count-card" key={card.title}>
+                    <Card.Body>
+                      <div className={`dddashboard-count-icon ${card.color}`}>
+                        <i className={`bi ${card.icon}`} />
+                      </div>
+                      <div className="dddashboard-count-info">
+                        <span>{card.title}</span>
+                        <strong>{Number(card.value).toLocaleString("en-IN")}</strong>
+                      </div>
+                    </Card.Body>
+                  </Card>
                 ))}
-              </section>
-
-              <div className="secretary-operations-layout">
-                <aside className="secretary-program-health">
-                  <div className="secretary-program-health-heading">
-                    <span>STATEWIDE TOTALS</span>
-                    <h2>Program health</h2>
-                    <p>Combined results for {financialYear}</p>
-                  </div>
-
-                  <section className="secretary-rollup-block">
-                    <div className="secretary-rollup-title">
-                      <span className="secretary-rollup-icon">
-                        <FaCoins aria-hidden="true" />
-                      </span>
-                      <div>
-                        <small>Financial utilization</small>
-                        <strong>{Number(overallSummary.used_percentage || 0).toFixed(2)}%</strong>
-                      </div>
-                    </div>
-                    <div
-                      className="secretary-rollup-track"
-                      role="progressbar"
-                      aria-label="Financial utilization"
-                      aria-valuenow={financialProgress}
-                      aria-valuemin={0}
-                      aria-valuemax={100}
-                    >
-                      <span style={{ width: `${financialProgress}%` }} />
-                    </div>
-                    <div className="secretary-rollup-values">
-                      <span>
-                        Allocated <strong>{formatAdministrativeAmount(overallSummary.allocated)}</strong>
-                      </span>
-                      <span>
-                        Spent <strong>{formatAdministrativeAmount(overallSummary.spent)}</strong>
-                      </span>
-                    </div>
-                  </section>
-
-                  <section className="secretary-rollup-block">
-                    <div className="secretary-rollup-title">
-                      <span className="secretary-rollup-icon">
-                        <FaBuilding aria-hidden="true" />
-                      </span>
-                      <div>
-                        <small>Physical achievement</small>
-                        <strong>
-                          {Number(
-                            overallSummary.physical_achievement_percentage || 0
-                          ).toFixed(2)}
-                          %
-                        </strong>
-                      </div>
-                    </div>
-                    <div
-                      className="secretary-rollup-track"
-                      role="progressbar"
-                      aria-label="Physical achievement"
-                      aria-valuenow={physicalProgress}
-                      aria-valuemin={0}
-                      aria-valuemax={100}
-                    >
-                      <span style={{ width: `${physicalProgress}%` }} />
-                    </div>
-                    <div className="secretary-rollup-values">
-                      <span>
-                        Allocation{" "}
-                        <strong>
-                          {formatAdministrativeAmount(overallSummary.physical_allocated)}
-                        </strong>
-                      </span>
-                      <span>
-                        Achieved <strong>{formatAdministrativeAmount(overallSummary.achieved)}</strong>
-                      </span>
-                    </div>
-                  </section>
-
-                  <div className="secretary-district-total">
-                    <span>Districts included</span>
-                    <strong>{formatAdministrativeNumber(districtData.length)}</strong>
-                  </div>
-                </aside>
-
-                <section className="secretary-district-board">
-                  <div className="secretary-district-board-heading">
-                    <div>
-                      <span>DISTRICT PULSE</span>
-                      <h2>Progress by district</h2>
-                      <p>Financial and physical performance at a glance</p>
-                    </div>
-                    <label className="secretary-district-search">
-                      <FaSearch aria-hidden="true" />
-                      <input
-                        type="search"
-                        value={districtSearch}
-                        onChange={(event) => setDistrictSearch(event.target.value)}
-                        placeholder="Find a district"
-                        aria-label="Find a district"
-                      />
-                    </label>
-                  </div>
-
-                  {filteredDistricts.length ? (
-                    <div className="secretary-district-cards">
-                      {filteredDistricts.map((district) => {
-                        const financial = clampPercentage(district.used_percentage);
-                        const physical = clampPercentage(
-                          district.physical_achievement_percentage
-                        );
-
-                        return (
-                          <article className="secretary-district-card" key={district.id}>
-                            <div className="secretary-district-card-heading">
-                              <h3>{district.district}</h3>
-                              <span>
-                                {formatAdministrativeNumber(district.schemes.length)} schemes
-                              </span>
-                            </div>
-
-                            <div className="secretary-district-progress">
-                              <div>
-                                <span>Financial utilization</span>
-                                <strong>{Number(district.used_percentage || 0).toFixed(2)}%</strong>
-                              </div>
-                              <div className="secretary-district-track">
-                                <span style={{ width: `${financial}%` }} />
-                              </div>
-                              <small>
-                                {formatAdministrativeAmount(district.spent)} of{" "}
-                                {formatAdministrativeAmount(district.allocated)}
-                              </small>
-                            </div>
-
-                            <div className="secretary-district-progress">
-                              <div>
-                                <span>Physical achievement</span>
-                                <strong>
-                                  {Number(
-                                    district.physical_achievement_percentage || 0
-                                  ).toFixed(2)}
-                                  %
-                                </strong>
-                              </div>
-                              <div className="secretary-district-track secretary-physical-track">
-                                <span style={{ width: `${physical}%` }} />
-                              </div>
-                              <small>
-                                {formatAdministrativeAmount(district.achieved)} of{" "}
-                                {formatAdministrativeAmount(district.physical_allocated)}
-                              </small>
-                            </div>
-                          </article>
-                        );
-                      })}
-                    </div>
-                  ) : (
-                    <div className="secretary-district-empty">
-                      {districtSearch
-                        ? "No districts match your search."
-                        : "No district data is available."}
-                    </div>
-                  )}
-                </section>
               </div>
+
+              <section className="dddashboard-performance">
+                <div className="dddashboard-section-heading">
+                  <div>
+                    <h2>Scheme Performance Overview</h2>
+                    <p>
+                      Financial year: <strong>{financialYear}</strong>
+                    </p>
+                  </div>
+                  <div className="dddashboard-toggle">
+                    <button
+                      type="button"
+                      className={financialView ? "active" : ""}
+                      onClick={() => setActiveView("financial")}
+                    >
+                      Financial
+                    </button>
+                    <button
+                      type="button"
+                      className={!financialView ? "active" : ""}
+                      onClick={() => setActiveView("physical")}
+                    >
+                      Physical
+                    </button>
+                  </div>
+                </div>
+
+                <div className="dddashboard-financial-grid">
+                  {summaryCards.map((card) => (
+                    <Card className="dddashboard-financial-card" key={card.title}>
+                      <Card.Body>
+                        <span>{card.title}</span>
+                        <strong>{card.value}</strong>
+                        <small>{card.note}</small>
+                        {card.type === "percentage" && (
+                          <div className="dddashboard-progress">
+                            <div
+                              style={{
+                                width: `${Math.min(
+                                  Math.max(Number(card.percentage || 0), 0),
+                                  100
+                                )}%`,
+                              }}
+                            />
+                          </div>
+                        )}
+                      </Card.Body>
+                    </Card>
+                  ))}
+                </div>
+
+                <Card className="dddashboard-panel">
+                  <Card.Body>
+                    <div className="dddashboard-panel-heading">
+                      <div>
+                        <h3>
+                          {financialView
+                            ? "District-wise Financial Summary"
+                            : "District-wise Physical Progress"}
+                        </h3>
+                        <p>
+                          {financialView
+                            ? "Allocated amount and expenditure (₹ in Lakh)"
+                            : "Physical allocation and achievement (₹ in Lakh)"}
+                        </p>
+                      </div>
+                      <div className="dddashboard-legend">
+                        <span>
+                          <i className="allocated" />
+                          {chartLabels.first}
+                        </span>
+                        <span>
+                          <i className="spent" />
+                          {chartLabels.second}
+                        </span>
+                      </div>
+                    </div>
+
+                    {districtData.length === 0 ? (
+                      <div className="dddashboard-empty">No districts available.</div>
+                    ) : (
+                      <div className="dddashboard-chart-scroll">
+                        <div className="dddashboard-chart">
+                          {districtData.map((item) => {
+                            const firstValue =
+                              Number(item[chartLabels.firstKey]) || 0;
+                            const secondValue =
+                              Number(item[chartLabels.secondKey]) || 0;
+
+                            return (
+                              <div
+                                className="dddashboard-chart-group"
+                                key={item.id}
+                              >
+                                <div className="dddashboard-bars">
+                                  <div className="dddashboard-bar-column">
+                                    <span>{formatNumber(firstValue)}</span>
+                                    <div className="dddashboard-bar-track">
+                                      <div
+                                        className="dddashboard-bar allocated"
+                                        style={{
+                                          height: `${(firstValue / chartMaximum) * 100}%`,
+                                        }}
+                                      />
+                                    </div>
+                                  </div>
+                                  <div className="dddashboard-bar-column">
+                                    <span>{formatNumber(secondValue)}</span>
+                                    <div className="dddashboard-bar-track">
+                                      <div
+                                        className="dddashboard-bar spent"
+                                        style={{
+                                          height: `${(secondValue / chartMaximum) * 100}%`,
+                                        }}
+                                      />
+                                    </div>
+                                  </div>
+                                </div>
+                                <div className="dddashboard-chart-label">
+                                  {item.district}
+                                </div>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    )}
+                  </Card.Body>
+                </Card>
+
+                <Card className="dddashboard-panel">
+                  <Card.Body>
+                    <div className="dddashboard-panel-heading">
+                      <div>
+                        <h3>
+                          {financialView
+                            ? "District-wise Financial Details"
+                            : "District-wise Physical Details"}
+                        </h3>
+                        <p>
+                          All districts, including districts without reported records
+                        </p>
+                      </div>
+                      <span className="dddashboard-district-count">
+                        {districtData.length} Districts
+                      </span>
+                    </div>
+
+                    <div className="dddashboard-table-wrap">
+                      <Table responsive className="dddashboard-table mb-0">
+                        <thead>
+                          <tr>
+                            <th />
+                            <th>District</th>
+                            <th>{districtTableLabels.first}</th>
+                            <th>{districtTableLabels.second}</th>
+                            <th>{districtTableLabels.percentage}</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {districtData.map((item) => {
+                            const firstValue = financialView
+                              ? item.allocated
+                              : item.physical_allocated;
+                            const secondValue = financialView
+                              ? item.spent
+                              : item.achieved;
+                            const percentage = financialView
+                              ? item.used_percentage
+                              : item.physical_achievement_percentage;
+
+                            return (
+                              <React.Fragment key={item.id}>
+                                <tr>
+                                  <td>
+                                    <button
+                                      type="button"
+                                      className="dddashboard-expand"
+                                      aria-expanded={Boolean(
+                                        expandedDistricts[item.id]
+                                      )}
+                                      aria-label={`${
+                                        expandedDistricts[item.id]
+                                          ? "Hide"
+                                          : "Show"
+                                      } schemes for ${item.district}`}
+                                      onClick={() => toggleDistrict(item.id)}
+                                    >
+                                      {expandedDistricts[item.id] ? "−" : "+"}
+                                    </button>
+                                  </td>
+                                  <td className="dddashboard-district-name">
+                                    {item.district}
+                                  </td>
+                                  <td>{formatAmount(firstValue)}</td>
+                                  <td>{formatAmount(secondValue)}</td>
+                                  <td>
+                                    <div className="dddashboard-utilization">
+                                      <span>
+                                        {Number(percentage || 0).toFixed(2)}%
+                                      </span>
+                                      <div>
+                                        <span
+                                          style={{
+                                            width: `${Math.min(
+                                              Math.max(
+                                                Number(percentage || 0),
+                                                0
+                                              ),
+                                              100
+                                            )}%`,
+                                          }}
+                                        />
+                                      </div>
+                                    </div>
+                                  </td>
+                                </tr>
+
+                                {expandedDistricts[item.id] && (
+                                  <tr className="dddashboard-expanded-row">
+                                    <td colSpan={5}>
+                                      <div className="dddashboard-scheme-details">
+                                        <h4>Scheme Details - {item.district}</h4>
+                                        {item.schemes.length > 0 ? (
+                                          <Table
+                                            responsive
+                                            className="dddashboard-inner-table mb-0"
+                                          >
+                                            <thead>
+                                              <tr>
+                                                <th>Scheme Name</th>
+                                                <th>Scheme Type</th>
+                                                <th>Financial Year</th>
+                                                <th>
+                                                  {financialView
+                                                    ? "Allocated (₹ in Lakh)"
+                                                    : "Physical Allocation (₹ in Lakh)"}
+                                                </th>
+                                                <th>
+                                                  {financialView
+                                                    ? "Spent (₹ in Lakh)"
+                                                    : "Achieved (₹ in Lakh)"}
+                                                </th>
+                                                <th>
+                                                  {financialView
+                                                    ? "Utilization"
+                                                    : "Achievement"}
+                                                </th>
+                                              </tr>
+                                            </thead>
+                                            <tbody>
+                                              {item.schemes.map(
+                                                (scheme, index) => (
+                                                  <tr key={`${item.id}-${index}`}>
+                                                    <td>{scheme.scheme_name || "—"}</td>
+                                                    <td>{scheme.scheme_type || "—"}</td>
+                                                    <td>{scheme.financial_year || "—"}</td>
+                                                    <td>
+                                                      {formatAmount(
+                                                        financialView
+                                                          ? scheme.allocated
+                                                          : scheme.physical_allocated
+                                                      )}
+                                                    </td>
+                                                    <td>
+                                                      {formatAmount(
+                                                        financialView
+                                                          ? scheme.spent
+                                                          : scheme.achieved
+                                                      )}
+                                                    </td>
+                                                    <td>
+                                                      {Number(
+                                                        financialView
+                                                          ? scheme.used_percentage || 0
+                                                          : scheme.physical_achievement_percentage || 0
+                                                      ).toFixed(2)}
+                                                      %
+                                                    </td>
+                                                  </tr>
+                                                )
+                                              )}
+                                            </tbody>
+                                          </Table>
+                                        ) : (
+                                          <div className="dddashboard-no-scheme">
+                                            No scheme data available for this district.
+                                          </div>
+                                        )}
+                                      </div>
+                                    </td>
+                                  </tr>
+                                )}
+                              </React.Fragment>
+                            );
+                          })}
+                        </tbody>
+                      </Table>
+                    </div>
+                  </Card.Body>
+                </Card>
+              </section>
             </>
           )}
-        </main>
+        </Container>
       </div>
     </div>
   );

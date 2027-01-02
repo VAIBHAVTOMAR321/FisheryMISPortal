@@ -438,7 +438,7 @@ const DirectorInspectorList = ({ LeftNav = DirectorLeftNav, TopNav = DirectorTop
                 Manage administrative inspector accounts and block assignments
               </p>
             </div>
-            <Button variant="primary" className="btn-add" onClick={openAddModal}>
+            <Button  className="btn-add" onClick={openAddModal}>
               <FaPlus className="me-1" /> Add Inspector
             </Button>
           </div>

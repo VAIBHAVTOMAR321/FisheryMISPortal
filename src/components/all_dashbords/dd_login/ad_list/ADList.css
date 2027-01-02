@@ -59,6 +59,8 @@
   margin-bottom: 1.5rem;
   padding-bottom: 1rem;
   border-bottom: 1px solid var(--border-color);
+  border-radius: 24px;
+
 }
 
 .header-content {
@@ -69,10 +71,11 @@
 .page-title {
   font-size: 1.25rem;
   font-weight: 700;
-  color: var(--text-primary);
+  color: #ffff;
   margin: 0 0 0.125rem;
   display: flex;
   align-items: center;
+  justify-content: center;
 }
 
 .page-subtitle {
@@ -82,11 +85,14 @@
 }
 
 .btn-add {
-  padding: 0.625rem 1.25rem;
   font-weight: 600;
-  border-radius: var(--border-radius-sm);
+  border-radius: 20px;
+  margin-top: 12px;
   transition: var(--transition);
   white-space: nowrap;
+  background: #ffff !important;
+
+
 }
 
 .btn-add:hover {
