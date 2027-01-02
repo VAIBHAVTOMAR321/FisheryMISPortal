@@ -98,25 +98,28 @@
   align-items: center;
 }
 
-.cbp-year-label {
+.cbp-year-filter-group .cbp-year-label {
   font-weight: 700;
   font-size: 0.78rem;
   color: #2c3e50;
   padding-top: 6px;
 }
 
-.cbp-year-select {
+.cbp-year-filter-group .cbp-year-select.form-select {
+  box-sizing: border-box;
   border: 1px solid #e2e8f0;
   border-radius: 6px;
   background: #ffffff;
-  font-size: 0.75rem;
+  font-size: 12px;
   font-weight: 600;
   color: #2c3e50;
   height: 37px;
+  line-height: 1.2;
+  padding: 6px 2.25rem 6px 0.75rem;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.cbp-year-select:focus {
+.cbp-year-filter-group .cbp-year-select.form-select:focus {
   border-color: #1d85e9;
   box-shadow: 0 0 0 2px rgba(29, 133, 233, 0.1);
   outline: none;
