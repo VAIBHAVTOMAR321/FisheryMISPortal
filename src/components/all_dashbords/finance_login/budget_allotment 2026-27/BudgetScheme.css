@@ -330,6 +330,8 @@
   max-width: 165px;
   min-width: 125px;
   height: 37px;
+  line-height: normal;
+  padding: 6px 10px;
   border: 1px solid #e1e6ec;
   border-radius: 5px;
   color: #627184;
@@ -729,11 +731,28 @@
 
 .physical-modal .modal-content {
   max-height: 94vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.physical-modal .modal-content > form {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.physical-modal .modal-footer {
+  flex-shrink: 0;
 }
 
 .physical-modal .modal-body {
+  flex: 1 1 auto;
+  min-height: 0;
   overflow-y: auto;
-  max-height: calc(94vh - 120px);
+  max-height: none;
 }
 
 /* Scheme information */
