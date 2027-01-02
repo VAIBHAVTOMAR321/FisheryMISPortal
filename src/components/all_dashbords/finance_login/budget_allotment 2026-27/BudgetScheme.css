@@ -732,6 +732,7 @@
 
 .physical-modal .modal-body {
   overflow-y: auto;
+  max-height: calc(94vh - 120px);
 }
 
 /* Scheme information */
