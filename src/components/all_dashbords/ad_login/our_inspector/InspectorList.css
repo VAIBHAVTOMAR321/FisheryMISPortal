@@ -261,7 +261,7 @@
 }
 
 .block-badge {
-  background: var(--secondary-light);
+  background: #2b6688 !important;
   color: #ffff;
   font-size: 0.7rem;
   font-weight: 500;
@@ -277,6 +277,7 @@
   padding: 0.375rem 0.75rem;
   border-radius: 20px;
   text-transform: capitalize;
+  background: #2b6688 !important;
 }
 
 .action-buttons {

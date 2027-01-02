@@ -582,7 +582,7 @@ const DirectorInspectorList = ({ LeftNav = DirectorLeftNav, TopNav = DirectorTop
                           <td>{inspector.phone}</td>
                           <td>{inspector.district}</td>
                           <td>
-                            <div className="blocks-list">
+                            <div className="blocks-list ">
                               {inspector.allotted_blocks?.map((block, idx) => (
                                 <Badge key={idx} className="block-badge me-1 mb-1">
                                   {block}
