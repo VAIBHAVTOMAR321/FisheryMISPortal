@@ -549,10 +549,10 @@ const BudgetScheme = () => {
     try {
       if (editingAllotment) {
         await requestApi(
-          `${FINANCIAL_API}${editingAllotment.id}/`,
+          FINANCIAL_API,
           {
             method: "PUT",
-            body: JSON.stringify(payload),
+            body: JSON.stringify({ id: editingAllotment.id, ...payload }),
           }
         );
       } else {
