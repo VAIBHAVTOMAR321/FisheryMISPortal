@@ -5,45 +5,27 @@ import {
   FaSignOutAlt,
   FaChevronDown,
   FaChevronRight,
-  FaImages,
-  FaUsers,
-  FaBook,
-  FaBuilding,
-  FaImage,
-  FaTools,
-  FaComments, 
-  FaCube,
-  FaProjectDiagram,
-  FaServer,
-  FaUserCircle,
-  FaCalendarAlt,
-  FaPlusSquare,
-  FaEdit,
-  FaMusic,
-  FaGlassCheers,
-  FaIndustry,
-  FaQuestionCircle,
-  FaTrophy,
-  FaBriefcase,
-  FaGraduationCap, 
-  FaUsersCog, // Added for Our Team icon
-  FaTasks,
-  FaChartLine,
   FaFish,
+  FaChartLine,
+  FaWarehouse,
+  FaMapMarkedAlt,
+  FaWater,
   FaSeedling,
-  FaCoins,
-  FaClock
+  FaTruck,
+  FaBoxOpen,
+  FaUsers,
+  FaClipboardList,
+  FaClipboardCheck,
+  FaChartPie,
+  FaChartBar,
+  FaMoneyBillWave,
+  FaBullseye,
 } from "react-icons/fa";
 
 import "../../../../src/assets/css/adminleftnav.css";
 
 
 import { Link, useNavigate, useLocation } from "react-router-dom";
-import {
-  FaInfoCircle,
-  FaBullseye,
-  
-} from "react-icons/fa";
 
 
 
@@ -85,29 +67,28 @@ const InspectorLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onN
         active: true,
       },
        {
-        icon: <FaTachometerAlt />,
+          icon: <FaFish />,
         label: "Our Fish Stock",
         path: "/InspectorFishStock",
-        active: true,
       },
    {
-        icon: <FaFish />,
+          icon: <FaChartLine />,
         label: "Fish Production",
         path: "/InspectorFishProduction",
       },
     {
-    icon: <FaBuilding />,
+    icon: <FaWarehouse />,
     label: "Our Hatchery",
     submenu: [
       {
         label: "Add Area & Type",
         path: "/InspectorHatcheryAreaType",
-        icon: <FaPlusSquare />,
+          icon: <FaMapMarkedAlt />,
       },
       {
         label: "Ponds Details",
         path: "#",
-        icon: <FaPlusSquare />,
+          icon: <FaWater />,
       },
       {
         label: "Seed Production",
@@ -117,7 +98,7 @@ const InspectorLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onN
        {
         label: "Seed Distribution",
         path: "/InspectorSeedDistribution",
-        icon: <FaSeedling />,
+        icon: <FaTruck />,
       },
     ],
   },
@@ -128,47 +109,47 @@ const InspectorLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onN
       
       },
        {
-        icon: <FaTachometerAlt />,
+        icon: <FaClipboardList />,
         label: "Seed Request",
         path: "/SeedRequest",
       
       },
        {
-        icon: <FaTachometerAlt />,
+        icon: <FaBoxOpen />,
         label: "Feed Request",
         path: "/FeedRequest",
      
       },
         {
-        icon: <FaTasks />,
+        icon: <FaClipboardCheck />,
         label: "Inspection",
         path: "/InspectorInspection",
        
       },
   
       {
-    icon: <FaCoins />,
+    icon: <FaChartPie />,
     label: "Financial/Physical",
     submenu: [
       {
         label: "Block Budget/Target",
         path: "/BlockBudgetTarget",
-        icon: <FaPlusSquare />,
+        icon: <FaBullseye />,
       },
       {
         label: "Budget/Target Stats",
         path: "/BudgetTargetStats",
-        icon: <FaPlusSquare />,
+        icon: <FaChartBar />,
       },
       {
         label: "Physical Log",
         path: "/InspectorPhysicalAchievementLog",
-        icon: <FaBullseye />,
+        icon: <FaChartLine />,
       },
        {
         label: "Financial Log",
         path: "/InspectorFinancialExpenditureLog",
-        icon: <FaCoins />,
+        icon: <FaMoneyBillWave />,
       },
     ],
   },
@@ -247,7 +228,7 @@ const InspectorLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onN
                    className={`submenu-item-user nav-link ${isPathActive(subItem.path) ? "active" : ""}`}
                    onClick={(e) => handleItemClick(e, subItem.path, isPathActive(subItem.path))}
                  >
-                   <span className="submenu-icon">{subItem.icon}</span>
+                   <span className="submenu-icon me-2">{subItem.icon}</span>
                    <span className="nav-text br-text-sub">{subItem.label}</span>
                  </Link>
             ))}
@@ -327,6 +308,7 @@ const InspectorLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onN
                      className={`submenu-item nav-link ${isPathActive(subItem.path) ? "active" : ""}`}
                      onClick={(e) => handleItemClick(e, subItem.path, isPathActive(subItem.path))}
                    >
+                     <span className="submenu-icon">{subItem.icon}</span>
                      <span className="nav-text">{subItem.label}</span>
                    </Link>
                 ))}
