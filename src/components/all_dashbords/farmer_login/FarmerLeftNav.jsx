@@ -61,12 +61,12 @@ const FarmerLeftNav = ({ sidebarOpen, setSidebarOpen, isMobile, isTablet, onNavC
         path: "/FarmerAddFish",
    
       },
-        {
-        icon: <FaBuilding />,
-        label: "Fish Farm / Hatchery ",
-        path: "#",
+      //   {
+      //   icon: <FaBuilding />,
+      //   label: "Fish Farm / Hatchery ",
+      //   path: "#",
         
-      },
+      // },
        {
         icon: <FaBoxOpen />,
         label: "Feed Info  ",

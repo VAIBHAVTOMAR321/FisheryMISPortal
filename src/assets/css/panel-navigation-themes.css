@@ -97,8 +97,8 @@
 .dashboard-header.farmer-top-navigation,
 .user-mobile-offcanvas.farmer-mobile-navigation,
 .dashboard-container:has(.user-left-nav.farmer-navigation) {
-  --panel-start: #845238;
-  --panel-end: #a56d49;
+  --panel-start: #174a60;
+  --panel-end: #1b426b;
   --panel-active: #f2cfad;
   --panel-icon: #fae7d4;
   --panel-submenu: #70452f;

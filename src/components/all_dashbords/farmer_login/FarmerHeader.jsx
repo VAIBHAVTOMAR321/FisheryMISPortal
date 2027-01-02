@@ -16,12 +16,14 @@ import {
   FaUserCircle,
   FaSignOutAlt,
 } from "react-icons/fa";
+import { useAuth } from "../../../context/AuthContext";
 import { useNavigate } from "react-router-dom";
 
 
 
 function FarmerHeader({ toggleSidebar }) {
   const navigate = useNavigate();
+  const { user } = useAuth();
 
   // State to track if the API itself failed (404/500)
   const [apiError, setApiError] = useState(null);
@@ -38,7 +40,7 @@ function FarmerHeader({ toggleSidebar }) {
  
 
   const getDisplayName = () => {
-    return userDetails.full_name || "Admin";
+    return user?.full_name || user?.farmer_name || user?.name || "Farmer";
   };
 
   const getUserPhotoUrl = () => {
